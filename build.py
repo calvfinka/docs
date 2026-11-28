@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Membangun docs.gowithdme.com dari content/**/*.html -> situs statis di folder dist/.
+Pakai:  python3 build.py        (lalu: python3 -m http.server 8000 -d dist)
+Tulis halaman baru: buat content/<bagian>/<slug>.html, lalu daftarkan di NAV di bawah."""
+import html, json, re, shutil, sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "dist"
+SITE = "https://docs.gowithdme.com"
+MAIN = "https://gowithdme.com/id/"
+YEAR = date.today().year
+
+# (bagian, ikon, [(slug, judul, deskripsi singkat | None bila belum ditulis)])
+NAV = [
+ ("mulai", "Mulai", "🚀", [
+   ("apa-itu-gowithdme", "Apa itu GoWithDME", "Kenali GoWithDME: portal info konser, festival, dan open trip gunung, plus cari teman jalan. Apa yang kami lakukan dan tidak lakukan."),
+   ("daftar-dan-masuk", "Daftar dan masuk", "Cara membuat akun, masuk dengan email atau Google, dan memulihkan password yang lupa."),
+   ("tampilan-dan-aplikasi", "Tampilan, mode hemat, dan aplikasi", "Tema terang/gelap, mode tampilan adaptif, memasang GoWithDME sebagai aplikasi, dan memakainya saat offline."),
+ ]),
+ ("event", "Event", "🎟️", [
+   ("menjelajah-event", "Menjelajah event", "Memahami daftar event: kategori, status (berlangsung, 7 hari ke depan, akan datang), tampilan kisi/daftar, dan event tersimpan."),
+   ("filter-dan-lokasi", "Filter dan lokasi", "Menyaring event menurut kota, radius, waktu, harga, dan urutan. Termasuk alamat tautan filter yang bisa dibagikan."),
+   ("pencarian", "Pencarian", "Satu kotak cari untuk event, kota, gunung, dan halaman. Pintasan keyboard dan awalan seperti event: dan kota:."),
+   ("detail-event", "Membaca detail event", "Arti tiap bagian di kartu detail event: tanggal, harga, line-up, tombol tiket, kalender .ics, peta, dan bagikan."),
+   ("ajukan-event", "Mengajukan event", "Panduan mengisi formulir pengajuan event atau open trip, sampai disetujui admin."),
+ ]),
+ ("gunung", "Gunung", "⛰️", [
+   ("open-trip-gunung", "Open trip gunung", "Mencari open trip pendakian, membaca info kuota, kesulitan, dan ketinggian, serta tips memilih penyelenggara."),
+   ("checklist-perlengkapan", "Checklist perlengkapan", "Daftar perlengkapan pendakian interaktif: centang yang sudah siap, progres tersimpan otomatis di perangkatmu."),
+   ("kalkulator-patungan", "Kalkulator patungan", "Membagi biaya trip dengan adil: cadangan, jasa host, dan pembulatan, lengkap dengan contoh hitungan."),
+ ]),
+ ("teman", "Cari Teman", "🤝", [("ikut-ajakan", "Ikut ajakan barengan", None), ("buat-ajakan", "Membuat ajakan", None), ("aman-bertemu", "Aturan dan keamanan", None)]),
+ ("komunitas", "Komunitas dan Pesan", "💬", [("komunitas-kota", "Komunitas kota", None), ("pesan", "Pesan antar pengguna", None)]),
+ ("profil", "Profil dan Privasi", "🔒", [("profil", "Profil", None), ("privasi-dan-lokasi", "Privasi dan lokasi", None)]),
+ ("tiket", "Pindah Tiket", "🎫", [("surat-kuasa", "Surat kuasa pindah tiket", None)]),
+ ("penyelenggara", "Penyelenggara", "📣", [("poster-dan-hak-cipta", "Poster dan hak cipta", None), ("iklan-dan-lencana", "Iklan dan lencana", None)]),
+ ("developer", "Developer", "🛠️", [("pasang-dari-nol", "Pasang dari nol", None), ("struktur-dan-build", "Struktur repo dan build", None), ("otomasi", "Otomasi dan sinkron", None)]),
+]
+
+ICONS = {"mulai": "🚀", "event": "🎟️", "gunung": "⛰️"}
+
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5A46'/%3E%3Cpath d='M8 22l6-10 4 6 2-3 4 7z' fill='%23fff'/%3E%3C/svg%3E"
+
+# ---------- pembantu ----------
+def slugify(s):
+    s = re.sub(r"<[^>]+>", "", s).lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "bagian"
+
+CO = {"tip": "💡", "note": "ℹ️", "warn": "⚠️"}
+def shortcodes(t):
+    def rep(m):
+        kind, title, body = m.group(1), (m.group(2) or "").strip(), m.group(3).strip()
+        head = f"<strong>{title}</strong>" if title else ""
+        if not body.startswith("<p"):
+            body = f"<p>{body}</p>"
+        return f'<div class="co {kind}"><b aria-hidden="true">{CO[kind]}</b><div>{head}{body}</div></div>'
+    return re.sub(r"\[\[(tip|note|warn)([^\]]*)\]\](.*?)\[\[/\1\]\]", rep, t, flags=re.S)
+
+def wrap_tables(t):
+    return re.sub(r"(<table>.*?</table>)", r'<div class="tw">\1</div>', t, flags=re.S)
+
+def add_ids(t):
+    heads, seen = [], set()
+    def rep(m):
+        lvl, inner = m.group(1), m.group(2)
+        base = slugify(inner); sid = base; n = 2
+        while sid in seen:
+            sid = f"{base}-{n}"; n += 1
+        seen.add(sid)
+        if lvl == "2":
+            heads.append((sid, re.sub(r"<[^>]+>", "", inner)))
+        return f'<h{lvl} id="{sid}">{inner}<a class="a" href="#{sid}" aria-label="Tautan ke bagian ini">#</a></h{lvl}>'
+    return re.sub(r"<h([23])>(.*?)</h\1>", rep, t, flags=re.S), heads
+
+def text_of(t):
+    t = re.sub(r'<a class="a"[^>]*>.*?</a>', "", t, flags=re.S)
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", t, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", html.unescape(t)).strip()
+
+def url(sec, slug): return f"/{sec}/{slug}/"
+
+def nav_html(cur):
+    out = ['<a href="/"' + (' aria-current="page"' if cur == "/" else "") + '>Beranda docs</a>']
+    for sec, title, ico, pages in NAV:
+        out.append(f"<h4>{title}</h4>")
+        for slug, t, d in pages:
+            if d:
+                u = url(sec, slug)
+                out.append(f'<a href="{u}"' + (' aria-current="page"' if u == cur else "") + f">{t}</a>")
+            else:
+                out.append(f'<span class="soon">{t}<small>segera</small></span>')
+    return "\n".join(out)
+
+def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
+    canon = SITE + path
+    full_title = title if path == "/" else f"{title} — Docs GoWithDME"
+    return f"""<!DOCTYPE html>
+<html lang="id" data-base="/"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){{var t=null;try{{t=localStorage.getItem("gwm-theme")}}catch(e){{}}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}})()</script>
+<title>{html.escape(full_title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{canon}"><link rel="icon" href="{FAVICON}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Docs GoWithDME"><meta property="og:title" content="{html.escape(full_title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}">
+<meta name="theme-color" content="#0E5A46">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/docs.css">{extra_head}
+</head><body>
+<a class="skip" href="#isi">Lompat ke isi</a>
+<header class="bar">
+  <button class="ib menu-btn" id="menuBtn" type="button" aria-label="Buka menu panduan" aria-expanded="false">☰</button>
+  <a class="logo" href="/"><i aria-hidden="true">▲</i>GoWithDME <em>Docs</em></a>
+  <span class="sp"></span>
+  <button class="sbtn" type="button" data-search aria-label="Cari di panduan"><span>Cari panduan…</span><kbd>Ctrl K</kbd></button>
+  <a class="top-link" href="{MAIN}">Ke situs</a>
+  <button class="ib" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">☾</button>
+</header>
+<div class="wrap">
+<nav class="nav" aria-label="Daftar panduan">
+{nav_html(path)}
+</nav>
+<main id="isi">
+{body}
+</main>
+<aside class="toc" aria-label="Di halaman ini">{toc}</aside>
+</div>
+<footer>© {YEAR} GoWithDME · <a href="{MAIN}">gowithdme.com</a> · <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> · <a href="{MAIN}privacy">Privasi</a> · <a href="{MAIN}terms">Syarat</a></footer>
+<dialog class="sd" id="sd" aria-label="Cari panduan"><div class="sp-box"><div class="sp-in"><span aria-hidden="true">🔎</span><input id="sq" type="search" placeholder="Cari: patungan, lupa password, kalender…" autocomplete="off" aria-label="Kata kunci"><kbd>Esc</kbd></div><div class="sp-res" id="sres"></div></div></dialog>
+<script src="/assets/docs.js" defer></script>
+</body></html>
+"""
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "assets").mkdir(parents=True)
+    for f in (ROOT / "assets").glob("*"):
+        shutil.copy(f, OUT / "assets" / f.name)
+
+    flat = [(sec, st, ico, slug, t, d) for sec, st, ico, pages in NAV for slug, t, d in pages if d]
+    index, urls = [], ["/"]
+    problems = []
+
+    for i, (sec, st, ico, slug, title, desc) in enumerate(flat):
+        src = ROOT / "content" / sec / f"{slug}.html"
+        if not src.exists():
+            problems.append(f"isi belum ada: {src}"); continue
+        raw = wrap_tables(shortcodes(src.read_text(encoding="utf-8")))
+        raw, heads = add_ids(raw)
+        u = url(sec, slug)
+        toc = ("<b>Di halaman ini</b>" + "".join(f'<a href="#{s}">{html.escape(h)}</a>' for s, h in heads)) if heads else ""
+        prev = flat[i - 1] if i else None
+        nxt = flat[i + 1] if i + 1 < len(flat) else None
+        pn = '<div class="pn">'
+        pn += (f'<a href="{url(prev[0], prev[3])}"><small>← Sebelumnya</small><b>{prev[4]}</b></a>' if prev else "<span></span>")
+        pn += (f'<a class="n" href="{url(nxt[0], nxt[3])}"><small>Berikutnya →</small><b>{nxt[4]}</b></a>' if nxt else "")
+        pn += "</div>"
+        fb = f'<div class="fb"><p>Ada yang kurang jelas atau sudah tidak sesuai? Tulis ke <a href="mailto:halo@gowithdme.com?subject=Masukan%20docs%3A%20{html.escape(title)}">halo@gowithdme.com</a>, kami perbaiki.</p></div>'
+        body = (f'<article><p class="crumb"><a href="/">Docs</a> › {st}</p><h1>{title}</h1><p class="lead">{html.escape(desc)}</p>'
+                f"{raw}{fb}{pn}</article>")
+        out = OUT / sec / slug / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(layout(title, desc, u, body, toc), encoding="utf-8")
+        urls.append(u)
+        index.append({"u": u, "t": title, "s": st, "d": desc, "h": [h for _, h in heads], "b": text_of(raw)[:6000]})
+        # cek tautan internal
+        for m in re.finditer(r'href="(/[^"#]*)', raw):
+            tgt = m.group(1)
+            if tgt.startswith("/assets"): continue
+            ok = any(tgt == url(s, sl) for s, _, _, sl, _, _ in flat) or tgt == "/"
+            if not ok: problems.append(f"{u}: tautan rusak/belum ada {tgt}")
+
+    # beranda
+    cards = ""
+    for sec, st, ico, pages in NAV:
+        done = [p for p in pages if p[2]]
+        if not done: continue
+        first = done[0]
+        cards += f'<a class="card" href="{url(sec, first[0])}"><span class="ic">{ico}</span><b>{st}</b><span>{len(done)} halaman: ' + ", ".join(p[1] for p in done[:3]) + "</span></a>"
+    soon = [f"{st}" for sec, st, ico, pages in NAV if not any(p[2] for p in pages)]
+    home = f"""<div class="hero"><h1>Panduan lengkap <em>GoWithDME</em></h1>
+<p class="lead">Dari mencari konser dan open trip, mengajak teman jalan, sampai mengajukan event sendiri. Semua dijelaskan langkah demi langkah, dengan bahasa yang gampang.</p>
+<div class="row"><a class="btn" href="/mulai/apa-itu-gowithdme/">Mulai dari sini</a><button class="btn line" type="button" data-search>🔎 Cari panduan</button></div></div>
+<h2 id="topik" style="margin-top:44px">Pilih topik</h2>
+<div class="cards">{cards}</div>
+<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Docs ini dibangun bertahap</strong><p>Bagian yang belum selesai ({", ".join(soon)}) sudah tampil di menu samping dengan label “segera”. Butuh jawaban cepat? Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
+    (OUT / "index.html").write_text(layout("Panduan GoWithDME", "Panduan resmi GoWithDME: cara memakai portal info konser, festival, dan open trip gunung, mencari teman jalan, dan mengajukan event.", "/", home), encoding="utf-8")
+
+    nf = f'<article><h1>Halaman tidak ditemukan</h1><p class="lead">Alamat ini tidak ada di docs. Mungkin sudah dipindah, atau bagian itu belum selesai ditulis.</p><div class="row" style="display:flex;gap:10px"><a class="btn" href="/">Ke beranda docs</a><button class="btn line" data-search type="button">Cari panduan</button></div></article>'
+    (OUT / "404.html").write_text(layout("Tidak ditemukan", "Halaman tidak ditemukan.", "/404", nf), encoding="utf-8")
+
+    (OUT / "assets" / "search-index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    sm = ['<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"<url><loc>{SITE}{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>" for u in urls]
+    (OUT / "sitemap.xml").write_text("".join(sm) + "</urlset>", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "CNAME").write_text("docs.gowithdme.com\n", encoding="utf-8")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+
+    print(f"{len(index)} halaman dibangun -> {OUT}")
+    for p in problems: print("PERIKSA:", p)
+    return 1 if problems else 0
+
+if __name__ == "__main__":
+    sys.exit(main())

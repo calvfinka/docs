@@ -1,0 +1,47 @@
+<p>Kalkulator patungan membagi biaya bersama (transport, tiket, sewa tenda, logistik) menjadi tagihan <strong>per orang</strong> yang adil, sudah termasuk dana cadangan dan, bila perlu, jasa host. Kamu menemukannya di <strong>Alat Bantu Barengan</strong> pada halaman <a href="https://gowithdme.com/id/gunung" rel="noopener">Gunung</a>. Tanpa login, dan perhitungannya berjalan di perangkatmu.</p>
+
+<h2>Empat isian</h2>
+<div class="tw"><table>
+<tr><th>Isian</th><th>Arti</th><th>Bawaan</th><th>Batas</th></tr>
+<tr><td>Total biaya (Rp)</td><td>Jumlah semua biaya yang dibagi, sebelum cadangan.</td><td>kosong</td><td>0 ke atas</td></tr>
+<tr><td>Jumlah orang</td><td>Berapa orang yang patungan, termasuk kamu.</td><td>4</td><td>minimal 1</td></tr>
+<tr><td>Cadangan (%)</td><td>Dana penyangga untuk biaya tak terduga, seperti parkir atau selisih harga.</td><td>5</td><td>0 sampai 30</td></tr>
+<tr><td>Jasa Host / Admin (%)</td><td>Imbalan untuk yang mengurus pemesanan dan koordinasi. Boleh 0.</td><td>0</td><td>0 sampai 25</td></tr>
+</table></div>
+
+<h2>Rumus</h2>
+<pre><code>dengan cadangan   = total × (1 + cadangan%)
+jasa host         = dengan cadangan × host%
+total tagihan     = dengan cadangan + jasa host
+per orang         = total tagihan ÷ jumlah orang, dibulatkan ke atas Rp1.000</code></pre>
+<p>Hasil tampil sebagai <strong>Per orang: Rp…</strong>. Bila jasa host diisi, tampil juga total tagihan keseluruhan.</p>
+
+<h2>Contoh hitungan</h2>
+<h3>Tanpa jasa host</h3>
+<p>Biaya trip Rp1.200.000, 4 orang, cadangan 5%.</p>
+<ol>
+<li>Dengan cadangan: 1.200.000 × 1,05 = Rp1.260.000</li>
+<li>Per orang: 1.260.000 ÷ 4 = <strong>Rp315.000</strong></li>
+</ol>
+
+<h3>Dengan jasa host</h3>
+<p>Biaya Rp1.200.000, 4 orang, cadangan 5%, jasa host 10%.</p>
+<ol>
+<li>Dengan cadangan: Rp1.260.000</li>
+<li>Jasa host: 10% × 1.260.000 = Rp126.000</li>
+<li>Total tagihan: Rp1.386.000</li>
+<li>Per orang: 1.386.000 ÷ 4 = 346.500, dibulatkan ke atas menjadi <strong>Rp347.000</strong></li>
+</ol>
+
+<h3>Pembulatan</h3>
+<p>Biaya Rp850.000, 6 orang, cadangan 5%: 892.500 ÷ 6 = 148.750, jadi <strong>Rp149.000</strong> per orang.</p>
+
+[[note Kenapa selalu dibulatkan ke atas?]]Pembulatan memudahkan transfer, dan menjamin dana terkumpul tidak kurang dari kebutuhan. Akibatnya total yang terkumpul bisa sedikit lebih besar dari tagihan (di contoh host: 4 × 347.000 = Rp1.388.000). Selisih kecil itu sah dijadikan tambahan dana cadangan, atau dikembalikan di akhir trip bila disepakati.[[/note]]
+
+<h2>Tips memakai patungan</h2>
+<ul>
+<li><strong>Sepakati sebelum berangkat.</strong> Tulis rincian biaya dan persentase cadangan di grup supaya tidak ada salah paham.</li>
+<li><strong>Jasa host bersifat opsional.</strong> Kalau kamu yang menjadi host, sebutkan persentasenya secara terbuka sejak awal.</li>
+<li><strong>Catat pengeluaran nyata.</strong> Sisa cadangan sebaiknya dikembalikan atau dipakai untuk makan bersama.</li>
+<li><strong>Kalkulator ini hanya menghitung.</strong> Ia tidak mengumpulkan atau menahan uang siapa pun.</li>
+</ul>

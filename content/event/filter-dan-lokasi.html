@@ -1,0 +1,49 @@
+<p>Di bagian atas daftar event ada beberapa pilihan untuk mempersempit hasil. Semuanya bisa dikombinasikan.</p>
+
+<h2>Pilihan filter</h2>
+<div class="tw"><table>
+<tr><th>Filter</th><th>Pilihan</th></tr>
+<tr><td>Kota</td><td>Semua kota, atau salah satu dari 120+ kota/kabupaten. Angka di samping nama kota adalah jumlah event aktif di sana.</td></tr>
+<tr><td>Waktu</td><td>Semua waktu · Berlangsung sekarang · 7 hari ke depan · 30 hari ke depan</td></tr>
+<tr><td>Harga</td><td>Semua harga · Gratis · Berbayar</td></tr>
+<tr><td>Urutan</td><td>Paling dekat · Terbaru ditambahkan</td></tr>
+<tr><td>Ada ajakan</td><td>Tombol untuk hanya menampilkan event yang punya ajakan barengan</td></tr>
+<tr><td>Reset</td><td>Mengembalikan semua filter ke awal</td></tr>
+</table></div>
+
+[[note Soal filter harga]]Filter <em>Gratis</em> mencari event yang harganya tertulis “gratis” atau “free”. <em>Berbayar</em> mencari yang memuat angka harga. Event berlabel “Info menyusul” belum punya harga, jadi hanya tampil di <em>Semua harga</em>.[[/note]]
+
+<h2>Urutan “Terbaru ditambahkan”</h2>
+<p>Memakai urutan ini menampilkan event yang paling baru masuk ke GoWithDME, dan sebagian kartu diberi penanda <strong>Baru</strong> bila muncul sejak kunjunganmu sebelumnya. Cocok untuk mengecek “ada apa yang baru?”.</p>
+
+<h2>Memilih lokasi</h2>
+<p>Tekan pemilih lokasi untuk membuka jendela <strong>Jelajah Lokasi Indonesia</strong>. Kamu bisa memilih berurutan: wilayah makro, provinsi, lalu kota. Ada juga kotak cari untuk langsung mengetik nama kota.</p>
+
+<h3>Radius</h3>
+<p>Setelah memilih kota, perluas jangkauannya supaya tidak ketinggalan event di sekitar:</p>
+<ul>
+<li><strong>Kota ini saja</strong></li>
+<li><strong>+50 km terdekat</strong></li>
+<li><strong>+100 km terdekat</strong></li>
+<li><strong>Se-provinsi</strong></li>
+<li><strong>Se-wilayah makro</strong></li>
+</ul>
+<p>Contoh: tinggal di Bandung dan mau ke festival di Garut atau Cirebon? Pilih Bandung, lalu <em>Se-provinsi</em>.</p>
+
+<h3>Lokasi diingat</h3>
+<p>Lokasi yang kamu pilih disimpan di perangkat dan dipakai lagi saat kamu kembali. Ada satu pengecualian: ketika kamu <strong>mencari dengan kata kunci</strong> (nama event, artis, atau genre), pencarian dilakukan di seluruh Indonesia, supaya lokasi tersimpan tidak menyembunyikan hasil.</p>
+
+<h2>Tautan filter yang bisa dibagikan</h2>
+<p>Hasil filter tercermin di alamat halaman, jadi bisa dibagikan ke teman. Parameter yang dikenali:</p>
+<div class="tw"><table>
+<tr><th>Parameter</th><th>Fungsi</th><th>Contoh</th></tr>
+<tr><td><code>kat</code></td><td>Kategori</td><td><code>event?kat=konser</code></td></tr>
+<tr><td><code>kota</code></td><td>Kota</td><td><code>event?kota=bandung</code></td></tr>
+<tr><td><code>prov</code></td><td>Provinsi</td><td><code>event?prov=jawa-barat</code></td></tr>
+<tr><td><code>macro</code></td><td>Wilayah makro</td><td><code>event?macro=…</code></td></tr>
+<tr><td><code>rad</code></td><td>Radius (km)</td><td><code>event?kota=bandung&amp;rad=100</code></td></tr>
+<tr><td><code>q</code></td><td>Kata kunci</td><td><code>event?q=jazz</code></td></tr>
+<tr><td><code>artis</code>, <code>genre</code></td><td>Saring menurut artis atau genre</td><td><code>event?genre=rock</code></td></tr>
+<tr><td><code>sort=new</code></td><td>Urutan terbaru</td><td><code>event?sort=new</code></td></tr>
+</table></div>
+<p>Alamat lengkapnya: <code>https://gowithdme.com/id/event?kota=bandung&amp;rad=100</code>. Spasi ditulis sebagai <code>+</code> atau tanda hubung.</p>
