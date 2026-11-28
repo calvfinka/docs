@@ -167,3 +167,10 @@ dialog.sd::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.bar,.nav,.toc,.pn,.fb,footer{display:none}.wrap{display:block}}
+
+/* Screenshot */
+.shot{margin:22px auto;max-width:300px;text-align:center}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line,#d9e2df);border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.shot figcaption{margin-top:8px;font-size:.85rem;opacity:.75}
+.shots{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.shots .shot{margin:22px 0;flex:1 1 240px}
