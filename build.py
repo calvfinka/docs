@@ -18,6 +18,7 @@ NAV = [
    ("apa-itu-gowithdme", "Apa itu GoWithDME", "Kenali GoWithDME: portal info konser, festival, dan open trip gunung, plus cari teman jalan. Apa yang kami lakukan dan tidak lakukan."),
    ("daftar-dan-masuk", "Daftar dan masuk", "Cara membuat akun, masuk dengan email atau Google, dan memulihkan password yang lupa."),
    ("tampilan-dan-aplikasi", "Tampilan, mode hemat, dan aplikasi", "Tema terang/gelap, mode tampilan adaptif, memasang GoWithDME sebagai aplikasi, dan memakainya saat offline."),
+   ("pertanyaan-umum", "Pertanyaan umum", "Jawaban singkat untuk pertanyaan yang sering muncul tentang akun, ajakan, pesan, privasi, dan tampilan, plus daftar istilah."),
  ]),
  ("event", "Event", "🎟️", [
    ("menjelajah-event", "Menjelajah event", "Memahami daftar event: kategori, status (berlangsung, 7 hari ke depan, akan datang), tampilan kisi/daftar, dan event tersimpan."),
@@ -34,7 +35,7 @@ NAV = [
  ("teman", "Cari Teman", "🤝", [
    ("ikut-ajakan", "Ikut ajakan barengan", "Menemukan ajakan teman jalan, meminta gabung, menunggu persetujuan host, dan memakai Ajakan saya."),
    ("buat-ajakan", "Membuat ajakan", "Menjadi host: membuat ajakan untuk event atau ajakan bebas, mengatur jangkauan, dan menerima atau menolak peserta."),
-   ("aman-bertemu", "Aturan dan keamanan", "Aturan kontak WhatsApp, tips aman bertemu pertama kali, cara melapor, dan batas untuk akun baru."),
+   ("aman-bertemu", "Aturan dan keamanan", "Aturan kontak WhatsApp, tips aman bertemu pertama kali, dan cara melapor."),
  ]),
  ("komunitas", "Komunitas dan Pesan", "💬", [
    ("komunitas-kota", "Komunitas kota", "Papan kiriman per kota (cari teman, tanya info, tips), cara menulis dan membalas, serta grup chat kota."),
@@ -205,7 +206,7 @@ def main():
     if soon:
         help_note = f'''<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Docs ini dibangun bertahap</strong><p>Bagian yang belum selesai ({", ".join(soon)}) sudah tampil di menu samping dengan label “segera”. Butuh jawaban cepat? Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
     else:
-        help_note = f'''<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Butuh jawaban cepat?</strong><p>Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
+        help_note = f'''<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Butuh jawaban cepat?</strong><p>Lihat <a href="/mulai/pertanyaan-umum/">Pertanyaan umum</a>, <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> di situs utama, atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
     home = f"""<div class="hero"><h1>Panduan lengkap <em>GoWithDME</em></h1>
 <p class="lead">Dari mencari konser dan open trip, mengajak teman jalan, sampai mengajukan event sendiri. Semua dijelaskan langkah demi langkah, dengan bahasa yang gampang.</p>
 <div class="row"><a class="btn" href="/mulai/apa-itu-gowithdme/">Mulai dari sini</a><button class="btn line" type="button" data-search>🔎 Cari panduan</button></div></div>
