@@ -31,9 +31,19 @@ NAV = [
    ("checklist-perlengkapan", "Checklist perlengkapan", "Daftar perlengkapan pendakian interaktif: centang yang sudah siap, progres tersimpan otomatis di perangkatmu."),
    ("kalkulator-patungan", "Kalkulator patungan", "Membagi biaya trip dengan adil: cadangan, jasa host, dan pembulatan, lengkap dengan contoh hitungan."),
  ]),
- ("teman", "Cari Teman", "🤝", [("ikut-ajakan", "Ikut ajakan barengan", None), ("buat-ajakan", "Membuat ajakan", None), ("aman-bertemu", "Aturan dan keamanan", None)]),
- ("komunitas", "Komunitas dan Pesan", "💬", [("komunitas-kota", "Komunitas kota", None), ("pesan", "Pesan antar pengguna", None)]),
- ("profil", "Profil dan Privasi", "🔒", [("profil", "Profil", None), ("privasi-dan-lokasi", "Privasi dan lokasi", None)]),
+ ("teman", "Cari Teman", "🤝", [
+   ("ikut-ajakan", "Ikut ajakan barengan", "Menemukan ajakan teman jalan, meminta gabung, menunggu persetujuan host, dan memakai Ajakan saya."),
+   ("buat-ajakan", "Membuat ajakan", "Menjadi host: membuat ajakan untuk event atau ajakan bebas, mengatur jangkauan, dan menerima atau menolak peserta."),
+   ("aman-bertemu", "Aturan dan keamanan", "Aturan kontak WhatsApp, tips aman bertemu pertama kali, cara melapor, dan batas untuk akun baru."),
+ ]),
+ ("komunitas", "Komunitas dan Pesan", "💬", [
+   ("komunitas-kota", "Komunitas kota", "Papan kiriman per kota (cari teman, tanya info, tips), cara menulis dan membalas, serta grup chat kota."),
+   ("pesan", "Pesan antar pengguna", "Mengirim teks, gambar, dan voice note (maks. 5 MB). Pesan hilang dalam 10 menit. Permintaan pesan, blokir, dan lapor."),
+ ]),
+ ("profil", "Profil dan Privasi", "🔒", [
+   ("profil", "Profil", "Isi profil, cara mengedit, lencana, dasbor event mendatang dan favorit, serta melihat profil orang lain."),
+   ("privasi", "Privasi dan statistik tanpa cookie", "Tiga saklar privasi, daftar pengunjung terakhir, dan penghitung kunjungan anonim tanpa cookie."),
+ ]),
  ("tiket", "Pindah Tiket", "🎫", [("surat-kuasa", "Surat kuasa pindah tiket", None)]),
  ("penyelenggara", "Penyelenggara", "📣", [("poster-dan-hak-cipta", "Poster dan hak cipta", None), ("iklan-dan-lencana", "Iklan dan lencana", None)]),
  ("developer", "Developer", "🛠️", [("pasang-dari-nol", "Pasang dari nol", None), ("struktur-dan-build", "Struktur repo dan build", None), ("otomasi", "Otomasi dan sinkron", None)]),
