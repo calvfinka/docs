@@ -1,0 +1,71 @@
+<p>Halaman ini <strong>hanya untuk yang ingin mencoba situs di komputer sendiri</strong> atau membantu memperbaikinya. Kalau kamu cuma memakai GoWithDME untuk cari event dan teman jalan, halaman ini <strong>tidak perlu dibaca</strong>.</p>
+
+[[note Sekilas]]Bagian akun, ajakan, dan komunitas dikelola pemilik GoWithDME dan tidak dijelaskan di sini. Di salinan komputermu, fitur yang butuh akun tidak akan jalan, tetapi daftar event tetap tampil dari data cadangan.[[/note]]
+
+<h2>Cara situs dibuat</h2>
+<p>GoWithDME adalah situs dua bahasa (Indonesia dan Inggris). Isinya ditulis di berkas sumber, lalu <strong>satu skrip</strong> menyusunnya menjadi halaman jadi. Jadi kalau mau mengubah sesuatu, ubah <em>sumbernya</em>, lalu jalankan skrip itu lagi.</p>
+
+<h2>Yang dibutuhkan</h2>
+<div class="tw"><table>
+<tr><th>Perangkat lunak</th><th>Untuk apa</th><th>Wajib?</th></tr>
+<tr><td>Python 3</td><td>Menyusun dan menjalankan situs di komputer</td><td>Ya</td></tr>
+<tr><td>Git</td><td>Mengambil dan mengirim perubahan</td><td>Ya</td></tr>
+<tr><td>Node.js</td><td>Menjalankan tes otomatis</td><td>Opsional</td></tr>
+</table></div>
+<p>Tidak punya komputer yang cocok? Bisa memakai layanan komputer online yang sudah menyediakan Python dan Git. Kamu perlu izin akses ke folder proyek dari pemilik.</p>
+
+<h2>Mencoba di komputer</h2>
+<ol class="steps">
+<li><strong>Buka folder proyek</strong>Salin folder proyek situs utama ke komputermu, lalu masuk ke folder itu lewat terminal.</li>
+<li><strong>Jalankan situs</strong><pre><code>bash jalankan.sh</code></pre>Skrip ini menyusun situs lalu membukanya di alamat lokal.</li>
+<li><strong>Lihat di peramban</strong>Buka <code>http://localhost:8000/id/</code> untuk versi Indonesia atau <code>/en/</code> untuk Inggris.</li>
+<li><strong>Hentikan</strong>Tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> di terminal.</li>
+</ol>
+
+<h2>Mengubah sesuatu</h2>
+<p>Setelah mengubah berkas sumber, susun ulang supaya hasilnya ikut berubah:</p>
+<pre><code>python3 tools/build.py</code></pre>
+<p>Lalu muat ulang peramban. Bila ingin memeriksa dulu sebelum dikirim, jalankan:</p>
+<pre><code>npm run lint
+npm test</code></pre>
+
+<h3>Mana yang boleh diubah</h3>
+<div class="tw"><table>
+<tr><th>Folder</th><th>Isinya</th><th>Boleh diubah?</th></tr>
+<tr><td><code>src/</code></td><td>Sumber halaman</td><td>Ya</td></tr>
+<tr><td><code>tools/strings.py</code></td><td>Semua teks tampilan dalam dua bahasa</td><td>Ya</td></tr>
+<tr><td><code>css/</code>, <code>js/</code>, <code>assets/</code></td><td>Gaya, skrip, dan gambar</td><td>Ya</td></tr>
+<tr><td><code>data/</code></td><td>Data event cadangan</td><td>Jangan, terisi otomatis</td></tr>
+<tr><td><code>id/</code>, <code>en/</code></td><td>Halaman jadi</td><td><strong>Jangan</strong>, dibuat otomatis dan akan tertimpa</td></tr>
+</table></div>
+<p>Setiap teks baru ditulis dalam <strong>dua bahasa sekaligus</strong>.</p>
+
+<h2>Mengirim perubahan</h2>
+<ol class="steps">
+<li><strong>Susun ulang</strong><code>python3 tools/build.py</code></li>
+<li><strong>Simpan dan kirim</strong><pre><code>git add -A
+git commit -m "pesan singkat yang jelas"
+git push</code></pre></li>
+</ol>
+[[tip Kalau pengiriman ditolak]]Jalankan <code>git pull --rebase</code> dulu, lalu <code>git push</code> lagi. Ini terjadi bila ada perubahan lain yang masuk lebih dulu, misalnya dari pembaruan otomatis.[[/tip]]
+
+[[warn Jangan menyimpan rahasia di proyek]]Kata sandi, kunci, atau token tidak boleh ikut disimpan. Bila ada yang terlanjur tersimpan, anggap sudah bocor dan segera hubungi pemilik proyek.[[/warn]]
+
+<h2>Pembaruan otomatis</h2>
+<p>Dua pekerjaan berjalan sendiri setiap hari, jadi kamu tidak perlu mengurusnya:</p>
+<ul>
+<li><strong>Penyegaran konten.</strong> Event dan tulisan terbaru diambil, halaman disusun ulang, lalu hasilnya disimpan bila ada yang berubah.</li>
+<li><strong>Pengecekan harian.</strong> Memastikan layanan data tetap aktif dan jadwal otomatis tidak berhenti.</li>
+</ul>
+<p>Bila layanan data sedang bermasalah, pemilik proyek menerima pemberitahuan. Selama itu <strong>situs tetap menampilkan event</strong> dari data cadangan. Kalau perlu menjalankan penyegaran secara manual, minta pemilik proyek.</p>
+
+<h2>Masalah umum</h2>
+<div class="tw"><table>
+<tr><th>Gejala</th><th>Yang bisa dilakukan</th></tr>
+<tr><td>Perubahan tidak muncul di peramban</td><td>Susun ulang, lalu muat ulang keras atau hapus data situs di peramban.</td></tr>
+<tr><td>Event baru belum muncul di halaman statis</td><td>Tunggu beberapa menit. Bila belum juga, hubungi pemilik proyek.</td></tr>
+<tr><td>Pengiriman ditolak</td><td>Jalankan <code>git pull --rebase</code> lalu kirim lagi.</td></tr>
+</table></div>
+
+<h2>Situs docs ini</h2>
+<p>Docs ini disusun dengan cara serupa tetapi lebih ringan: isi halaman ditulis sebagai HTML di folder <code>content/</code>, lalu <code>python3 build.py</code> menyusunnya sambil memeriksa tautan yang rusak. Cara menambah halaman ada di berkas <code>README.md</code> proyek docs.</p>

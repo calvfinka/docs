@@ -53,12 +53,12 @@ NAV = [
    ("poster-dan-hak-cipta", "Poster dan hak cipta", "Aturan unggah poster, pernyataan izin publikasi, siapa pemilik konten, dan cara melapor bila karyamu dipakai tanpa izin."),
    ("iklan-dan-lencana", "Iklan dan lencana", "Paket Listing Komunitas, Sorotan Kota, dan Banner Nasional; cara memesan, tempat tayang, dan label Iklan/Sponsor/Partner/Promo."),
  ]),
- ("developer", "Developer", "terminal", [
-   ("pasang-dari-nol", "Pasang dari nol", "Menjalankan, menguji, dan mengirim perubahan situs GoWithDME dari komputer atau Codespaces."),
-   ("struktur-dan-build", "Struktur repo dan build", "Peta folder, mana yang boleh diedit, cara build bekerja, dan tugas harian pengembang."),
-   ("otomasi", "Otomasi dan sinkron", "Cara kerja Sinkron konten dan Jaga aktif di GitHub Actions, menjalankan manual, dan menangani masalah umum."),
- ]),
 ]
+
+# Di luar menu utama: tampil paling bawah di menu samping, dalam keadaan tertutup.
+DEV = ("developer", "Untuk Developer", "terminal", [
+ ("untuk-developer", "Untuk Developer", "Khusus yang ingin mencoba situs di komputer sendiri atau membantu memperbaikinya: cara menjalankan, mengubah, mengirim perubahan, dan pembaruan otomatis. Pengguna biasa tidak perlu membaca ini."),
+])
 
 # Ikon garis gaya Lucide: viewBox 24, garis 1.75, ujung bulat. Satu gaya untuk semua.
 SVG = {
@@ -138,6 +138,10 @@ def nav_html(cur):
                 out.append(f'<a href="{u}"' + (' aria-current="page"' if u == cur else "") + f">{t}</a>")
             else:
                 out.append(f'<span class="soon">{t}<small>segera</small></span>')
+    sec, title, ico, pages = DEV
+    opened = " open" if any(url(sec, sl) == cur for sl, _, _ in pages) else ""
+    links = "".join(f'<a href="{url(sec, sl)}"' + (' aria-current="page"' if url(sec, sl) == cur else "") + f">{t}</a>" for sl, t, d in pages)
+    out.append(f'<details class="dev"{opened}><summary>{title}</summary>{links}</details>')
     return "\n".join(out)
 
 def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
@@ -187,7 +191,8 @@ def main():
     for f in (ROOT / "assets").glob("*"):
         shutil.copy(f, OUT / "assets" / f.name)
 
-    flat = [(sec, st, ico, slug, t, d) for sec, st, ico, pages in NAV for slug, t, d in pages if d]
+    flat_main = [(sec, st, ico, slug, t, d) for sec, st, ico, pages in NAV for slug, t, d in pages if d]
+    flat = flat_main + [(DEV[0], DEV[1], DEV[2], slug, t, d) for slug, t, d in DEV[3] if d]
     index, urls = [], ["/"]
     problems = []
 
@@ -199,8 +204,9 @@ def main():
         raw, heads = add_ids(raw)
         u = url(sec, slug)
         toc = ("<b>Di halaman ini</b>" + "".join(f'<a href="#{s}">{html.escape(h)}</a>' for s, h in heads)) if heads else ""
-        prev = flat[i - 1] if i else None
-        nxt = flat[i + 1] if i + 1 < len(flat) else None
+        is_dev = sec == DEV[0]
+        prev = flat[i - 1] if i and not is_dev else None
+        nxt = flat[i + 1] if i + 1 < len(flat_main) and not is_dev else None
         pn = '<div class="pn">'
         pn += (f'<a href="{url(prev[0], prev[3])}"><small>← Sebelumnya</small><b>{prev[4]}</b></a>' if prev else "<span></span>")
         pn += (f'<a class="n" href="{url(nxt[0], nxt[3])}"><small>Berikutnya →</small><b>{nxt[4]}</b></a>' if nxt else "")
