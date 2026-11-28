@@ -81,6 +81,7 @@ SVG = {
  "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
  "menu": '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
  "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ "ig": '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
  "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 }
 def svg(name, size=24):
@@ -148,6 +149,20 @@ def nav_html(cur):
     out.append(f'<details class="dev"{opened}><summary>{title}</summary>{links}</details>')
     return "\n".join(out)
 
+# Footer mini v8 (meniru situs utama; docs beda domain, jadi alamat lengkap).
+FOOT_LINKS = [
+ ("Tentang", "https://gowithdme.com/id/about"), ("Bantuan", "https://gowithdme.com/id/bantuan"),
+ ("Blog", "https://blog.gowithdme.com"), ("Docs", "https://docs.gowithdme.com"), ("Search", "/search.html"),
+ ("Artis", "https://artis.gowithdme.com/id/"), ("Template", "https://gowithdme.com/id/template"),
+ ("Syarat", "https://gowithdme.com/id/terms"), ("Privasi", "https://gowithdme.com/id/privacy"),
+ ("Hak Cipta", "https://gowithdme.com/id/copyright"), ("Kontak", "https://gowithdme.com/id/bantuan#kontak"),
+ ("Sitemap", "/sitemap.xml"),
+]
+def foot_html():
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS)
+    ig = f'<a class="ft-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="Instagram GoWithDME">{svg("ig", 18)}</a>'
+    return f'<footer class="ft"><nav class="ft-n" aria-label="Tautan situs">{links}{ig}</nav><p>© {YEAR} GoWithDME. Poster dan hak cipta milik penyelenggara.</p></footer>'
+
 def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
     canon = SITE + path
     full_title = title if path == "/" else f"{title} — Docs GoWithDME"
@@ -170,6 +185,7 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
   <a class="logo" href="/" aria-label="GoWithDME Docs">{LOGO_MARK}{LOGO_WORD}<em>Docs</em></a>
   <span class="sp"></span>
   <button class="sbtn" type="button" data-search aria-label="Cari di panduan">{svg("search", 18)}<span>Cari panduan…</span><kbd>Ctrl K</kbd></button>
+  <a class="top-link tl-s" href="/search.html">Search</a>
   <a class="top-link" href="{MAIN}">Ke situs</a>
   <button class="ib" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">{svg("moon", 20)}</button>
 </header>
@@ -182,7 +198,7 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
 </main>
 <aside class="toc" aria-label="Di halaman ini">{toc}</aside>
 </div>
-<footer><a class="logo f-logo" href="/" aria-label="GoWithDME Docs">{LOGO_MARK}{LOGO_WORD}</a><p>© {YEAR} · <a href="{MAIN}">gowithdme.com</a> · <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> · <a href="{MAIN}privacy">Privasi</a> · <a href="{MAIN}terms">Syarat</a></p></footer>
+{foot_html()}
 <dialog class="sd" id="sd" aria-label="Cari panduan"><div class="sp-box"><div class="sp-in">{svg("search", 20)}<input id="sq" type="search" placeholder="Cari: patungan, lupa password, kalender…" autocomplete="off" aria-label="Kata kunci"><kbd>Esc</kbd></div><div class="sp-res" id="sres"></div></div></dialog>
 <script src="/assets/docs.js?v={ASSET_V}" defer></script>
 </body></html>
@@ -253,6 +269,16 @@ def main():
 <div class="cards">{cards}</div>
 {help_note}"""
     (OUT / "index.html").write_text(layout("Panduan GoWithDME", "Panduan resmi GoWithDME: cara memakai portal info konser, festival, dan open trip gunung, mencari teman jalan, dan mengajukan event.", "/", home), encoding="utf-8")
+
+    # halaman Search (halaman alat: tidak masuk NAV, tidak dihitung sebagai halaman panduan)
+    ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("patungan", "lupa password", "kalender", "surat kuasa"))
+    sp = (f'<article class="spage"><h1>Cari panduan</h1><p class="lead">Ketik kata kunci, hasil muncul langsung. Pencarian ini hanya mencari di panduan docs.</p>'
+          f'<form class="sf" role="search" action="/search.html" method="get" onsubmit="return false"><label class="sr" for="spq">Kata kunci</label>{svg("search", 20)}'
+          f'<input id="spq" name="q" type="search" placeholder="Cari: patungan, lupa password, kalender…" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="100"></form>'
+          f'<div class="sx" id="spex">Coba: {ex}</div>'
+          f'<p class="sps" id="spst" role="status" aria-live="polite"></p><ol class="sl" id="spl"></ol>'
+          f'<noscript><p class="sps">Pencarian butuh JavaScript. Pakai menu panduan di samping untuk menjelajah.</p></noscript></article>')
+    (OUT / "search.html").write_text(layout("Cari panduan", "Cari di semua panduan GoWithDME: ketik kata kunci dan hasil muncul langsung.", "/search.html", sp), encoding="utf-8")
 
     nf = f'<article><h1>Halaman tidak ditemukan</h1><p class="lead">Alamat ini tidak ada di docs. Mungkin sudah dipindah, atau bagian itu belum selesai ditulis.</p><div class="row" style="display:flex;gap:10px"><a class="btn" href="/">Ke beranda docs</a><button class="btn line" data-search type="button">Cari panduan</button></div></article>'
     (OUT / "404.html").write_text(layout("Tidak ditemukan", "Halaman tidak ditemukan.", "/404", nf), encoding="utf-8")
