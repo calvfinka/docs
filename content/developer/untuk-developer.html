@@ -1,71 +1,109 @@
 <p>Halaman ini <strong>hanya untuk yang ingin mencoba situs di komputer sendiri</strong> atau membantu memperbaikinya. Kalau kamu cuma memakai GoWithDME untuk cari event dan teman jalan, halaman ini <strong>tidak perlu dibaca</strong>.</p>
 
-[[note Sekilas]]Bagian akun, ajakan, dan komunitas dikelola pemilik GoWithDME dan tidak dijelaskan di sini. Di salinan komputermu, fitur yang butuh akun tidak akan jalan, tetapi daftar event tetap tampil dari data cadangan.[[/note]]
+<p>Isinya dua bagian: <a href="#panduan-pemula">Panduan Pemula</a> (kenali isi proyek) dan <a href="#ayo-ikutan-ngoding">Ayo Ikutan Ngoding</a> (unduh, jalankan, kirim perbaikan).</p>
 
-<h2>Cara situs dibuat</h2>
-<p>GoWithDME adalah situs dua bahasa (Indonesia dan Inggris). Isinya ditulis di berkas sumber, lalu <strong>satu skrip</strong> menyusunnya menjadi halaman jadi. Jadi kalau mau mengubah sesuatu, ubah <em>sumbernya</em>, lalu jalankan skrip itu lagi.</p>
+<h2>Panduan Pemula</h2>
+<p>GoWithDME adalah situs dua bahasa, Indonesia dan Inggris. Kamu mengubah <em>berkas sumber</em>, lalu sebuah skrip menyusunnya menjadi halaman jadi. Menyusun ini disebut <strong>build</strong>.</p>
 
-<h2>Yang dibutuhkan</h2>
+<h3>Folder dan berkas penting</h3>
+<div class="tw"><table>
+<tr><th>Folder atau berkas</th><th>Isinya</th></tr>
+<tr><td><code>src/</code></td><td>Sumber halaman. Berkas berawalan garis bawah, misalnya <code>_foot.html</code>, adalah potongan yang dipakai bersama</td></tr>
+<tr><td><code>tools/strings.py</code></td><td>Teks tampilan dalam dua bahasa</td></tr>
+<tr><td><code>tools/build.py</code></td><td>Skrip penyusun halaman</td></tr>
+<tr><td><code>css/</code></td><td>Warna dan tampilan. Desain publik ada di <code>style.css</code></td></tr>
+<tr><td><code>js/</code></td><td>Skrip yang membuat halaman interaktif</td></tr>
+<tr><td><code>assets/</code></td><td>Ikon dan gambar</td></tr>
+<tr><td><code>tests/</code></td><td>Tes otomatis</td></tr>
+<tr><td><code>jalankan.sh</code></td><td>Build lalu membuka situs di komputermu</td></tr>
+</table></div>
+
+<h3>Mau ubah apa, ubah di mana</h3>
+<div class="tw"><table>
+<tr><th>Yang mau diubah</th><th>Tempatnya</th></tr>
+<tr><td>Tulisan di tombol, menu, atau judul</td><td><code>tools/strings.py</code></td></tr>
+<tr><td>Susunan isi sebuah halaman</td><td><code>src/nama-halaman.html</code>, misalnya <code>src/gunung.html</code></td></tr>
+<tr><td>Bilah atas, menu, bagian bawah</td><td><code>src/_bar.html</code>, <code>src/_menu.html</code>, <code>src/_foot.html</code></td></tr>
+<tr><td>Isi halaman Tentang atau Template</td><td><code>src/about.id.body.html</code>, <code>src/template.id.body.html</code>, dan pasangannya berakhiran <code>.en.body.html</code></td></tr>
+<tr><td>Warna dan tampilan</td><td><code>css/</code></td></tr>
+<tr><td>Gambar atau ikon</td><td><code>assets/</code></td></tr>
+</table></div>
+<p>Naskah Privasi, Syarat, dan Hak Cipta adalah teks hukum. Tanyakan pemilik proyek sebelum mengubahnya.</p>
+
+<h3>Contoh: mengubah tulisan menu</h3>
+<p>Di <code>tools/strings.py</code>, tiap teks punya nama, versi Indonesia, lalu versi Inggris:</p>
+<pre><code>"nv_ai": ("Asisten AI", "AI assistant"),</code></pre>
+<p>Ubah tulisan di dalam tanda kutip, <strong>dua bahasa sekaligus</strong>. Jangan ubah nama di depan titik dua, dan jangan hapus tanda kutip, kurung, atau koma.</p>
+
+[[warn Jangan edit hasil build]]Folder id/ dan en/, berkas js/i18n.js, js/search-index.js, css/dsk.css, css/dsk-b.css, sitemap.xml, robots.txt, dan sw.js dibuat otomatis. Suntingan tangan di sana akan tertimpa. Folder data/ juga terisi otomatis, dan folder blog/ hanya halaman pengalih. Berkas atau folder lain yang tidak disebut di halaman ini sebaiknya dibiarkan.[[/warn]]
+
+<h3>Cara build</h3>
+<p>Jalankan dari folder utama proyek:</p>
+<pre><code>python3 tools/build.py</code></pre>
+<p>Tunggu sampai muncul tulisan <code>selesai</code>. Build bisa makan beberapa menit. Banyak berkas hasil bisa ikut berubah walau kamu hanya mengubah satu teks.</p>
+
+<h2>Ayo Ikutan Ngoding</h2>
+
+<h3>Yang dibutuhkan</h3>
 <div class="tw"><table>
 <tr><th>Perangkat lunak</th><th>Untuk apa</th><th>Wajib?</th></tr>
-<tr><td>Python 3</td><td>Menyusun dan menjalankan situs di komputer</td><td>Ya</td></tr>
-<tr><td>Git</td><td>Mengambil dan mengirim perubahan</td><td>Ya</td></tr>
-<tr><td>Node.js</td><td>Menjalankan tes otomatis</td><td>Opsional</td></tr>
+<tr><td>Python 3</td><td>Build dan menjalankan situs</td><td>Ya</td></tr>
+<tr><td>Git</td><td>Mengunduh proyek dan mengirim perubahan</td><td>Ya</td></tr>
+<tr><td>Node.js</td><td>Menjalankan pemeriksaan dan tes</td><td>Opsional</td></tr>
 </table></div>
-<p>Tidak punya komputer yang cocok? Bisa memakai layanan komputer online yang sudah menyediakan Python dan Git. Kamu perlu izin akses ke folder proyek dari pemilik.</p>
+<p>Perintah di bawah ditulis untuk terminal Linux, macOS, atau komputer online seperti Codespaces.</p>
 
-<h2>Mencoba di komputer</h2>
-<ol class="steps">
-<li><strong>Buka folder proyek</strong>Salin folder proyek situs utama ke komputermu, lalu masuk ke folder itu lewat terminal.</li>
-<li><strong>Jalankan situs</strong><pre><code>bash jalankan.sh</code></pre>Skrip ini menyusun situs lalu membukanya di alamat lokal.</li>
-<li><strong>Lihat di peramban</strong>Buka <code>http://localhost:8000/id/</code> untuk versi Indonesia atau <code>/en/</code> untuk Inggris.</li>
-<li><strong>Hentikan</strong>Tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> di terminal.</li>
-</ol>
+<h3>1. Unduh proyek</h3>
+<p>Alamat proyek tidak ditulis di sini. Minta alamat dan izin akses ke pemilik lewat <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>. Setelah dapat, ganti tulisan di dalam tanda kutip pada baris pertama:</p>
+<pre><code>ALAMAT="tempel-alamat-proyek-di-sini"
+git clone "$ALAMAT" gowithdme
+cd gowithdme</code></pre>
 
-<h2>Mengubah sesuatu</h2>
-<p>Setelah mengubah berkas sumber, susun ulang supaya hasilnya ikut berubah:</p>
-<pre><code>python3 tools/build.py</code></pre>
-<p>Lalu muat ulang peramban. Bila ingin memeriksa dulu sebelum dikirim, jalankan:</p>
+<h3>2. Jalankan di laptop</h3>
+<pre><code>bash jalankan.sh</code></pre>
+<p>Skrip ini melakukan build lalu menyalakan situs lokal. Tunggu sampai muncul tulisan <code>GoWithDME lokal</code>, lalu buka di peramban:</p>
+<pre><code>http://localhost:8000/id/</code></pre>
+<p>Versi Inggris ada di <code>/en/</code>. Di Codespaces, buka tab <em>PORTS</em>, pilih port 8000, lalu tambahkan <code>/id/</code> di alamatnya. Tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> di terminal untuk berhenti.</p>
+[[warn Hati-hati saat mencoba]]Salinan di komputermu bisa saja tersambung ke layanan asli. Jangan mengirim ajakan, kiriman, pesan, atau pengajuan percobaan.[[/warn]]
+
+<h3>3. Buat perubahan di cabang sendiri</h3>
+<p>Cabang adalah jalur kerja terpisah, supaya perubahanmu tidak langsung masuk ke situs utama.</p>
+<pre><code>git switch -c perbaikan-saya</code></pre>
+<p>Ubah berkasnya, lalu hentikan situs lokal (bila masih menyala) dan jalankan lagi <code>bash jalankan.sh</code> untuk melihat hasilnya.</p>
+
+<h3>4. Periksa</h3>
+<p>Bila Node.js terpasang:</p>
 <pre><code>npm run lint
 npm test</code></pre>
+<p>Sebaiknya jalankan juga <em>sebelum</em> mengubah apa pun, supaya kamu tahu mana kegagalan yang sudah ada dan mana yang baru.</p>
 
-<h3>Mana yang boleh diubah</h3>
-<div class="tw"><table>
-<tr><th>Folder</th><th>Isinya</th><th>Boleh diubah?</th></tr>
-<tr><td><code>src/</code></td><td>Sumber halaman</td><td>Ya</td></tr>
-<tr><td><code>tools/strings.py</code></td><td>Semua teks tampilan dalam dua bahasa</td><td>Ya</td></tr>
-<tr><td><code>css/</code>, <code>js/</code>, <code>assets/</code></td><td>Gaya, skrip, dan gambar</td><td>Ya</td></tr>
-<tr><td><code>data/</code></td><td>Data event cadangan</td><td>Jangan, terisi otomatis</td></tr>
-<tr><td><code>id/</code>, <code>en/</code></td><td>Halaman jadi</td><td><strong>Jangan</strong>, dibuat otomatis dan akan tertimpa</td></tr>
-</table></div>
-<p>Setiap teks baru ditulis dalam <strong>dua bahasa sekaligus</strong>.</p>
-
-<h2>Mengirim perubahan</h2>
-<ol class="steps">
-<li><strong>Susun ulang</strong><code>python3 tools/build.py</code></li>
-<li><strong>Simpan dan kirim</strong><pre><code>git add -A
-git commit -m "pesan singkat yang jelas"
-git push</code></pre></li>
-</ol>
-[[tip Kalau pengiriman ditolak]]Jalankan <code>git pull --rebase</code> dulu, lalu <code>git push</code> lagi. Ini terjadi bila ada perubahan lain yang masuk lebih dulu, misalnya dari pembaruan otomatis.[[/tip]]
-
-[[warn Jangan menyimpan rahasia di proyek]]Kata sandi, kunci, atau token tidak boleh ikut disimpan. Bila ada yang terlanjur tersimpan, anggap sudah bocor dan segera hubungi pemilik proyek.[[/warn]]
+<h3>5. Kirim perbaikan</h3>
+<p>Lihat dulu apa saja yang berubah:</p>
+<pre><code>git status</code></pre>
+<p>Pilih hanya berkas sumber yang kamu ubah. Contoh bila yang diubah teks tampilan:</p>
+<pre><code>git add tools/strings.py
+git commit -m "Perbaiki tulisan menu"
+git push -u origin perbaikan-saya</code></pre>
+<p>Setelah itu buka halaman proyek, buat <em>Pull Request</em> (permintaan penggabungan), dan jelaskan apa yang kamu ubah. Pemilik proyek yang memeriksa, melakukan build akhir, dan menggabungkannya. Berkas hasil build tidak perlu ikut dikirim.</p>
+[[tip Belum bisa mengirim?]]Kirim penjelasan perbaikanmu ke halo@gowithdme.com.[[/tip]]
+[[warn Jangan menyimpan rahasia di proyek]]Kata sandi dan data rahasia tidak boleh ikut dikirim. Bila terlanjur, anggap sudah bocor dan segera hubungi pemilik proyek.[[/warn]]
 
 <h2>Pembaruan otomatis</h2>
-<p>Dua pekerjaan berjalan sendiri setiap hari, jadi kamu tidak perlu mengurusnya:</p>
-<ul>
-<li><strong>Penyegaran konten.</strong> Event dan tulisan terbaru diambil, halaman disusun ulang, lalu hasilnya disimpan bila ada yang berubah.</li>
-<li><strong>Pengecekan harian.</strong> Memastikan layanan data tetap aktif dan jadwal otomatis tidak berhenti.</li>
-</ul>
-<p>Bila layanan data sedang bermasalah, pemilik proyek menerima pemberitahuan. Selama itu <strong>situs tetap menampilkan event</strong> dari data cadangan. Kalau perlu menjalankan penyegaran secara manual, minta pemilik proyek.</p>
+<p>Event dan tulisan terbaru disegarkan secara otomatis, jadi proyek bisa berubah tanpa ada orang yang mengedit. Sebelum mulai bekerja lagi, ambil versi terbaru:</p>
+<pre><code>git switch main
+git pull</code></pre>
+<p>Kalau ada perubahan lokal hasil build yang menghalangi, tanyakan pemilik proyek sebelum menghapus apa pun.</p>
 
 <h2>Masalah umum</h2>
 <div class="tw"><table>
 <tr><th>Gejala</th><th>Yang bisa dilakukan</th></tr>
-<tr><td>Perubahan tidak muncul di peramban</td><td>Susun ulang, lalu muat ulang keras atau hapus data situs di peramban.</td></tr>
-<tr><td>Event baru belum muncul di halaman statis</td><td>Tunggu beberapa menit. Bila belum juga, hubungi pemilik proyek.</td></tr>
-<tr><td>Pengiriman ditolak</td><td>Jalankan <code>git pull --rebase</code> lalu kirim lagi.</td></tr>
+<tr><td>Perubahan tidak muncul di peramban</td><td>Build ulang, lalu muat ulang keras atau hapus data situs di peramban</td></tr>
+<tr><td>Halaman lokal belum bisa dibuka</td><td>Tunggu sampai build selesai dan muncul tulisan <code>GoWithDME lokal</code></td></tr>
+<tr><td>Pengiriman ditolak</td><td>Jalankan <code>git pull --rebase</code>, lalu kirim lagi</td></tr>
 </table></div>
 
 <h2>Situs docs ini</h2>
-<p>Docs ini disusun dengan cara serupa tetapi lebih ringan: isi halaman ditulis sebagai HTML di folder <code>content/</code>, lalu <code>python3 build.py</code> menyusunnya sambil memeriksa tautan yang rusak. Cara menambah halaman ada di berkas <code>README.md</code> proyek docs.</p>
+<p>Docs adalah proyek terpisah. Isi halaman ada di folder <code>content/</code>, daftar menu ada di <code>build.py</code>. Setelah mengubah, build dan lihat hasilnya:</p>
+<pre><code>python3 build.py
+python3 -m http.server 8000 -d dist</code></pre>
+<p>Build docs sekaligus memeriksa tautan yang rusak.</p>
