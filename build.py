@@ -202,12 +202,16 @@ def main():
         first = done[0]
         cards += f'<a class="card" href="{url(sec, first[0])}"><span class="ic">{ico}</span><b>{st}</b><span>{len(done)} halaman: ' + ", ".join(p[1] for p in done[:3]) + "</span></a>"
     soon = [f"{st}" for sec, st, ico, pages in NAV if not any(p[2] for p in pages)]
+    if soon:
+        help_note = f'''<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Docs ini dibangun bertahap</strong><p>Bagian yang belum selesai ({", ".join(soon)}) sudah tampil di menu samping dengan label “segera”. Butuh jawaban cepat? Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
+    else:
+        help_note = f'''<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Butuh jawaban cepat?</strong><p>Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
     home = f"""<div class="hero"><h1>Panduan lengkap <em>GoWithDME</em></h1>
 <p class="lead">Dari mencari konser dan open trip, mengajak teman jalan, sampai mengajukan event sendiri. Semua dijelaskan langkah demi langkah, dengan bahasa yang gampang.</p>
 <div class="row"><a class="btn" href="/mulai/apa-itu-gowithdme/">Mulai dari sini</a><button class="btn line" type="button" data-search>🔎 Cari panduan</button></div></div>
 <h2 id="topik" style="margin-top:44px">Pilih topik</h2>
 <div class="cards">{cards}</div>
-<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Docs ini dibangun bertahap</strong><p>Bagian yang belum selesai ({", ".join(soon)}) sudah tampil di menu samping dengan label “segera”. Butuh jawaban cepat? Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
+{help_note}"""
     (OUT / "index.html").write_text(layout("Panduan GoWithDME", "Panduan resmi GoWithDME: cara memakai portal info konser, festival, dan open trip gunung, mencari teman jalan, dan mengajukan event.", "/", home), encoding="utf-8")
 
     nf = f'<article><h1>Halaman tidak ditemukan</h1><p class="lead">Alamat ini tidak ada di docs. Mungkin sudah dipindah, atau bagian itu belum selesai ditulis.</p><div class="row" style="display:flex;gap:10px"><a class="btn" href="/">Ke beranda docs</a><button class="btn line" data-search type="button">Cari panduan</button></div></article>'
