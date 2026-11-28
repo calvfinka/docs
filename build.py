@@ -12,54 +12,74 @@ SITE = "https://docs.gowithdme.com"
 MAIN = "https://gowithdme.com/id/"
 YEAR = date.today().year
 
-# (bagian, ikon, [(slug, judul, deskripsi singkat | None bila belum ditulis)])
+# (bagian, judul, kunci ikon (lihat SVG), [(slug, judul, deskripsi singkat | None bila belum ditulis)])
 NAV = [
- ("mulai", "Mulai", "🚀", [
+ ("mulai", "Mulai", "rocket", [
    ("apa-itu-gowithdme", "Apa itu GoWithDME", "Kenali GoWithDME: portal info konser, festival, dan open trip gunung, plus cari teman jalan. Apa yang kami lakukan dan tidak lakukan."),
    ("daftar-dan-masuk", "Daftar dan masuk", "Cara membuat akun, masuk dengan email atau Google, dan memulihkan password yang lupa."),
    ("tampilan-dan-aplikasi", "Tampilan, mode hemat, dan aplikasi", "Tema terang/gelap, mode tampilan adaptif, memasang GoWithDME sebagai aplikasi, dan memakainya saat offline."),
    ("pertanyaan-umum", "Pertanyaan umum", "Jawaban singkat untuk pertanyaan yang sering muncul tentang akun, ajakan, pesan, privasi, dan tampilan, plus daftar istilah."),
  ]),
- ("event", "Event", "🎟️", [
+ ("event", "Event", "ticket", [
    ("menjelajah-event", "Menjelajah event", "Memahami daftar event: kategori, status (berlangsung, 7 hari ke depan, akan datang), tampilan kisi/daftar, dan event tersimpan."),
    ("filter-dan-lokasi", "Filter dan lokasi", "Menyaring event menurut kota, radius, waktu, harga, dan urutan. Termasuk alamat tautan filter yang bisa dibagikan."),
    ("pencarian", "Pencarian", "Satu kotak cari untuk event, kota, gunung, dan halaman. Pintasan keyboard dan awalan seperti event: dan kota:."),
    ("detail-event", "Membaca detail event", "Arti tiap bagian di kartu detail event: tanggal, harga, line-up, tombol tiket, kalender .ics, peta, dan bagikan."),
    ("ajukan-event", "Mengajukan event", "Panduan mengisi formulir pengajuan event atau open trip, sampai disetujui admin."),
  ]),
- ("gunung", "Gunung", "⛰️", [
+ ("gunung", "Gunung", "mountain", [
    ("open-trip-gunung", "Open trip gunung", "Mencari open trip pendakian, membaca info kuota, kesulitan, dan ketinggian, serta tips memilih penyelenggara."),
    ("checklist-perlengkapan", "Checklist perlengkapan", "Daftar perlengkapan pendakian interaktif: centang yang sudah siap, progres tersimpan otomatis di perangkatmu."),
    ("kalkulator-patungan", "Kalkulator patungan", "Membagi biaya trip dengan adil: cadangan, jasa host, dan pembulatan, lengkap dengan contoh hitungan."),
  ]),
- ("teman", "Cari Teman", "🤝", [
+ ("teman", "Cari Teman", "users", [
    ("ikut-ajakan", "Ikut ajakan barengan", "Menemukan ajakan teman jalan, meminta gabung, menunggu persetujuan host, dan memakai Ajakan saya."),
    ("buat-ajakan", "Membuat ajakan", "Menjadi host: membuat ajakan untuk event atau ajakan bebas, mengatur jangkauan, dan menerima atau menolak peserta."),
    ("aman-bertemu", "Aturan dan keamanan", "Aturan kontak WhatsApp, tips aman bertemu pertama kali, dan cara melapor."),
  ]),
- ("komunitas", "Komunitas dan Pesan", "💬", [
+ ("komunitas", "Komunitas dan Pesan", "message", [
    ("komunitas-kota", "Komunitas kota", "Papan kiriman per kota (cari teman, tanya info, tips), cara menulis dan membalas, serta grup chat kota."),
    ("pesan", "Pesan antar pengguna", "Mengirim teks, gambar, dan voice note (maks. 5 MB). Pesan hilang dalam 10 menit. Permintaan pesan, blokir, dan lapor."),
  ]),
- ("profil", "Profil dan Privasi", "🔒", [
+ ("profil", "Profil dan Privasi", "lock", [
    ("profil", "Profil", "Isi profil, cara mengedit, lencana, dasbor event mendatang dan favorit, serta melihat profil orang lain."),
    ("privasi", "Privasi dan statistik tanpa cookie", "Tiga saklar privasi, daftar pengunjung terakhir, dan penghitung kunjungan anonim tanpa cookie."),
  ]),
- ("tiket", "Pindah Tiket", "🎫", [
+ ("tiket", "Pindah Tiket", "swap", [
    ("surat-kuasa", "Surat kuasa pindah tiket", "Membuat surat kuasa atau pernyataan pengalihan tiket (PDF/Word) yang terisi data event dan identitas. Foto KTP dibaca di perangkatmu, tidak diunggah."),
  ]),
- ("penyelenggara", "Penyelenggara", "📣", [
+ ("penyelenggara", "Penyelenggara", "megaphone", [
    ("poster-dan-hak-cipta", "Poster dan hak cipta", "Aturan unggah poster, pernyataan izin publikasi, siapa pemilik konten, dan cara melapor bila karyamu dipakai tanpa izin."),
    ("iklan-dan-lencana", "Iklan dan lencana", "Paket Listing Komunitas, Sorotan Kota, dan Banner Nasional; cara memesan, tempat tayang, dan label Iklan/Sponsor/Partner/Promo."),
  ]),
- ("developer", "Developer", "🛠️", [
+ ("developer", "Developer", "terminal", [
    ("pasang-dari-nol", "Pasang dari nol", "Menjalankan, menguji, dan mengirim perubahan situs GoWithDME dari komputer atau Codespaces."),
    ("struktur-dan-build", "Struktur repo dan build", "Peta folder, mana yang boleh diedit, cara build bekerja, dan tugas harian pengembang."),
    ("otomasi", "Otomasi dan sinkron", "Cara kerja Sinkron konten dan Jaga aktif di GitHub Actions, menjalankan manual, dan menangani masalah umum."),
  ]),
 ]
 
-ICONS = {"mulai": "🚀", "event": "🎟️", "gunung": "⛰️"}
+# Ikon garis gaya Lucide: viewBox 24, garis 1.75, ujung bulat. Satu gaya untuk semua.
+SVG = {
+ "rocket": '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+ "ticket": '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+ "mountain": '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+ "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ "message": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ "lock": '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ "swap": '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+ "megaphone": '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ "terminal": '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+ "bulb": '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+ "info": '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ "alert": '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ "menu": '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+ "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+}
+def svg(name, size=24):
+    return f'<svg class="i" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{SVG[name]}</svg>'
 
 FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5A46'/%3E%3Cpath d='M8 22l6-10 4 6 2-3 4 7z' fill='%23fff'/%3E%3C/svg%3E"
 
@@ -69,7 +89,7 @@ def slugify(s):
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return s or "bagian"
 
-CO = {"tip": "💡", "note": "ℹ️", "warn": "⚠️"}
+CO = {"tip": svg("bulb", 20), "note": svg("info", 20), "warn": svg("alert", 20)}
 def shortcodes(t):
     def rep(m):
         kind, title, body = m.group(1), (m.group(2) or "").strip(), m.group(3).strip()
@@ -133,12 +153,12 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
 </head><body>
 <a class="skip" href="#isi">Lompat ke isi</a>
 <header class="bar">
-  <button class="ib menu-btn" id="menuBtn" type="button" aria-label="Buka menu panduan" aria-expanded="false">☰</button>
+  <button class="ib menu-btn" id="menuBtn" type="button" aria-label="Buka menu panduan" aria-expanded="false">{svg("menu", 20)}</button>
   <a class="logo" href="/"><i aria-hidden="true">▲</i>GoWithDME <em>Docs</em></a>
   <span class="sp"></span>
-  <button class="sbtn" type="button" data-search aria-label="Cari di panduan"><span>Cari panduan…</span><kbd>Ctrl K</kbd></button>
+  <button class="sbtn" type="button" data-search aria-label="Cari di panduan">{svg("search", 18)}<span>Cari panduan…</span><kbd>Ctrl K</kbd></button>
   <a class="top-link" href="{MAIN}">Ke situs</a>
-  <button class="ib" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">☾</button>
+  <button class="ib" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">{svg("moon", 20)}</button>
 </header>
 <div class="wrap">
 <nav class="nav" aria-label="Daftar panduan">
@@ -150,7 +170,7 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
 <aside class="toc" aria-label="Di halaman ini">{toc}</aside>
 </div>
 <footer>© {YEAR} GoWithDME · <a href="{MAIN}">gowithdme.com</a> · <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> · <a href="{MAIN}privacy">Privasi</a> · <a href="{MAIN}terms">Syarat</a></footer>
-<dialog class="sd" id="sd" aria-label="Cari panduan"><div class="sp-box"><div class="sp-in"><span aria-hidden="true">🔎</span><input id="sq" type="search" placeholder="Cari: patungan, lupa password, kalender…" autocomplete="off" aria-label="Kata kunci"><kbd>Esc</kbd></div><div class="sp-res" id="sres"></div></div></dialog>
+<dialog class="sd" id="sd" aria-label="Cari panduan"><div class="sp-box"><div class="sp-in">{svg("search", 20)}<input id="sq" type="search" placeholder="Cari: patungan, lupa password, kalender…" autocomplete="off" aria-label="Kata kunci"><kbd>Esc</kbd></div><div class="sp-res" id="sres"></div></div></dialog>
 <script src="/assets/docs.js" defer></script>
 </body></html>
 """
@@ -201,15 +221,19 @@ def main():
         done = [p for p in pages if p[2]]
         if not done: continue
         first = done[0]
-        cards += f'<a class="card" href="{url(sec, first[0])}"><span class="ic">{ico}</span><b>{st}</b><span>{len(done)} halaman: ' + ", ".join(p[1] for p in done[:3]) + "</span></a>"
+        names = " · ".join(html.escape(p[1]) for p in done[:3])
+        more = f" · +{len(done) - 3} lainnya" if len(done) > 3 else ""
+        cards += (f'<a class="card" href="{url(sec, first[0])}"><span class="ic">{svg(ico)}</span>'
+                  f'<span class="tx"><b>{st}</b><span class="d">{names}{more}</span></span>'
+                  f'<span class="m">{len(done)} halaman {svg("arrow", 16)}</span></a>')
     soon = [f"{st}" for sec, st, ico, pages in NAV if not any(p[2] for p in pages)]
     if soon:
-        help_note = f'''<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Docs ini dibangun bertahap</strong><p>Bagian yang belum selesai ({", ".join(soon)}) sudah tampil di menu samping dengan label “segera”. Butuh jawaban cepat? Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
+        help_note = f'''<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>Docs ini dibangun bertahap</strong><p>Bagian yang belum selesai ({", ".join(soon)}) sudah tampil di menu samping dengan label “segera”. Butuh jawaban cepat? Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
     else:
-        help_note = f'''<div class="co note"><b aria-hidden="true">ℹ️</b><div><strong>Butuh jawaban cepat?</strong><p>Lihat <a href="/mulai/pertanyaan-umum/">Pertanyaan umum</a>, <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> di situs utama, atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
+        help_note = f'''<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>Butuh jawaban cepat?</strong><p>Lihat <a href="/mulai/pertanyaan-umum/">Pertanyaan umum</a>, <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> di situs utama, atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
     home = f"""<div class="hero"><h1>Panduan lengkap <em>GoWithDME</em></h1>
 <p class="lead">Dari mencari konser dan open trip, mengajak teman jalan, sampai mengajukan event sendiri. Semua dijelaskan langkah demi langkah, dengan bahasa yang gampang.</p>
-<div class="row"><a class="btn" href="/mulai/apa-itu-gowithdme/">Mulai dari sini</a><button class="btn line" type="button" data-search>🔎 Cari panduan</button></div></div>
+<div class="row"><a class="btn" href="/mulai/apa-itu-gowithdme/">Mulai dari sini</a><button class="btn line" type="button" data-search>{svg("search", 18)}Cari panduan</button></div></div>
 <h2 id="topik" style="margin-top:44px">Pilih topik</h2>
 <div class="cards">{cards}</div>
 {help_note}"""
