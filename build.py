@@ -54,6 +54,7 @@ NAV = [
  ("penyelenggara", "Penyelenggara", "megaphone", [
    ("poster-dan-hak-cipta", "Poster dan hak cipta", "Aturan unggah poster, pernyataan izin publikasi, siapa pemilik konten, dan cara melapor bila karyamu dipakai tanpa izin."),
    ("iklan-dan-lencana", "Iklan dan lencana", "Paket Listing Komunitas, Sorotan Kota, dan Banner Nasional; cara memesan, tempat tayang, dan label Iklan/Sponsor/Partner/Promo."),
+   ("template-blogger", "Template Blogger", "Template Blogger gratis GWM Majalah: cara mengunduh, memasang, mengatur tampilan lewat Mode Atur, dan aturan pemakaiannya."),
  ]),
 ]
 
