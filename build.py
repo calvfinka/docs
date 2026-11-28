@@ -19,6 +19,7 @@ NAV = [
    ("apa-itu-gowithdme", "Apa itu GoWithDME", "Kenali GoWithDME: portal info konser, festival, dan open trip gunung, plus cari teman jalan. Apa yang kami lakukan dan tidak lakukan."),
    ("daftar-dan-masuk", "Daftar dan masuk", "Cara membuat akun, masuk dengan email atau Google, dan memulihkan password yang lupa."),
    ("tampilan-dan-aplikasi", "Tampilan, mode hemat, dan aplikasi", "Tema terang/gelap, mode tampilan adaptif, memasang GoWithDME sebagai aplikasi, dan memakainya saat offline."),
+   ("dea-ai", "Dea AI (asisten)", "Asisten AI GoWithDME: cara membuka dan memakai, pencarian web, lampiran, suara, slide, batas pemakaian, privasi, dan fitur yang segera hadir."),
    ("pertanyaan-umum", "Pertanyaan umum", "Jawaban singkat untuk pertanyaan yang sering muncul tentang akun, ajakan, pesan, privasi, dan tampilan, plus daftar istilah."),
  ]),
  ("event", "Event", "ticket", [
