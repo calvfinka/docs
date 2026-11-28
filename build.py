@@ -44,9 +44,18 @@ NAV = [
    ("profil", "Profil", "Isi profil, cara mengedit, lencana, dasbor event mendatang dan favorit, serta melihat profil orang lain."),
    ("privasi", "Privasi dan statistik tanpa cookie", "Tiga saklar privasi, daftar pengunjung terakhir, dan penghitung kunjungan anonim tanpa cookie."),
  ]),
- ("tiket", "Pindah Tiket", "🎫", [("surat-kuasa", "Surat kuasa pindah tiket", None)]),
- ("penyelenggara", "Penyelenggara", "📣", [("poster-dan-hak-cipta", "Poster dan hak cipta", None), ("iklan-dan-lencana", "Iklan dan lencana", None)]),
- ("developer", "Developer", "🛠️", [("pasang-dari-nol", "Pasang dari nol", None), ("struktur-dan-build", "Struktur repo dan build", None), ("otomasi", "Otomasi dan sinkron", None)]),
+ ("tiket", "Pindah Tiket", "🎫", [
+   ("surat-kuasa", "Surat kuasa pindah tiket", "Membuat surat kuasa atau pernyataan pengalihan tiket (PDF/Word) yang terisi data event dan identitas. Foto KTP dibaca di perangkatmu, tidak diunggah."),
+ ]),
+ ("penyelenggara", "Penyelenggara", "📣", [
+   ("poster-dan-hak-cipta", "Poster dan hak cipta", "Aturan unggah poster, pernyataan izin publikasi, siapa pemilik konten, dan cara melapor bila karyamu dipakai tanpa izin."),
+   ("iklan-dan-lencana", "Iklan dan lencana", "Paket Listing Komunitas, Sorotan Kota, dan Banner Nasional; cara memesan, tempat tayang, dan label Iklan/Sponsor/Partner/Promo."),
+ ]),
+ ("developer", "Developer", "🛠️", [
+   ("pasang-dari-nol", "Pasang dari nol", "Menjalankan, menguji, dan mengirim perubahan situs GoWithDME dari komputer atau Codespaces."),
+   ("struktur-dan-build", "Struktur repo dan build", "Peta folder, mana yang boleh diedit, cara build bekerja, dan tugas harian pengembang."),
+   ("otomasi", "Otomasi dan sinkron", "Cara kerja Sinkron konten dan Jaga aktif di GitHub Actions, menjalankan manual, dan menangani masalah umum."),
+ ]),
 ]
 
 ICONS = {"mulai": "🚀", "event": "🎟️", "gunung": "⛰️"}

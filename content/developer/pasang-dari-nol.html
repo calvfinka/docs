@@ -1,0 +1,43 @@
+<p>Halaman ini untuk kamu yang ingin <strong>menjalankan situs GoWithDME di komputer sendiri</strong>: untuk mencoba, memperbaiki teks, atau ikut berkontribusi. Cukup Python dan sedikit terminal. Tampilan, halaman statis, dan pencarian bisa dicoba tanpa pengaturan tambahan.</p>
+
+[[note Cakupan halaman ini]]Docs publik hanya membahas bagian front-end: membangun dan melihat halaman. Pengaturan layanan backend (akun, ajakan, komunitas) dikelola pemilik proyek dan tidak dijelaskan di sini. Tanpa backend, fitur yang butuh akun tidak akan berfungsi di salinan lokalmu, sedangkan daftar event tetap tampil dari berkas cadangan.[[/note]]
+
+<h2>Yang dibutuhkan</h2>
+<div class="tw"><table>
+<tr><th>Perangkat lunak</th><th>Untuk apa</th><th>Wajib?</th></tr>
+<tr><td>Python 3</td><td>Membangun situs dan menyajikannya secara lokal</td><td>Ya</td></tr>
+<tr><td>Git</td><td>Mengambil dan mengirim perubahan</td><td>Ya</td></tr>
+<tr><td>Node.js</td><td>Menjalankan tes dan pemeriksaan sintaks (<code>npm test</code>, <code>npm run lint</code>)</td><td>Opsional</td></tr>
+</table></div>
+<p>Tidak punya komputer yang cocok? Pakai <strong>GitHub Codespaces</strong>: Python dan Git sudah tersedia di terminalnya, dan kamu bisa membuka hasilnya lewat tab <em>Ports</em>.</p>
+
+<h2>Menjalankan situs</h2>
+<ol class="steps">
+<li><strong>Ambil repo</strong>Salin (<code>git clone</code>) repo situs utama ke komputermu, atau buka di Codespaces. Kamu perlu hak akses ke repo itu.</li>
+<li><strong>Masuk ke folder repo</strong><pre><code>cd nama-folder-repo</code></pre></li>
+<li><strong>Jalankan skrip</strong><pre><code>bash jalankan.sh</code></pre>Skrip ini membangun ulang situs lalu menyajikannya di port 8000. Penyaji lokal meniru perilaku GitHub Pages: alamat bersih (tanpa <code>.html</code>) dan halaman 404 yang sama.</li>
+<li><strong>Buka di peramban</strong>Alamatnya <code>http://localhost:8000/id/</code> (Indonesia) atau <code>/en/</code> (Inggris). Di Codespaces, buka tab <strong>Ports</strong>, klik ikon globe di port 8000, lalu tambahkan <code>/id/</code> di ujung alamat.</li>
+<li><strong>Hentikan</strong>Tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> di terminal.</li>
+</ol>
+
+<h2>Mengubah lalu melihat hasilnya</h2>
+<p>Situs dibangun dari sumber, jadi setiap perubahan teks atau tata letak harus <em>dibangun ulang</em>:</p>
+<pre><code>python3 tools/build.py</code></pre>
+<p>Muat ulang peramban setelah build selesai. Detailnya ada di <a href="/developer/struktur-dan-build/">Struktur repo dan build</a>.</p>
+
+<h2>Menguji</h2>
+<pre><code>npm run lint    # periksa sintaks semua skrip
+npm test        # jalankan tes otomatis</code></pre>
+<p>Tes mencakup logika murni seperti pencarian, penyaringan lokasi, pindah tiket, filter kata, dan service worker. Jalankan keduanya sebelum mengirim perubahan.</p>
+
+<h2>Mengirim perubahan</h2>
+<ol class="steps">
+<li><strong>Bangun ulang</strong><code>python3 tools/build.py</code></li>
+<li><strong>Cek yang berubah</strong><code>git status</code>. Hasil build ikut ter-commit karena situs dilayani apa adanya.</li>
+<li><strong>Commit dan push</strong><pre><code>git add -A
+git commit -m "pesan singkat yang jelas"
+git push</code></pre></li>
+</ol>
+[[tip Kalau push ditolak]]Jalankan <code>git pull --rebase</code> dulu, lalu <code>git push</code> lagi. Ini terjadi bila ada perubahan lain yang masuk lebih dulu, misalnya dari <a href="/developer/otomasi/">sinkron otomatis</a>.[[/tip]]
+
+[[warn Jangan menaruh rahasia di repo]]Berkas konfigurasi hanya boleh berisi nilai yang memang publik. Kunci rahasia, kata sandi, dan token tidak boleh di-commit, termasuk di riwayat git. Bila kamu menemukan kunci rahasia terlanjur ter-commit, anggap sudah bocor dan segera hubungi pemilik proyek untuk menggantinya.[[/warn]]

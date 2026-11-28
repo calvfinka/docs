@@ -1,0 +1,50 @@
+<p>Situs GoWithDME adalah <strong>situs statis dua bahasa</strong> (Indonesia dan Inggris) yang dihasilkan oleh satu skrip build. Memahami pembagian antara <em>sumber</em> dan <em>hasil build</em> adalah kunci agar perubahanmu tidak tertimpa.</p>
+
+<h2>Peta folder</h2>
+<div class="tw"><table>
+<tr><th>Folder atau berkas</th><th>Isinya</th><th>Boleh diedit?</th></tr>
+<tr><td><code>src/</code></td><td>Sumber halaman: potongan bersama (<code>_*.html</code>), halaman, dan naskah panjang seperti syarat dan privasi per bahasa</td><td>Ya</td></tr>
+<tr><td><code>tools/</code></td><td>Skrip build dan perawatan. <code>build.py</code> membangun situs, <code>strings.py</code> menyimpan <strong>semua teks antarmuka</strong> dua bahasa</td><td>Ya</td></tr>
+<tr><td><code>js/</code></td><td>Skrip situs di peramban (aplikasi, pencarian, fitur sosial)</td><td>Ya, kecuali berkas hasil build</td></tr>
+<tr><td><code>css/</code></td><td>Gaya tampilan</td><td>Ya, kecuali berkas hasil build</td></tr>
+<tr><td><code>assets/</code></td><td>Ikon, gambar, dan poster yang disimpan di repo</td><td>Ya</td></tr>
+<tr><td><code>data/</code></td><td>Data event dan tulisan sebagai cadangan serta bahan halaman statis</td><td>Dibuat otomatis, jangan edit tangan</td></tr>
+<tr><td><code>tests/</code></td><td>Tes otomatis</td><td>Ya</td></tr>
+<tr><td><code>id/</code>, <code>en/</code></td><td>Halaman publik yang <strong>sudah jadi</strong>, termasuk satu halaman statis per event di <code>e/</code></td><td><strong>Jangan</strong>, dibuat otomatis</td></tr>
+</table></div>
+
+<h3>Berkas hasil build (jangan diedit tangan)</h3>
+<p><code>id/</code>, <code>en/</code>, <code>js/i18n.js</code>, <code>js/search-index.js</code>, <code>sitemap.xml</code>, <code>robots.txt</code>, dan <code>sw.js</code>. Bila kamu mengeditnya langsung, perubahan hilang pada build berikutnya. Ubah sumbernya.</p>
+
+<h2>Cara build bekerja</h2>
+<ol class="steps">
+<li><strong>Baca sumber</strong>Halaman dan potongan di <code>src/</code> serta semua teks di <code>tools/strings.py</code>.</li>
+<li><strong>Gabungkan per bahasa</strong>Setiap halaman dibuat dua kali: <code>/id/</code> dan <code>/en/</code>, lengkap dengan tag bahasa alternatif dan canonical.</li>
+<li><strong>Hasilkan berkas pendukung</strong>Indeks pencarian, kamus teks untuk skrip, sitemap, robots, dan service worker.</li>
+<li><strong>Beri nomor versi</strong>Berkas CSS dan JS diberi parameter versi agar peramban memuat yang terbaru.</li>
+</ol>
+<pre><code>python3 tools/build.py</code></pre>
+<p>Alamat dasar untuk canonical dan sitemap sudah diatur ke domain resmi. Variabel lingkungan <code>GWM_SITE</code> hanya diisi bila kamu ingin membangun untuk alamat lain, misalnya untuk uji di domain sementara.</p>
+
+<h2>Tugas yang sering dilakukan</h2>
+<div class="tw"><table>
+<tr><th>Tugas</th><th>Cara</th></tr>
+<tr><td>Mengubah teks di situs</td><td>Edit kunci yang bersangkutan di <code>tools/strings.py</code> (isi Indonesia dan Inggris sekaligus), lalu <code>python3 tools/build.py</code>.</td></tr>
+<tr><td>Mengubah isi halaman atau tata letak</td><td>Edit berkas di <code>src/</code>, lalu build ulang.</td></tr>
+<tr><td>Mengubah gaya</td><td>Edit berkas di <code>css/</code>, lalu build ulang agar nomor versi diperbarui.</td></tr>
+<tr><td>Menambah tes</td><td>Tambah berkas <code>*.test.mjs</code> di <code>tests/</code>, jalankan <code>npm test</code>.</td></tr>
+</table></div>
+
+<h2>Prinsip yang dipakai</h2>
+<ul>
+<li><strong>Logika murni dipisah dari tampilan.</strong> Fungsi yang tidak butuh DOM (misalnya hitungan, penyaringan, validasi) ditaruh di berkas <code>*-core.js</code> dan diuji otomatis.</li>
+<li><strong>Dua bahasa selalu berpasangan.</strong> Setiap teks baru ditulis dalam Indonesia dan Inggris sekaligus.</li>
+<li><strong>Hemat data.</strong> Daftar event dimuat sekali dan dibagikan ke halaman serta pencarian. Bila layanan data gagal, situs memakai berkas cadangan.</li>
+<li><strong>Tanpa cookie pelacak.</strong> Lihat <a href="/profil/privasi/">Privasi dan statistik tanpa cookie</a>.</li>
+</ul>
+
+<h2>Offline dan aplikasi (PWA)</h2>
+<p>Build menghasilkan <code>sw.js</code> dari templat di <code>src/</code>. Service worker menyimpan halaman dan aset agar situs bisa dibuka tanpa sinyal, dan membuang cache lama setiap versi build berganti. Halaman <code>offline.html</code> tampil bila halaman belum tersimpan dan tidak ada koneksi. Bila perubahan tidak muncul di peramban, coba muat ulang keras atau hapus data situs. Sisi pengguna dijelaskan di <a href="/mulai/tampilan-dan-aplikasi/">Tampilan, mode hemat, dan aplikasi</a>.</p>
+
+<h2>Docs ini sendiri</h2>
+<p>Situs docs ini memakai pendekatan serupa tetapi lebih ringan: isi halaman ditulis sebagai HTML di <code>content/&lt;bagian&gt;/&lt;slug&gt;.html</code>, daftar halaman ada di <code>NAV</code> dalam <code>build.py</code>, dan <code>python3 build.py</code> membangun semuanya ke folder <code>dist/</code> sambil memeriksa tautan internal yang rusak. Pintasan isi (<code>[[tip]]</code>, <code>[[note]]</code>, <code>[[warn]]</code>) dan komponen langkah-demi-langkah dijelaskan di <code>README.md</code> repo docs.</p>

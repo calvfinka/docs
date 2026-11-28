@@ -1,0 +1,55 @@
+<p>Beberapa pekerjaan berjalan sendiri lewat <strong>GitHub Actions</strong> supaya situs tetap segar tanpa campur tangan manual. Halaman ini menjelaskan apa yang berjalan, kapan, dan cara memeriksanya bila ada masalah.</p>
+
+<h2>Gambaran singkat</h2>
+<div class="tw"><table>
+<tr><th>Otomasi</th><th>Kapan jalan</th><th>Tugasnya</th></tr>
+<tr><td><strong>Sinkron konten</strong></td><td>Setiap hari dini hari (cadangan), segera setelah konten baru terbit, atau manual</td><td>Mengambil event dan tulisan terbit, membangun ulang situs, dan menyimpan hasilnya bila ada perubahan</td></tr>
+<tr><td><strong>Jaga aktif</strong></td><td>Setiap hari pagi hari WIB, atau manual</td><td>Memastikan layanan data masih menjawab dan workflow terjadwal tidak dimatikan GitHub</td></tr>
+</table></div>
+
+<h2>Sinkron konten</h2>
+<p>Event yang disetujui tampil di situs hidup lebih dulu. Halaman statis untuk Google dan berkas cadangan menyusul lewat workflow ini.</p>
+<ol class="steps">
+<li><strong>Ambil data terbit</strong>Skrip mengambil daftar event dan tulisan terbit dari layanan data, lalu menulisnya ke berkas cadangan di <code>data/</code>.</li>
+<li><strong>Rapikan berkas lama</strong>Skrip perawatan membersihkan poster lama yang sudah tidak dipakai.</li>
+<li><strong>Bangun ulang situs</strong>Menjalankan <code>tools/build.py</code> dengan nomor versi dari commit terakhir.</li>
+<li><strong>Simpan bila berubah</strong>Bila ada perbedaan, hasilnya di-commit atas nama bot dan di-push. Bila tidak ada perubahan, tidak ada commit.</li>
+<li><strong>Minta Pages membangun ulang</strong>Agar versi baru langsung dilayani.</li>
+<li><strong>Beri tahu mesin pencari</strong>Alamat yang berubah dikirim lewat IndexNow, supaya event baru lebih cepat terindeks.</li>
+</ol>
+<p>Hanya satu sinkron berjalan pada satu waktu. Pemicu yang datang beruntun antre, sehingga perubahan terakhir tetap terambil dan tidak ada yang saling menimpa.</p>
+
+<h3>Menjalankan manual</h3>
+<ol class="steps">
+<li><strong>Buka tab Actions</strong>Di halaman repo di GitHub.</li>
+<li><strong>Pilih “Sinkron konten”</strong>Di daftar workflow sebelah kiri.</li>
+<li><strong>Tekan Run workflow</strong>Pilih cabang <code>main</code>, lalu jalankan. Lihat log untuk memantau.</li>
+</ol>
+
+<h2>Jaga aktif</h2>
+<p>Dua hal bisa membuat situs diam-diam berhenti tersegarkan, dan workflow ini mencegah keduanya:</p>
+<ul>
+<li><strong>Layanan data gratis bisa dijeda</strong> bila lama tidak ada aktivitas. Workflow mengirim permintaan kecil tiap hari agar tetap aktif.</li>
+<li><strong>GitHub mematikan workflow terjadwal</strong> di repo yang lama sepi. Workflow ini menyalakannya kembali setiap hari, supaya jadwalnya tidak mati.</li>
+</ul>
+<p>Bila layanan data tidak menjawab, run akan <strong>gagal</strong>: GitHub mengirim email, dan sebuah <em>issue</em> peringatan dibuka otomatis (tidak dibuat ganda bila sudah ada yang terbuka). Selama itu <strong>situs tetap menampilkan event</strong> dari berkas cadangan <code>data/events.json</code>. Setelah masalah diperbaiki, jalankan ulang <em>Jaga aktif</em> untuk memastikan sudah pulih.</p>
+
+<h2>Pengaturan repo yang dibutuhkan</h2>
+<ul>
+<li><strong>Pages:</strong> dilayani dari cabang <code>main</code> dengan domain khusus dan HTTPS dipaksa.</li>
+<li><strong>Actions:</strong> di <em>Settings › Actions › General › Workflow permissions</em> pilih <strong>Read and write permissions</strong>. Tanpa ini, bot tidak bisa menyimpan hasil sinkron.</li>
+<li><strong>Rahasia:</strong> workflow memakai token bawaan GitHub. Jangan menambahkan kunci rahasia ke berkas workflow atau ke repo.</li>
+</ul>
+
+<h2>Menangani masalah umum</h2>
+<div class="tw"><table>
+<tr><th>Gejala</th><th>Yang diperiksa</th></tr>
+<tr><td>Event baru belum muncul di halaman statis</td><td>Tunggu beberapa menit. Bila belum, jalankan <em>Sinkron konten</em> manual dan lihat apakah ada langkah yang gagal.</td></tr>
+<tr><td>Push-mu ditolak</td><td>Bot mungkin baru saja commit. Jalankan <code>git pull --rebase</code> lalu push lagi.</td></tr>
+<tr><td>Issue “layanan tidak menjawab” terbuka</td><td>Periksa status layanan data milik proyek, pulihkan bila dijeda, lalu jalankan ulang <em>Jaga aktif</em>.</td></tr>
+<tr><td>Workflow terjadwal berhenti</td><td>Jalankan <em>Jaga aktif</em> manual untuk menyalakan ulang jadwal.</td></tr>
+<tr><td>Bot gagal menyimpan hasil</td><td>Pastikan izin workflow <em>Read and write</em> aktif.</td></tr>
+</table></div>
+
+<h2>Situs docs ini</h2>
+<p>Docs ini dipasang lewat GitHub Pages dengan <em>Source: GitHub Actions</em>. Setiap <code>push</code> ke <code>main</code> menjalankan <code>build.py</code> dan menerbitkan hasilnya. Domain khusus diatur di Settings › Pages, dengan DNS <code>CNAME docs</code> mengarah ke akun GitHub pemilik repo. Cara menambah halaman ada di <code>README.md</code> repo docs.</p>
