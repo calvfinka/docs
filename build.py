@@ -2,7 +2,7 @@
 """Membangun docs.gowithdme.com dari content/**/*.html -> situs statis di folder dist/.
 Pakai:  python3 build.py        (lalu: python3 -m http.server 8000 -d dist)
 Tulis halaman baru: buat content/<bagian>/<slug>.html, lalu daftarkan di NAV di bawah."""
-import html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys
 from datetime import date
 from pathlib import Path
 
@@ -11,6 +11,7 @@ OUT = ROOT / "dist"
 SITE = "https://docs.gowithdme.com"
 MAIN = "https://gowithdme.com/id/"
 YEAR = date.today().year
+ASSET_V = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("docs.css", "docs.js"))).hexdigest()[:8]
 
 # (bagian, judul, kunci ikon (lihat SVG), [(slug, judul, deskripsi singkat | None bila belum ditulis)])
 NAV = [
@@ -81,7 +82,11 @@ SVG = {
 def svg(name, size=24):
     return f'<svg class="i" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{SVG[name]}</svg>'
 
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5A46'/%3E%3Cpath d='M8 22l6-10 4 6 2-3 4 7z' fill='%23fff'/%3E%3C/svg%3E"
+FAVICON = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%20role='img'%20aria-label='GoWithDME'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230E5A46'/%3E%3Cpath%20d='M46.7%2023.5A17%2017%200%201%200%2049%2032'%20fill='none'%20stroke='%23fff'%20stroke-width='8'%20stroke-linecap='round'/%3E%3Cpath%20d='M33%2032H49'%20fill='none'%20stroke='%23E4501A'%20stroke-width='8'%20stroke-linecap='round'/%3E%3C/svg%3E"
+
+# Logo persis dari situs utama (src/_bar.html): kotak hijau, G putih, garis oranye; teks GoWith + DME oranye.
+LOGO_MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="mk-bg" width="32" height="32" rx="7.5"/><path class="mk-g" d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16"/><path class="mk-b" d="M16.5 16H24.5"/></svg>'
+LOGO_WORD = '<span class="w">GoWith<b>DME</b></span>'
 
 # ---------- pembantu ----------
 def slugify(s):
@@ -149,12 +154,12 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
 <meta name="theme-color" content="#0E5A46">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/docs.css">{extra_head}
+<link rel="stylesheet" href="/assets/docs.css?v={ASSET_V}">{extra_head}
 </head><body>
 <a class="skip" href="#isi">Lompat ke isi</a>
 <header class="bar">
   <button class="ib menu-btn" id="menuBtn" type="button" aria-label="Buka menu panduan" aria-expanded="false">{svg("menu", 20)}</button>
-  <a class="logo" href="/"><i aria-hidden="true">▲</i>GoWithDME <em>Docs</em></a>
+  <a class="logo" href="/" aria-label="GoWithDME Docs">{LOGO_MARK}{LOGO_WORD}<em>Docs</em></a>
   <span class="sp"></span>
   <button class="sbtn" type="button" data-search aria-label="Cari di panduan">{svg("search", 18)}<span>Cari panduan…</span><kbd>Ctrl K</kbd></button>
   <a class="top-link" href="{MAIN}">Ke situs</a>
@@ -169,9 +174,9 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
 </main>
 <aside class="toc" aria-label="Di halaman ini">{toc}</aside>
 </div>
-<footer>© {YEAR} GoWithDME · <a href="{MAIN}">gowithdme.com</a> · <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> · <a href="{MAIN}privacy">Privasi</a> · <a href="{MAIN}terms">Syarat</a></footer>
+<footer><a class="logo f-logo" href="/" aria-label="GoWithDME Docs">{LOGO_MARK}{LOGO_WORD}</a><p>© {YEAR} · <a href="{MAIN}">gowithdme.com</a> · <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> · <a href="{MAIN}privacy">Privasi</a> · <a href="{MAIN}terms">Syarat</a></p></footer>
 <dialog class="sd" id="sd" aria-label="Cari panduan"><div class="sp-box"><div class="sp-in">{svg("search", 20)}<input id="sq" type="search" placeholder="Cari: patungan, lupa password, kalender…" autocomplete="off" aria-label="Kata kunci"><kbd>Esc</kbd></div><div class="sp-res" id="sres"></div></div></dialog>
-<script src="/assets/docs.js" defer></script>
+<script src="/assets/docs.js?v={ASSET_V}" defer></script>
 </body></html>
 """
 
@@ -231,7 +236,7 @@ def main():
         help_note = f'''<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>Docs ini dibangun bertahap</strong><p>Bagian yang belum selesai ({", ".join(soon)}) sudah tampil di menu samping dengan label “segera”. Butuh jawaban cepat? Lihat <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
     else:
         help_note = f'''<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>Butuh jawaban cepat?</strong><p>Lihat <a href="/mulai/pertanyaan-umum/">Pertanyaan umum</a>, <a href="{MAIN}bantuan">Bantuan &amp; FAQ</a> di situs utama, atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>'''
-    home = f"""<div class="hero"><h1>Panduan lengkap <em>GoWithDME</em></h1>
+    home = f"""<div class="hero"><h1>Panduan lengkap <em>GoWith<b>DME</b></em></h1>
 <p class="lead">Dari mencari konser dan open trip, mengajak teman jalan, sampai mengajukan event sendiri. Semua dijelaskan langkah demi langkah, dengan bahasa yang gampang.</p>
 <div class="row"><a class="btn" href="/mulai/apa-itu-gowithdme/">Mulai dari sini</a><button class="btn line" type="button" data-search>{svg("search", 18)}Cari panduan</button></div></div>
 <h2 id="topik" style="margin-top:44px">Pilih topik</h2>
