@@ -1,0 +1,95 @@
+GoWithDME Docs — Pemberitahuan Hak Cipta dan Lisensi
+Copyright Notice and License
+
+Copyright (c) 2026 Kalfin Agus Setiawan · GoWithDME. Seluruh hak dilindungi.
+Copyright (c) 2026 Kalfin Agus Setiawan · GoWithDME. All rights reserved.
+
+Versi / Version: 2026-12-02
+Versi web / Web version: https://docs.gowithdme.com/hak-cipta/lisensi-docs-dan-aset/
+Kontak / Contact: admin@gowithdme.com
+
+-------------------------------------------------------------------------------
+BAHASA INDONESIA
+-------------------------------------------------------------------------------
+
+1. Cakupan
+   Pemberitahuan ini berlaku untuk seluruh isi repositori docs.gowithdme.com:
+   teks panduan (folder content/), skrip penyusun (build.py), CSS dan
+   JavaScript (assets/docs.css, assets/docs.js), tangkapan layar (assets/ss-*),
+   logo dan ikon (assets/brand/), serta halaman yang dibangun darinya.
+
+2. Status
+   Seluruh hak dilindungi. Ini BUKAN lisensi terbuka (bukan MIT, GPL,
+   Creative Commons, dan sejenisnya). Hak cipta timbul otomatis menurut
+   UU No. 28 Tahun 2014 tentang Hak Cipta.
+
+3. Diizinkan tanpa izin tertulis
+   a. Membaca dan mencetak untuk pemakaian pribadi.
+   b. Menautkan dan membagikan alamat halaman.
+   c. Mengutip singkat dengan menyebut sumber ("Sumber: GoWithDME Docs,
+      docs.gowithdme.com") dan menyertakan tautan.
+   d. Tangkapan layar secukupnya untuk ulasan atau tutorial, dengan menyebut
+      sumber.
+   e. Pengindeksan oleh mesin pencari, dan perujukan singkat dengan tautan
+      sumber oleh asisten AI.
+
+4. Memerlukan izin tertulis
+   a. Menyalin atau menerbitkan ulang halaman utuh atau sebagian besar.
+   b. Membuat mirror atau meng-host salinan.
+   c. Menerjemahkan, menyadur, atau membuat karya turunan.
+   d. Pemakaian komersial teks, tangkapan layar, ikon, atau logo.
+   e. Pengumpulan massal (scraping) selain untuk indeks pencarian.
+   f. Pemakaian untuk melatih model AI atau menyusun dataset. Hak text and
+      data mining DICADANGKAN (lihat /.well-known/tdmrep.json dan tag
+      tdm-reservation pada tiap halaman).
+
+5. Dilarang
+   a. Menghapus atau mengubah pernyataan hak cipta atau nama pemilik.
+   b. Mengaku sebagai pembuat, atau menyiratkan dukungan GoWithDME.
+   c. Membuat tiruan yang menyesatkan.
+
+6. Merek dan logo
+   Nama GoWithDME dan logonya diatur oleh halaman "Penggunaan nama dan logo"
+   (https://docs.gowithdme.com/hak-cipta/nama-dan-logo/). Tidak ada lisensi
+   merek yang diberikan selain yang tertulis di sana.
+
+7. Pihak ketiga
+   Poster, nama artis, logo, dan merek event milik pemegang haknya masing-
+   masing. Font dan ikon pihak ketiga mengikuti lisensi aslinya (lihat
+   THIRD-PARTY-NOTICES.md). Pemberitahuan ini tidak mengubah lisensi tersebut.
+
+8. Kontribusi
+   Kontribusi ke repositori ini tunduk pada CONTRIBUTING.md.
+
+9. Tanpa jaminan
+   Isi docs diberikan "apa adanya". Fitur, harga, dan aturan GoWithDME dapat
+   berubah. Pemberitahuan ini bukan nasihat hukum.
+
+10. Izin
+    Permintaan izin dikirim ke admin@gowithdme.com. Izin hanya berlaku bila
+    diberikan secara tertulis.
+
+-------------------------------------------------------------------------------
+ENGLISH (summary; the Indonesian text above is the reference)
+-------------------------------------------------------------------------------
+
+All rights reserved. This is NOT an open-source or Creative Commons license.
+
+Allowed without written permission: personal reading and printing; linking;
+short quotations with attribution ("Source: GoWithDME Docs,
+docs.gowithdme.com") and a link; reasonable screenshots for reviews or
+tutorials with attribution; search-engine indexing and brief, linked
+references by AI assistants.
+
+Written permission required: republishing whole or substantial parts;
+mirroring; translations and derivative works; commercial use of text,
+screenshots, icons, or logos; bulk scraping other than for search indexing;
+use for training AI models or building datasets (text-and-data-mining rights
+are reserved).
+
+Not allowed: removing copyright notices; claiming authorship or implying
+endorsement; misleading imitations.
+
+Third-party posters, artist names, logos, brands, fonts, and icons remain
+subject to their own owners/licenses. Contributions are governed by
+CONTRIBUTING.md. Requests: admin@gowithdme.com. Not legal advice.

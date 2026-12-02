@@ -16,3 +16,20 @@ Pintasan isi: `[[tip Judul]]teks[[/tip]]`, `[[note ...]]`, `[[warn ...]]`; langk
 ## Deploy (GitHub Pages)
 Repo baru > Settings > Pages > Source: **GitHub Actions**. Isi Custom domain `docs.gowithdme.com`.
 DNS: `CNAME docs -> <username>.github.io`. Workflow `.github/workflows/deploy.yml` membangun dan menerbitkan tiap push ke `main`.
+
+## Hak cipta dan lisensi
+Seluruh hak dilindungi (© Kalfin Agus Setiawan · GoWithDME). Repo ini bukan sumber terbuka. Berkas penting:
+
+| Berkas | Fungsi |
+|---|---|
+| `LICENSE` | Pemberitahuan hak cipta dan lisensi (ID + ringkasan EN). Disalin ke `/license.txt` |
+| `THIRD-PARTY-NOTICES.md` | Font dan ikon pihak ketiga (SIL OFL, Lucide/ISC) |
+| `CONTRIBUTING.md` | Syarat kontribusi: lisensi ke pemilik, pengalihan hak bila diminta |
+| `content/hak-cipta/` | Tiga halaman publik: kepemilikan, lisensi docs dan aset, nama dan logo |
+| `assets/brand/` | Logo resmi (SVG), ikon, gambar OG, semuanya bernotasi hak cipta |
+| `assets/ss-*.webp` | Tangkapan layar dengan EXIF Copyright/Artist (piksel tidak berubah) |
+
+Yang dibuat otomatis oleh `build.py` pada tiap halaman: `meta copyright/author`, `rel=license`, `tdm-reservation` + `tdm-policy`, JSON-LD (`copyrightHolder`, `license`, `dateModified`, breadcrumb), baris © di footer (juga tercetak). Di `dist/`: `/.well-known/tdmrep.json`, `/llms.txt`, `/license.txt`.
+
+Tanggal "Diperbarui" tampil bila berkas konten diawali `<!--updated:YYYY-MM-DD-->`. Ubah tanggalnya tiap kali isi halaman berubah.
+

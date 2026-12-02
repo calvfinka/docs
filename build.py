@@ -11,12 +11,24 @@ OUT = ROOT / "dist"
 SITE = "https://docs.gowithdme.com"
 MAIN = "https://gowithdme.com/id/"
 YEAR = date.today().year
+OWNER = "Kalfin Agus Setiawan"
+FIRST_YEAR = 2026
+YEARS = str(FIRST_YEAR) if YEAR <= FIRST_YEAR else f"{FIRST_YEAR}–{YEAR}"
+COPYRIGHT = f"© {YEARS} {OWNER} · GoWithDME. Seluruh hak dilindungi."
+LICENSE_PATH = "/hak-cipta/lisensi-docs-dan-aset/"
+LICENSE_URL = SITE + LICENSE_PATH
+OG_IMAGE = SITE + "/assets/brand/og-image.png"
+BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+def tgl(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {BULAN[int(m) - 1]} {y}"
 ASSET_V = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("docs.css", "docs.js"))).hexdigest()[:8]
 
 # (bagian, judul, kunci ikon (lihat SVG), [(slug, judul, deskripsi singkat | None bila belum ditulis)])
 NAV = [
  ("mulai", "Mulai", "rocket", [
    ("apa-itu-gowithdme", "Apa itu GoWithDME", "Kenali GoWithDME: portal info konser, festival, dan open trip gunung, plus cari teman jalan. Apa yang kami lakukan dan tidak lakukan."),
+   ("peta-situs", "Peta situs dan subdomain", "Daftar alamat resmi GoWithDME (situs utama, blog, artis, Dea AI, pencarian, template, docs), cara mengenali alamat tiruan, dan rujukan untuk mesin."),
    ("daftar-dan-masuk", "Daftar dan masuk", "Cara membuat akun, masuk dengan email atau Google, dan memulihkan password yang lupa."),
    ("tampilan-dan-aplikasi", "Tampilan, mode hemat, dan aplikasi", "Tema terang/gelap, mode tampilan adaptif, memasang GoWithDME sebagai aplikasi, dan memakainya saat offline."),
    ("dea-ai", "Dea AI (asisten)", "Asisten AI GoWithDME: cara membuka dan memakai, pencarian web, lampiran, suara, slide, batas pemakaian, privasi, dan fitur yang segera hadir."),
@@ -25,6 +37,7 @@ NAV = [
  ("event", "Event", "ticket", [
    ("menjelajah-event", "Menjelajah event", "Memahami daftar event: kategori, status (berlangsung, 7 hari ke depan, akan datang), tampilan kisi/daftar, dan event tersimpan."),
    ("filter-dan-lokasi", "Filter dan lokasi", "Menyaring event menurut kota, radius, waktu, harga, dan urutan. Termasuk alamat tautan filter yang bisa dibagikan."),
+   ("jelajah-kota-dan-bulan", "Jelajah kota dan bulan", "Halaman event per kota dan per bulan: apa isinya, bentuk alamatnya, dan syarat sebuah kota atau bulan punya halaman sendiri."),
    ("pencarian", "Pencarian", "Satu kotak cari untuk event, kota, gunung, dan halaman. Pintasan keyboard dan awalan seperti event: dan kota:."),
    ("detail-event", "Membaca detail event", "Arti tiap bagian di kartu detail event: tanggal, harga, line-up, tombol tiket, kalender .ics, peta, dan bagikan."),
    ("artis", "Artis dan pengisi acara", "Direktori artis: cari nama, lihat jadwal tampil, status H-n, dan tombol tiket resmi. Cara memakai daftar artis dan halaman tiap artis."),
@@ -47,6 +60,7 @@ NAV = [
  ]),
  ("profil", "Profil dan Privasi", "lock", [
    ("profil", "Profil", "Isi profil, cara mengedit, lencana, dasbor event mendatang dan favorit, serta melihat profil orang lain."),
+   ("notifikasi-konser", "Notifikasi konser", "Ringkasan harian opsional tentang konser dan festival baru di kotamu: cara mengaktifkan, jangkauan, perangkat yang didukung, dan privasi."),
    ("privasi", "Privasi dan statistik tanpa cookie", "Tiga saklar privasi, daftar pengunjung terakhir, dan penghitung kunjungan anonim tanpa cookie."),
  ]),
  ("tiket", "Pindah Tiket", "swap", [
@@ -56,6 +70,11 @@ NAV = [
    ("poster-dan-hak-cipta", "Poster dan hak cipta", "Aturan unggah poster, pernyataan izin publikasi, siapa pemilik konten, dan cara melapor bila karyamu dipakai tanpa izin."),
    ("iklan-dan-lencana", "Iklan dan lencana", "Paket Listing Komunitas, Sorotan Kota, dan Banner Nasional; cara memesan, tempat tayang, dan label Iklan/Sponsor/Partner/Promo."),
    ("template-blogger", "Template Blogger", "Template Blogger gratis GWM Majalah: cara mengunduh, memasang, mengatur tampilan lewat Mode Atur, dan aturan pemakaiannya."),
+ ]),
+ ("hak-cipta", "Hak Cipta dan Lisensi", "shield", [
+   ("kepemilikan", "Kepemilikan dan hak cipta", "Siapa pemilik apa di GoWithDME: yang dimiliki GoWithDME, yang dimiliki pihak lain, dan cara melapor bila karya disalin tanpa izin."),
+   ("lisensi-docs-dan-aset", "Lisensi docs dan aset", "Yang boleh dan tidak boleh dilakukan dengan isi docs, tangkapan layar, dan aset GoWithDME, termasuk aturan kutipan, mesin AI, dan cara meminta izin."),
+   ("nama-dan-logo", "Penggunaan nama dan logo", "Cara menulis nama GoWithDME, berkas logo resmi, warna, aturan pemakaian, dan cara mengenali tiruan."),
  ]),
 ]
 
@@ -82,6 +101,7 @@ SVG = {
  "menu": '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
  "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
  "ig": '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+ "shield": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
  "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 }
 def svg(name, size=24):
@@ -154,18 +174,41 @@ FOOT_LINKS = [
  ("Tentang", "https://gowithdme.com/id/about"), ("Bantuan", "https://gowithdme.com/id/bantuan"),
  ("Blog", "https://blog.gowithdme.com"), ("Docs", "https://docs.gowithdme.com"), ("Search", "/search.html"),
  ("Artis", "https://artis.gowithdme.com/id/"), ("Template", "https://gowithdme.com/id/template"),
- ("Syarat", "https://gowithdme.com/id/terms"), ("Privasi", "https://gowithdme.com/id/privacy"),
+ ("Lisensi docs", LICENSE_PATH), ("Syarat", "https://gowithdme.com/id/terms"), ("Privasi", "https://gowithdme.com/id/privacy"),
  ("Hak Cipta", "https://gowithdme.com/id/copyright"), ("Kontak", "https://gowithdme.com/id/bantuan#kontak"),
  ("Sitemap", "/sitemap.xml"),
 ]
 def foot_html():
     links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS)
     ig = f'<a class="ft-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="Instagram GoWithDME">{svg("ig", 18)}</a>'
-    return f'<footer class="ft"><nav class="ft-n" aria-label="Tautan situs">{links}{ig}</nav><p>© {YEAR} GoWithDME. Poster dan hak cipta milik penyelenggara.</p></footer>'
+    return f'<footer class="ft"><nav class="ft-n" aria-label="Tautan situs">{links}{ig}</nav><p class="lic">{COPYRIGHT} Poster dan merek event milik pemegang hak masing-masing. <a href="{LICENSE_PATH}">Lisensi docs</a>.</p></footer>'
 
-def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
+def jsonld(title, desc, path, crumbs=None, modified=None, kind="WebPage"):
+    owner = {"@type": "Person", "name": OWNER}
+    org = {"@type": "Organization", "@id": "https://gowithdme.com/#org", "name": "GoWithDME", "url": "https://gowithdme.com/",
+           "logo": SITE + "/assets/brand/icon-512.png", "founder": owner, "sameAs": ["https://www.instagram.com/gowithdme"]}
+    page = {"@type": kind, "name": title, "headline": title[:110], "description": desc, "url": SITE + path, "inLanguage": "id",
+            "image": OG_IMAGE, "isPartOf": {"@type": "WebSite", "name": "Docs GoWithDME", "url": SITE + "/"},
+            "publisher": {"@id": org["@id"]}, "author": owner, "copyrightHolder": owner, "copyrightYear": FIRST_YEAR,
+            "copyrightNotice": COPYRIGHT, "license": LICENSE_URL}
+    if modified: page["dateModified"] = modified
+    graph = [org, page]
+    if crumbs:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(crumbs)]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{data}</script>'
+
+def layout(title, desc, path, body, toc="", crumb="", extra_head="", ld=None):
     canon = SITE + path
     full_title = title if path == "/" else f"{title} — Docs GoWithDME"
+    head_extra = (f'<meta name="author" content="{OWNER}"><meta name="copyright" content="{html.escape(COPYRIGHT)}">'
+                  f'<link rel="license" href="{LICENSE_URL}">'
+                  f'<meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="{LICENSE_URL}">'
+                  f'<meta property="og:locale" content="id_ID"><meta property="og:image" content="{OG_IMAGE}">'
+                  f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+                  f'<meta name="twitter:card" content="summary_large_image">'
+                  + (jsonld(title, desc, path, **ld) if ld is not None else ""))
     return f"""<!DOCTYPE html>
 <html lang="id" data-base="/"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -174,7 +217,7 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head=""):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}"><link rel="icon" href="{FAVICON}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Docs GoWithDME"><meta property="og:title" content="{html.escape(full_title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}">
-<meta name="theme-color" content="#0E5A46">
+<meta name="theme-color" content="#0E5A46">{head_extra}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/docs.css?v={ASSET_V}">{extra_head}
@@ -208,8 +251,14 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
-    for f in (ROOT / "assets").glob("*"):
-        shutil.copy(f, OUT / "assets" / f.name)
+    for f in (ROOT / "assets").iterdir():
+        if f.is_dir():
+            shutil.copytree(f, OUT / "assets" / f.name)
+        else:
+            shutil.copy(f, OUT / "assets" / f.name)
+    secfirst = {sec: next(sl for sl, _, d in pages if d) for sec, _, _, pages in NAV + [DEV]}
+    secname = {sec: st for sec, st, _, _ in NAV + [DEV]}
+    lastmod = {}
 
     flat_main = [(sec, st, ico, slug, t, d) for sec, st, ico, pages in NAV for slug, t, d in pages if d]
     flat = flat_main + [(DEV[0], DEV[1], DEV[2], slug, t, d) for slug, t, d in DEV[3] if d]
@@ -220,7 +269,11 @@ def main():
         src = ROOT / "content" / sec / f"{slug}.html"
         if not src.exists():
             problems.append(f"isi belum ada: {src}"); continue
-        raw = wrap_tables(shortcodes(src.read_text(encoding="utf-8")))
+        txt = src.read_text(encoding="utf-8")
+        mu = re.match(r"\s*<!--updated:(\d{4}-\d{2}-\d{2})-->\s*", txt)
+        upd = mu.group(1) if mu else None
+        if mu: txt = txt[mu.end():]
+        raw = wrap_tables(shortcodes(txt))
         raw, heads = add_ids(raw)
         u = url(sec, slug)
         toc = ("<b>Di halaman ini</b>" + "".join(f'<a href="#{s}">{html.escape(h)}</a>' for s, h in heads)) if heads else ""
@@ -233,16 +286,18 @@ def main():
         pn += "</div>"
         fb = f'<div class="fb"><p>Ada yang kurang jelas atau sudah tidak sesuai? Tulis ke <a href="mailto:halo@gowithdme.com?subject=Masukan%20docs%3A%20{html.escape(title)}">halo@gowithdme.com</a>, kami perbaiki.</p></div>'
         body = (f'<article><p class="crumb"><a href="/">Docs</a> › {st}</p><h1>{title}</h1><p class="lead">{html.escape(desc)}</p>'
-                f"{raw}{fb}{pn}</article>")
+                + (f'<p class="upd">Diperbarui {tgl(upd)}</p>' if upd else "")
+                + f"{raw}{fb}{pn}</article>")
         out = OUT / sec / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(layout(title, desc, u, body, toc), encoding="utf-8")
-        urls.append(u)
+        crumbs = [("Docs", "/"), (st, url(sec, secfirst[sec])), (title, u)]
+        out.write_text(layout(title, desc, u, body, toc, ld={"crumbs": crumbs, "modified": upd, "kind": "TechArticle"}), encoding="utf-8")
+        urls.append(u); lastmod[u] = upd
         index.append({"u": u, "t": title, "s": st, "d": desc, "h": [h for _, h in heads], "b": text_of(raw)[:6000]})
         # cek tautan internal
         for m in re.finditer(r'href="(/[^"#]*)', raw):
             tgt = m.group(1)
-            if tgt.startswith("/assets"): continue
+            if tgt.startswith("/assets") or tgt in ("/llms.txt", "/license.txt", "/sitemap.xml"): continue
             ok = any(tgt == url(s, sl) for s, _, _, sl, _, _ in flat) or tgt == "/"
             if not ok: problems.append(f"{u}: tautan rusak/belum ada {tgt}")
 
@@ -268,7 +323,7 @@ def main():
 <h2 id="topik" style="margin-top:44px">Pilih topik</h2>
 <div class="cards">{cards}</div>
 {help_note}"""
-    (OUT / "index.html").write_text(layout("Panduan GoWithDME", "Panduan resmi GoWithDME: cara memakai portal info konser, festival, dan open trip gunung, mencari teman jalan, dan mengajukan event.", "/", home), encoding="utf-8")
+    (OUT / "index.html").write_text(layout("Panduan GoWithDME", "Panduan resmi GoWithDME: cara memakai portal info konser, festival, dan open trip gunung, mencari teman jalan, dan mengajukan event.", "/", home, ld={"kind": "WebPage"}), encoding="utf-8")
 
     # halaman Search (halaman alat: tidak masuk NAV, tidak dihitung sebagai halaman panduan)
     ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("patungan", "lupa password", "kalender", "surat kuasa"))
@@ -285,9 +340,25 @@ def main():
 
     (OUT / "assets" / "search-index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     sm = ['<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{SITE}{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>" for u in urls]
+    sm += [f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod.get(u) or date.today().isoformat()}</lastmod></url>" for u in urls]
     (OUT / "sitemap.xml").write_text("".join(sm) + "</urlset>", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"# {COPYRIGHT} Lisensi: {LICENSE_URL}\nUser-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    # Pernyataan hak cipta yang bisa dibaca mesin: TDMRep (cadangan hak text-and-data-mining), llms.txt, salinan LICENSE
+    (OUT / ".well-known").mkdir(exist_ok=True)
+    (OUT / ".well-known" / "tdmrep.json").write_text(json.dumps([{"location": "/*", "tdm-reservation": 1, "tdm-policy": LICENSE_URL}], indent=2) + "\n", encoding="utf-8")
+    shutil.copy(ROOT / "LICENSE", OUT / "license.txt")
+    ll = [f"# Docs GoWithDME", "",
+          "> Panduan resmi GoWithDME, portal info konser, festival, dan open trip gunung di Indonesia, plus cari teman jalan dan komunitas per kota. GoWithDME bukan penjual tiket dan bukan penyelenggara acara.", "",
+          f"Pemilik: {OWNER}. {COPYRIGHT}",
+          f"Kutipan singkat dengan tautan sumber dipersilakan. Penyalinan massal, mirror, dan pelatihan model memerlukan izin tertulis: {LICENSE_URL}",
+          "Kontak izin dan hak cipta: admin@gowithdme.com", "",
+          "## Situs terkait", "- [Situs utama](https://gowithdme.com/id/): event, gunung, cari teman, komunitas",
+          "- [llms.txt situs utama](https://gowithdme.com/llms.txt)", "- [Blog](https://blog.gowithdme.com/)", "- [Artis](https://artis.gowithdme.com/id/)", ""]
+    for sec, st, ico, pages in NAV + [DEV]:
+        got = [p for p in pages if p[2]]
+        if not got: continue
+        ll += [f"## {st}"] + [f"- [{t}]({SITE}{url(sec, sl)}): {d}" for sl, t, d in got] + [""]
+    (OUT / "llms.txt").write_text("\n".join(ll), encoding="utf-8")
     (OUT / "CNAME").write_text("docs.gowithdme.com\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 

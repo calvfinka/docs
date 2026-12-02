@@ -1,3 +1,4 @@
+/*! © 2026 Kalfin Agus Setiawan · GoWithDME. Seluruh hak dilindungi. All rights reserved. Lisensi: https://docs.gowithdme.com/hak-cipta/lisensi-docs-dan-aset/ */
 /* docs.gowithdme.com: tema, menu HP, daftar isi, pencarian */
 (function(){
   var d=document,r=d.documentElement,K="gwm-theme";
