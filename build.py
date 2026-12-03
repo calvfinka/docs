@@ -90,11 +90,15 @@ EN_NAV = [
  ("mulai", "Start here", "rocket", [
    ("apa-itu-gowithdme", "What is GoWithDME", "What GoWithDME is: an info portal for concerts, festivals, and open-trip mountain hikes in Indonesia, plus a way to find travel buddies. What we do and what we do not do."),
    ("daftar-dan-masuk", "Sign up and log in", "How to create an account, log in with email or Google, and recover a forgotten password."),
+   ("pertanyaan-umum", "FAQ and glossary", "Short answers to common questions about accounts, invites, messages, privacy, display, notifications, and copyright, plus a glossary."),
  ]),
  ("teman", "Find Buddies", "users", [
    ("ikut-ajakan", "Joining a meet-up invite", "Find invites to go to events together, ask to join, wait for the host's approval, and use My invites."),
    ("buat-ajakan", "Creating an invite", "Become a host: create an invite for an event or an open invite, set its reach, and accept or decline participants."),
    ("aman-bertemu", "Rules and safety", "WhatsApp contact rules, tips for meeting someone for the first time, and how to report a problem."),
+ ]),
+ ("tiket", "Ticket Transfer", "swap", [
+   ("surat-kuasa", "Ticket transfer letter", "Create an authorization letter or transfer statement (PDF/Word) pre-filled with event and ID details. ID photos are read on your device, not uploaded."),
  ]),
 ]
 EN_PAIRS = {(sec, slug) for sec, _, _, pages in EN_NAV for slug, _, _ in pages}
@@ -362,7 +366,7 @@ def build_en(urls, lastmod):
 <div class="row"><a class="btn" href="/en/mulai/apa-itu-gowithdme/">Start here</a><button class="btn line" type="button" data-search>{svg("search", 18)}Search guides</button></div></div>
 <h2 id="topics" style="margin-top:44px">Pick a topic</h2>
 <div class="cards">{cards}</div>
-<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events, mountain tools, communities, messages, and ticket transfers are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
+<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events, mountain tools, communities, and messages are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
     (OUT / "en" / "index.html").write_text(layout("GoWithDME guide", "Official GoWithDME guides in English: how to sign up, join or create meet-up invites to events, and stay safe meeting people for the first time.", "/en/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
     urls.append("/en/")
     ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("invite", "forgot password", "safety", "WhatsApp"))
