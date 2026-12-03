@@ -40,14 +40,15 @@
     return s}
   function find(q,n){var qs=q.split(/\s+/);return(idx||[]).map(function(p){return{p:p,s:score(p,qs)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,n)}
   function snip(p,q){var i=p._b.indexOf(q);if(i<0)return p.d;var a=Math.max(0,i-50);return(a?"…":"")+p.b.slice(a,i+110).trim()+"…"}
+  var EN=r.lang==="en",L=EN?{err:'Search could not be loaded. Check your connection, then <button type="button" class="lnk" data-retry>try again</button>. The guides can still be opened from the menu.',none:function(v){return'No results for “'+esc(v)+'”. Try another word, or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.'},load:"Loading guides…",hint:'Type to search the guides. Examples: <b>invite</b>, <b>forgot password</b>, <b>safety</b>.',nokw:"No keyword yet. Type in the box above, or pick one of the examples.",res:" results for “"}:null;
   var ERR='Pencarian belum bisa dimuat. Periksa koneksi, lalu <button type="button" class="lnk" data-retry>coba lagi</button>. Panduan tetap bisa dibuka lewat menu.';
-  var NONE=function(v){return'Tidak ada hasil untuk “'+esc(v)+'”. Coba kata lain, atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.'};
+  var NONE=EN?L.none:function(v){return'Tidak ada hasil untuk “'+esc(v)+'”. Coba kata lain, atau tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.'};
   /* kotak dialog */
   function render(){
     var q=norm(inp.value).trim();
-    if(err){box.innerHTML='<div class="sp-none">'+ERR+'</div>';cur=[];return}
-    if(!idx){box.innerHTML='<div class="sp-none">Memuat panduan…</div>';cur=[];return}
-    if(!q){box.innerHTML='<div class="sp-none">Ketik untuk mencari panduan. Contoh: <b>patungan</b>, <b>lupa password</b>, <b>kalender</b>.</div>';cur=[];return}
+    if(err){box.innerHTML='<div class="sp-none">'+(EN?L.err:ERR)+'</div>';cur=[];return}
+    if(!idx){box.innerHTML='<div class="sp-none">'+(EN?L.load:"Memuat panduan…")+'</div>';cur=[];return}
+    if(!q){box.innerHTML='<div class="sp-none">'+(EN?L.hint:"Ketik untuk mencari panduan. Contoh: <b>patungan</b>, <b>lupa password</b>, <b>kalender</b>.")+'</div>';cur=[];return}
     cur=find(q,8);sel=0;
     if(!cur.length){box.innerHTML='<div class="sp-none">'+NONE(inp.value)+'</div>';return}
     var q0=q.split(/\s+/)[0];
@@ -57,12 +58,12 @@
     var raw=pi.value.slice(0,100),q=norm(raw).trim();
     try{history.replaceState(null,"",q?"?q="+encodeURIComponent(raw.trim()):location.pathname)}catch(e){}
     pl.innerHTML="";pcur=[];psel=0;pe.hidden=!!q;
-    if(err){ps.innerHTML=ERR;return}
-    if(!idx){ps.textContent="Memuat panduan…";return}
-    if(!q){ps.textContent="Belum ada kata kunci. Ketik di kotak atas, atau pilih salah satu contoh.";return}
+    if(err){ps.innerHTML=EN?L.err:ERR;return}
+    if(!idx){ps.textContent=EN?L.load:"Memuat panduan…";return}
+    if(!q){ps.textContent=EN?L.nokw:"Belum ada kata kunci. Ketik di kotak atas, atau pilih salah satu contoh.";return}
     pcur=find(q,20);
     if(!pcur.length){ps.innerHTML=NONE(raw);return}
-    ps.textContent=pcur.length+" hasil untuk “"+raw.trim()+"”";
+    ps.textContent=pcur.length+(EN?L.res:" hasil untuk “")+raw.trim()+"”";
     pl.innerHTML=pcur.map(function(x,i){var p=x.p;return'<li><a href="'+esc(p.u)+'"'+(i?'':' class="on"')+'><small>'+esc(p.s)+'</small><b>'+esc(p.t)+'</b><span>'+esc(p.d)+'</span><em>'+esc(p.u)+'</em></a></li>'}).join("")}
   function pmark(){[].forEach.call(pl.querySelectorAll("a"),function(a,i){a.classList.toggle("on",i===psel)});var a=pl.querySelectorAll("a")[psel];if(a)a.scrollIntoView({block:"nearest"})}
   function refresh(){if(dlg&&dlg.open)render();if(pi)prender()}

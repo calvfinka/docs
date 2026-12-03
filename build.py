@@ -83,6 +83,47 @@ DEV = ("developer", "Untuk Developer", "terminal", [
  ("untuk-developer", "Untuk Developer", "Khusus yang ingin mencoba situs di komputer sendiri atau membantu memperbaikinya: cara menjalankan, mengubah, mengirim perubahan, dan pembaruan otomatis. Pengguna biasa tidak perlu membaca ini."),
 ])
 
+# ---------- Versi Inggris (/en/) ----------
+# Hanya halaman yang sudah diterjemahkan. Isi di content-en/<bagian>/<slug>.html. Halaman lain tetap ID (menu EN menautkannya).
+BULAN_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+EN_NAV = [
+ ("mulai", "Start here", "rocket", [
+   ("apa-itu-gowithdme", "What is GoWithDME", "What GoWithDME is: an info portal for concerts, festivals, and open-trip mountain hikes in Indonesia, plus a way to find travel buddies. What we do and what we do not do."),
+   ("daftar-dan-masuk", "Sign up and log in", "How to create an account, log in with email or Google, and recover a forgotten password."),
+ ]),
+ ("teman", "Find Buddies", "users", [
+   ("ikut-ajakan", "Joining a meet-up invite", "Find invites to go to events together, ask to join, wait for the host's approval, and use My invites."),
+   ("buat-ajakan", "Creating an invite", "Become a host: create an invite for an event or an open invite, set its reach, and accept or decline participants."),
+   ("aman-bertemu", "Rules and safety", "WhatsApp contact rules, tips for meeting someone for the first time, and how to report a problem."),
+ ]),
+]
+EN_PAIRS = {(sec, slug) for sec, _, _, pages in EN_NAV for slug, _, _ in pages}
+UI = {
+ "id": dict(lang="id", prefix="", base="/", locale="id_ID", skip="Lompat ke isi", menu="Buka menu panduan", search_aria="Cari di panduan", dlg="Cari panduan",
+            search_btn="Cari panduan…", site="Ke situs", theme="Ganti tema terang atau gelap", nav_aria="Daftar panduan",
+            ph="Cari: patungan, lupa password, kalender…", sw="EN", swt="Read this page in English"),
+ "en": dict(lang="en", prefix="/en", base="/en/", locale="en_US", skip="Skip to content", menu="Open the guide menu", search_aria="Search the guides", dlg="Search the guides",
+            search_btn="Search guides…", site="Go to site", theme="Switch light or dark theme", nav_aria="Guide list",
+            ph="Search: invite, forgot password, safety…", sw="ID", swt="Baca halaman ini dalam bahasa Indonesia"),
+}
+T = UI["id"]
+def set_lang(l):
+    global T
+    T = UI[l]
+MAIN_EN = "https://gowithdme.com/en/"
+COPYRIGHT_EN = f"© {YEARS} {OWNER} · GoWithDME. All rights reserved."
+FOOT_LINKS_EN = [
+ ("About", "https://gowithdme.com/en/about"), ("Help", "https://gowithdme.com/en/bantuan"),
+ ("Blog", "https://blog.gowithdme.com"), ("Docs", "https://docs.gowithdme.com/en/"), ("Search", "/en/search.html"),
+ ("Artists", "https://artis.gowithdme.com/en/"), ("Templates", "https://gowithdme.com/en/template"),
+ ("Docs license (ID)", LICENSE_PATH), ("Terms", "https://gowithdme.com/en/terms"), ("Privacy", "https://gowithdme.com/en/privacy"),
+ ("Copyright", "https://gowithdme.com/en/copyright"), ("Contact", "https://gowithdme.com/en/bantuan#kontak"),
+ ("Sitemap", "/sitemap.xml"),
+]
+def tgl_en(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {BULAN_EN[int(m) - 1]} {y}"
+
 # Ikon garis gaya Lucide: viewBox 24, garis 1.75, ujung bulat. Satu gaya untuk semua.
 SVG = {
  "rocket": '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
@@ -151,7 +192,7 @@ def text_of(t):
     t = re.sub(r"<[^>]+>", " ", t)
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
-def url(sec, slug): return f"/{sec}/{slug}/"
+def url(sec, slug): return f"{T['prefix']}/{sec}/{slug}/"
 
 def nav_html(cur):
     out = ['<a href="/"' + (' aria-current="page"' if cur == "/" else "") + '>Beranda docs</a>']
@@ -183,14 +224,29 @@ def foot_html():
     ig = f'<a class="ft-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="Instagram GoWithDME">{svg("ig", 18)}</a>'
     return f'<footer class="ft"><nav class="ft-n" aria-label="Tautan situs">{links}{ig}</nav><p class="lic">{COPYRIGHT} Poster dan merek event milik pemegang hak masing-masing. <a href="{LICENSE_PATH}">Lisensi docs</a>.</p></footer>'
 
+def nav_html_en(cur):
+    out = ['<a href="/en/"' + (' aria-current="page"' if cur == "/en/" else "") + '>Docs home</a>']
+    for sec, title, ico, pages in EN_NAV:
+        out.append(f"<h4>{title}</h4>")
+        for slug, t, d in pages:
+            u = url(sec, slug)
+            out.append(f'<a href="{u}"' + (' aria-current="page"' if u == cur else "") + f">{t}</a>")
+    out.append('<h4>More guides</h4><a href="/" lang="id">All guides (Indonesian)</a>')
+    return "\n".join(out)
+
+def foot_html_en():
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS_EN)
+    ig = f'<a class="ft-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="GoWithDME on Instagram">{svg("ig", 18)}</a>'
+    return f'<footer class="ft"><nav class="ft-n" aria-label="Site links">{links}{ig}</nav><p class="lic">{COPYRIGHT_EN} Posters and event brands belong to their respective rights holders. <a href="{LICENSE_PATH}">Docs license</a> (Indonesian, with an English summary).</p></footer>'
+
 def jsonld(title, desc, path, crumbs=None, modified=None, kind="WebPage"):
     owner = {"@type": "Person", "name": OWNER}
     org = {"@type": "Organization", "@id": "https://gowithdme.com/#org", "name": "GoWithDME", "url": "https://gowithdme.com/",
            "logo": SITE + "/assets/brand/icon-512.png", "founder": owner, "sameAs": ["https://www.instagram.com/gowithdme"]}
-    page = {"@type": kind, "name": title, "headline": title[:110], "description": desc, "url": SITE + path, "inLanguage": "id",
+    page = {"@type": kind, "name": title, "headline": title[:110], "description": desc, "url": SITE + path, "inLanguage": T["lang"],
             "image": OG_IMAGE, "isPartOf": {"@type": "WebSite", "name": "Docs GoWithDME", "url": SITE + "/"},
             "publisher": {"@id": org["@id"]}, "author": owner, "copyrightHolder": owner, "copyrightYear": FIRST_YEAR,
-            "copyrightNotice": COPYRIGHT, "license": LICENSE_URL}
+            "copyrightNotice": COPYRIGHT_EN if T["lang"] == "en" else COPYRIGHT, "license": LICENSE_URL}
     if modified: page["dateModified"] = modified
     graph = [org, page]
     if crumbs:
@@ -199,18 +255,25 @@ def jsonld(title, desc, path, crumbs=None, modified=None, kind="WebPage"):
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">{data}</script>'
 
-def layout(title, desc, path, body, toc="", crumb="", extra_head="", ld=None):
+def layout(title, desc, path, body, toc="", crumb="", extra_head="", ld=None, alt=None):
     canon = SITE + path
-    full_title = title if path == "/" else f"{title} — Docs GoWithDME"
-    head_extra = (f'<meta name="author" content="{OWNER}"><meta name="copyright" content="{html.escape(COPYRIGHT)}">'
+    full_title = title if path in ("/", "/en/") else f"{title} — Docs GoWithDME"
+    en = T["lang"] == "en"
+    cp = COPYRIGHT_EN if en else COPYRIGHT
+    alts, sw = "", ""
+    if alt:  # alt = {"id": path ID, "en": path EN}: hreflang dua arah + tombol bahasa
+        alts = (f'<link rel="alternate" hreflang="id" href="{SITE}{alt["id"]}"><link rel="alternate" hreflang="en" href="{SITE}{alt["en"]}">'
+                f'<link rel="alternate" hreflang="x-default" href="{SITE}{alt["id"]}">')
+        sw = f'<a class="top-link tl-s" href="{alt["id" if en else "en"]}" hreflang="{"id" if en else "en"}" lang="{"id" if en else "en"}" title="{T["swt"]}">{T["sw"]}</a>'
+    head_extra = (f'<meta name="author" content="{OWNER}"><meta name="copyright" content="{html.escape(cp)}">{alts}'
                   f'<link rel="license" href="{LICENSE_URL}">'
                   f'<meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="{LICENSE_URL}">'
-                  f'<meta property="og:locale" content="id_ID"><meta property="og:image" content="{OG_IMAGE}">'
+                  f'<meta property="og:locale" content="{T["locale"]}"><meta property="og:image" content="{OG_IMAGE}">'
                   f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
                   f'<meta name="twitter:card" content="summary_large_image">'
                   + (jsonld(title, desc, path, **ld) if ld is not None else ""))
     return f"""<!DOCTYPE html>
-<html lang="id" data-base="/"><head>
+<html lang="{T["lang"]}" data-base="{T["base"]}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){{var t=null;try{{t=localStorage.getItem("gwm-theme")}}catch(e){{}}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}})()</script>
 <title>{html.escape(full_title)}</title>
@@ -222,30 +285,96 @@ def layout(title, desc, path, body, toc="", crumb="", extra_head="", ld=None):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/docs.css?v={ASSET_V}">{extra_head}
 </head><body>
-<a class="skip" href="#isi">Lompat ke isi</a>
+<a class="skip" href="#isi">{T["skip"]}</a>
 <header class="bar">
-  <button class="ib menu-btn" id="menuBtn" type="button" aria-label="Buka menu panduan" aria-expanded="false">{svg("menu", 20)}</button>
-  <a class="logo" href="/" aria-label="GoWithDME Docs">{LOGO_MARK}{LOGO_WORD}<em>Docs</em></a>
+  <button class="ib menu-btn" id="menuBtn" type="button" aria-label="{T['menu']}" aria-expanded="false">{svg("menu", 20)}</button>
+  <a class="logo" href="{T["base"]}" aria-label="GoWithDME Docs">{LOGO_MARK}{LOGO_WORD}<em>Docs</em></a>
   <span class="sp"></span>
-  <button class="sbtn" type="button" data-search aria-label="Cari di panduan">{svg("search", 18)}<span>Cari panduan…</span><kbd>Ctrl K</kbd></button>
-  <a class="top-link tl-s" href="/search.html">Search</a>
-  <a class="top-link" href="{MAIN}">Ke situs</a>
-  <button class="ib" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">{svg("moon", 20)}</button>
+  <button class="sbtn" type="button" data-search aria-label="{T['search_aria']}">{svg("search", 18)}<span>{T['search_btn']}</span><kbd>Ctrl K</kbd></button>
+  <a class="top-link tl-s" href="{T["prefix"]}/search.html">Search</a>
+  {sw}<a class="top-link" href="{MAIN_EN if en else MAIN}">{T["site"]}</a>
+  <button class="ib" id="themeBtn" type="button" aria-label="{T['theme']}">{svg("moon", 20)}</button>
 </header>
 <div class="wrap">
-<nav class="nav" aria-label="Daftar panduan">
-{nav_html(path)}
+<nav class="nav" aria-label="{T['nav_aria']}">
+{nav_html_en(path) if en else nav_html(path)}
 </nav>
 <main id="isi">
 {body}
 </main>
 <aside class="toc" aria-label="Di halaman ini">{toc}</aside>
 </div>
-{foot_html()}
-<dialog class="sd" id="sd" aria-label="Cari panduan"><div class="sp-box"><div class="sp-in">{svg("search", 20)}<input id="sq" type="search" placeholder="Cari: patungan, lupa password, kalender…" autocomplete="off" aria-label="Kata kunci"><kbd>Esc</kbd></div><div class="sp-res" id="sres"></div></div></dialog>
+{foot_html_en() if en else foot_html()}
+<dialog class="sd" id="sd" aria-label="{T['dlg']}"><div class="sp-box"><div class="sp-in">{svg("search", 20)}<input id="sq" type="search" placeholder="{T['ph']}" autocomplete="off" aria-label="{'Keyword' if en else 'Kata kunci'}"><kbd>Esc</kbd></div><div class="sp-res" id="sres"></div></div></dialog>
 <script src="/assets/docs.js?v={ASSET_V}" defer></script>
 </body></html>
 """
+
+def build_en(urls, lastmod):
+    """Bangun /en/ dari content-en/. Mengembalikan (indeks pencarian, baris llms.txt, masalah)."""
+    set_lang("en")
+    problems, index, ll = [], [], ["## English", ""]
+    (OUT / "en" / "assets").mkdir(parents=True, exist_ok=True)
+    flat = [(sec, st, slug, t, d) for sec, st, ico, pages in EN_NAV for slug, t, d in pages]
+    ok_targets = {url(s, sl) for s, _, sl, _, _ in flat} | {"/en/", "/en/search.html"}
+    for i, (sec, st, slug, title, desc) in enumerate(flat):
+        src = ROOT / "content-en" / sec / f"{slug}.html"
+        if not src.exists():
+            problems.append(f"EN: isi belum ada: {src}"); continue
+        txt = src.read_text(encoding="utf-8")
+        mu = re.match(r"\s*<!--updated:(\d{4}-\d{2}-\d{2})-->\s*", txt)
+        upd = mu.group(1) if mu else None
+        if mu: txt = txt[mu.end():]
+        raw = wrap_tables(shortcodes(txt))
+        raw, heads = add_ids(raw)
+        raw = raw.replace('aria-label="Tautan ke bagian ini"', 'aria-label="Link to this section"')
+        u = url(sec, slug)
+        toc = ("<b>On this page</b>" + "".join(f'<a href="#{s}">{html.escape(h)}</a>' for s, h in heads)) if heads else ""
+        prev = flat[i - 1] if i else None
+        nxt = flat[i + 1] if i + 1 < len(flat) else None
+        pn = '<div class="pn">'
+        pn += (f'<a href="{url(prev[0], prev[2])}"><small>← Previous</small><b>{prev[3]}</b></a>' if prev else "<span></span>")
+        pn += (f'<a class="n" href="{url(nxt[0], nxt[2])}"><small>Next →</small><b>{nxt[3]}</b></a>' if nxt else "")
+        pn += "</div>"
+        fb = f'<div class="fb"><p>Something unclear or out of date? Write to <a href="mailto:halo@gowithdme.com?subject=Docs%20feedback%3A%20{html.escape(title)}">halo@gowithdme.com</a> and we will fix it.</p></div>'
+        body = (f'<article><p class="crumb"><a href="/en/">Docs</a> › {st}</p><h1>{title}</h1><p class="lead">{html.escape(desc)}</p>'
+                + (f'<p class="upd">Updated {tgl_en(upd)}</p>' if upd else "") + f"{raw}{fb}{pn}</article>")
+        out = OUT / "en" / sec / slug / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        crumbs = [("Docs", "/en/"), (st, url(sec, next(sl for sl, _, _ in dict((s, p) for s, _, _, p in EN_NAV)[sec]))), (title, u)]
+        out.write_text(layout(title, desc, u, body, toc, ld={"crumbs": crumbs, "modified": upd, "kind": "TechArticle"}, alt={"id": u[3:], "en": u}), encoding="utf-8")
+        urls.append(u); lastmod[u] = upd
+        index.append({"u": u, "t": title, "s": st, "d": desc, "h": [h for _, h in heads], "b": text_of(raw)[:6000]})
+        ll.append(f"- [{title}]({SITE}{u}): {desc}")
+        for m in re.finditer(r'href="(/[^"#]*)', raw):
+            tgt = m.group(1)
+            if tgt.startswith("/assets") or tgt in ok_targets: continue
+            if any(tgt == f"/{s}/{sl}/" for s, _, _, pages in NAV for sl, _, _ in pages): continue  # halaman ID (belum ada versi EN)
+            problems.append(f"{u}: tautan rusak {tgt}")
+    # beranda EN
+    cards = ""
+    for sec, st, ico, pages in EN_NAV:
+        names = " · ".join(html.escape(p[1]) for p in pages[:3])
+        cards += (f'<a class="card" href="{url(sec, pages[0][0])}"><span class="ic">{svg(ico)}</span><span class="tx"><b>{st}</b><span class="d">{names}</span></span>'
+                  f'<span class="m">{len(pages)} pages {svg("arrow", 16)}</span></a>')
+    home = f"""<div class="hero"><h1>The <em>GoWith<b>DME</b></em> guide</h1>
+<p class="lead">Finding concerts and open trips, meeting travel buddies, and staying safe doing it, explained step by step. The English guides cover the essentials first; the rest of the docs are in Indonesian for now.</p>
+<div class="row"><a class="btn" href="/en/mulai/apa-itu-gowithdme/">Start here</a><button class="btn line" type="button" data-search>{svg("search", 18)}Search guides</button></div></div>
+<h2 id="topics" style="margin-top:44px">Pick a topic</h2>
+<div class="cards">{cards}</div>
+<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events, mountain tools, communities, messages, and ticket transfers are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
+    (OUT / "en" / "index.html").write_text(layout("GoWithDME guide", "Official GoWithDME guides in English: how to sign up, join or create meet-up invites to events, and stay safe meeting people for the first time.", "/en/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
+    urls.append("/en/")
+    ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("invite", "forgot password", "safety", "WhatsApp"))
+    sp = (f'<article class="spage"><h1>Search guides</h1><p class="lead">Type a keyword and results appear instantly. This only searches the English guides.</p>'
+          f'<form class="sf" role="search" action="/en/search.html" method="get" onsubmit="return false"><label class="sr" for="spq">Keyword</label>{svg("search", 20)}'
+          f'<input id="spq" name="q" type="search" placeholder="{T["ph"]}" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="100"></form>'
+          f'<div class="sx" id="spex">Try: {ex}</div><p class="sps" id="spst" role="status" aria-live="polite"></p><ol class="sl" id="spl"></ol>'
+          f'<noscript><p class="sps">Search needs JavaScript. Use the guide menu on the side to browse.</p></noscript></article>')
+    (OUT / "en" / "search.html").write_text(layout("Search guides", "Search all English GoWithDME guides.", "/en/search.html", sp), encoding="utf-8")
+    (OUT / "en" / "assets" / "search-index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    set_lang("id")
+    return ll + [""], problems
 
 def main():
     if OUT.exists():
@@ -291,7 +420,8 @@ def main():
         out = OUT / sec / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         crumbs = [("Docs", "/"), (st, url(sec, secfirst[sec])), (title, u)]
-        out.write_text(layout(title, desc, u, body, toc, ld={"crumbs": crumbs, "modified": upd, "kind": "TechArticle"}), encoding="utf-8")
+        alt = {"id": u, "en": "/en" + u} if (sec, slug) in EN_PAIRS else None
+        out.write_text(layout(title, desc, u, body, toc, ld={"crumbs": crumbs, "modified": upd, "kind": "TechArticle"}, alt=alt), encoding="utf-8")
         urls.append(u); lastmod[u] = upd
         index.append({"u": u, "t": title, "s": st, "d": desc, "h": [h for _, h in heads], "b": text_of(raw)[:6000]})
         # cek tautan internal
@@ -323,7 +453,7 @@ def main():
 <h2 id="topik" style="margin-top:44px">Pilih topik</h2>
 <div class="cards">{cards}</div>
 {help_note}"""
-    (OUT / "index.html").write_text(layout("Panduan GoWithDME", "Panduan resmi GoWithDME: cara memakai portal info konser, festival, dan open trip gunung, mencari teman jalan, dan mengajukan event.", "/", home, ld={"kind": "WebPage"}), encoding="utf-8")
+    (OUT / "index.html").write_text(layout("Panduan GoWithDME", "Panduan resmi GoWithDME: cara memakai portal info konser, festival, dan open trip gunung, mencari teman jalan, dan mengajukan event.", "/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
 
     # halaman Search (halaman alat: tidak masuk NAV, tidak dihitung sebagai halaman panduan)
     ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("patungan", "lupa password", "kalender", "surat kuasa"))
@@ -339,6 +469,8 @@ def main():
     (OUT / "404.html").write_text(layout("Tidak ditemukan", "Halaman tidak ditemukan.", "/404", nf), encoding="utf-8")
 
     (OUT / "assets" / "search-index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    en_ll, en_problems = build_en(urls, lastmod)
+    problems += en_problems
     sm = ['<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod.get(u) or date.today().isoformat()}</lastmod></url>" for u in urls]
     (OUT / "sitemap.xml").write_text("".join(sm) + "</urlset>", encoding="utf-8")
@@ -358,11 +490,11 @@ def main():
         got = [p for p in pages if p[2]]
         if not got: continue
         ll += [f"## {st}"] + [f"- [{t}]({SITE}{url(sec, sl)}): {d}" for sl, t, d in got] + [""]
-    (OUT / "llms.txt").write_text("\n".join(ll), encoding="utf-8")
+    (OUT / "llms.txt").write_text("\n".join(ll + en_ll), encoding="utf-8")
     (OUT / "CNAME").write_text("docs.gowithdme.com\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"{len(index)} halaman dibangun -> {OUT}")
+    print(f"{len(index)} halaman ID + {len(EN_PAIRS)} halaman EN dibangun -> {OUT}")
     for p in problems: print("PERIKSA:", p)
     return 1 if problems else 0
 
