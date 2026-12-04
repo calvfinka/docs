@@ -238,3 +238,15 @@ dialog.sd::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
 .upd{font-size:13px;color:var(--mute);margin:-16px 0 24px}
 .ft .lic{max-width:760px;margin-left:auto;margin-right:auto;line-height:1.55}
 @media print{footer.ft{display:block!important;border:0}.ft-n{display:none}}
+
+/* ---- galeri aset brand (halaman hak-cipta/aset-brand) ---- */
+.dlall{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0}.dlall span{color:var(--mute);font-size:14px}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}.ag.w2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.ac{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.ac .ap{display:grid;place-items:center;min-height:120px;padding:16px;background:#fff}.ac .ap.dk{background:#161618}
+.ac.wide .ap{padding:0;min-height:0}.ac .ap img{max-width:100%;height:auto;display:block}
+.ac figcaption{display:flex;flex-direction:column;gap:2px;padding:10px 12px;font-size:13px;border-top:1px solid var(--line)}
+.ac figcaption span{color:var(--mute);font-size:12.5px;margin-bottom:4px}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:14px 0}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--icbg);color:var(--ink);text-decoration:none;text-align:center;font-size:13px;font-weight:600}
+.ic:hover{border-color:var(--brand)}.ic code{font-size:10.5px;color:var(--mute);background:none;padding:0;font-weight:400}

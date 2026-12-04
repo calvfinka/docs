@@ -75,6 +75,7 @@ NAV = [
    ("kepemilikan", "Kepemilikan dan hak cipta", "Siapa pemilik apa di GoWithDME: yang dimiliki GoWithDME, yang dimiliki pihak lain, dan cara melapor bila karya disalin tanpa izin."),
    ("lisensi-docs-dan-aset", "Lisensi docs dan aset", "Yang boleh dan tidak boleh dilakukan dengan isi docs, tangkapan layar, dan aset GoWithDME, termasuk aturan kutipan, mesin AI, dan cara meminta izin."),
    ("nama-dan-logo", "Penggunaan nama dan logo", "Cara menulis nama GoWithDME, berkas logo resmi, warna, aturan pemakaian, dan cara mengenali tiruan."),
+   ("aset-brand", "Aset brand dan icon pack", "Pratinjau dan unduhan logo, ikon aplikasi, gambar OG, dan icon pack GoWithDME dalam SVG, satu per satu atau satu paket zip."),
  ]),
 ]
 
