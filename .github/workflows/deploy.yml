@@ -1,6 +1,9 @@
 name: Deploy docs
 on:
   push: {branches: [main]}
+  schedule:
+    - cron: '5 17 31 12 *'   # pergantian tahun WIB
+    - cron: '0 0 1 * *'      # cadangan: tiap tanggal 1
   workflow_dispatch:
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}
