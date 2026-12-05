@@ -42,7 +42,7 @@ NAV = [
    ("detail-event", "Membaca detail event", "Arti tiap bagian di kartu detail event: tanggal, harga, line-up, tombol tiket, kalender .ics, peta, dan bagikan."),
    ("artis", "Artis dan pengisi acara", "Direktori artis: cari nama, lihat jadwal tampil, status H-n, dan tombol tiket resmi. Cara memakai daftar artis dan halaman tiap artis."),
    ("ajukan-event", "Mengajukan event", "Panduan mengisi formulir pengajuan event atau open trip, sampai disetujui admin."),
-   ("blog-dan-artikel", "Blog dan artikel", "Membaca blog GoWithDME: panduan konser, tips gunung, dan kabar komunitas. Cara mencari, mengurutkan, memberi suka, membagikan, dan berkomentar."),
+   ("blog-dan-artikel", "Blog dan artikel", "Membaca blog GoWithDME: panduan konser, tips gunung, dan kabar komunitas. Cara mencari, mengurutkan, memberi suka, membagikan, berkomentar, dan memakai arsip lama."),
  ]),
  ("gunung", "Gunung", "mountain", [
    ("open-trip-gunung", "Open trip gunung", "Mencari open trip pendakian, membaca info kuota, kesulitan, dan ketinggian, serta tips memilih penyelenggara."),
@@ -69,7 +69,8 @@ NAV = [
  ("penyelenggara", "Penyelenggara", "megaphone", [
    ("poster-dan-hak-cipta", "Poster dan hak cipta", "Aturan unggah poster, pernyataan izin publikasi, siapa pemilik konten, dan cara melapor bila karyamu dipakai tanpa izin."),
    ("iklan-dan-lencana", "Iklan dan lencana", "Paket Listing Komunitas, Sorotan Kota, dan Banner Nasional; cara memesan, tempat tayang, dan label Iklan/Sponsor/Partner/Promo."),
-   ("template-blogger", "Template Blogger", "Template Blogger gratis GWM Majalah: cara mengunduh, memasang, mengatur tampilan lewat Mode Atur, dan aturan pemakaiannya."),
+   ("template-blogger", "Template Blogger", "Template Blogger GWM Magazine (gratis) dan ringkasan GWM Drama (premium): cara masuk dan mengunduh, memasang, riwayat versi, Mode Atur, dan aturan pemakaiannya."),
+   ("beli-template-premium", "Beli template premium", "Membeli GWM Drama: checkout, transfer bank atau QRIS, kode unik, unggah bukti, status pesanan, kunci lisensi, cara memasang, pindah blog, serta lisensi dan refund."),
  ]),
  ("hak-cipta", "Hak Cipta dan Lisensi", "shield", [
    ("kepemilikan", "Kepemilikan dan hak cipta", "Siapa pemilik apa di GoWithDME: yang dimiliki GoWithDME, yang dimiliki pihak lain, dan cara melapor bila karya disalin tanpa izin."),
