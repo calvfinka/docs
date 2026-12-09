@@ -29,8 +29,8 @@ NAV = [
  ("mulai", "Mulai", "rocket", [
    ("apa-itu-gowithdme", "Apa itu GoWithDME", "Kenali GoWithDME: portal info konser, festival, dan open trip gunung, plus cari teman jalan. Apa yang kami lakukan dan tidak lakukan."),
    ("peta-situs", "Peta situs dan subdomain", "Daftar alamat resmi GoWithDME (situs utama, blog, artis, Dea AI, pencarian, template, docs), cara mengenali alamat tiruan, dan rujukan untuk mesin."),
-   ("daftar-dan-masuk", "Daftar dan masuk", "Cara membuat akun, masuk dengan email atau Google, dan memulihkan password yang lupa."),
-   ("tampilan-dan-aplikasi", "Tampilan, mode hemat, dan aplikasi", "Tema terang/gelap, mode tampilan adaptif, memasang GoWithDME sebagai aplikasi, dan memakainya saat offline."),
+   ("daftar-dan-masuk", "Daftar dan masuk", "Cara membuat akun, masuk dengan email, Google, Facebook, Discord, GitHub, link email, atau Passkey, aturan nama dan password, serta pengaturan akun."),
+   ("tampilan-dan-aplikasi", "Tampilan, mode hemat, dan aplikasi", "Tema terang/gelap, tampilan hemat untuk semua perangkat, memasang GoWithDME sebagai aplikasi, dan memakainya saat offline."),
    ("dea-ai", "Dea AI (asisten)", "Asisten AI GoWithDME: cara membuka dan memakai, pencarian web, lampiran, suara, slide, batas pemakaian, privasi, dan fitur yang segera hadir."),
    ("pertanyaan-umum", "Pertanyaan umum", "Jawaban singkat untuk pertanyaan yang sering muncul tentang akun, ajakan, pesan, privasi, dan tampilan, plus daftar istilah."),
  ]),
@@ -45,9 +45,13 @@ NAV = [
    ("blog-dan-artikel", "Blog dan artikel", "Membaca blog GoWithDME: panduan konser, tips gunung, dan kabar komunitas. Cara mencari, mengurutkan, memberi suka, membagikan, berkomentar, dan memakai arsip lama."),
  ]),
  ("gunung", "Gunung", "mountain", [
-   ("open-trip-gunung", "Open trip gunung", "Mencari open trip pendakian, membaca info kuota, kesulitan, dan ketinggian, serta tips memilih penyelenggara."),
+   ("open-trip-gunung", "Open trip gunung", "Mencari open trip pendakian, membaca info kuota, kesulitan, dan ketinggian, tips memilih penyelenggara, serta pintu ke enam alat bantu pendakian."),
    ("checklist-perlengkapan", "Checklist perlengkapan", "Daftar perlengkapan pendakian interaktif: centang yang sudah siap, progres tersimpan otomatis di perangkatmu."),
    ("kalkulator-patungan", "Kalkulator patungan", "Membagi biaya trip dengan adil: cadangan, jasa host, dan pembulatan, lengkap dengan contoh hitungan."),
+   ("estimasi-waktu", "Estimasi waktu pendakian", "Memperkirakan waktu naik, turun, dan jam tiba dari jarak dan tanjakan (aturan Naismith), disesuaikan dengan kecepatan dan beban."),
+   ("air-makanan-gas", "Air, makanan, dan gas", "Menghitung kebutuhan air, makanan, dan gas untuk kelompok per pendakian, lengkap dengan rumus patokannya."),
+   ("suhu-puncak", "Suhu puncak dan angin", "Memperkirakan suhu di puncak dari suhu basecamp, efek angin (wind chill), dan peringatan mabuk ketinggian."),
+   ("berat-ransel", "Cek berat ransel", "Membandingkan berat ransel dengan berat badan: batas aman untuk tektok dan bermalam, serta saran mengurangi beban."),
  ]),
  ("teman", "Cari Teman", "users", [
    ("ikut-ajakan", "Ikut ajakan barengan", "Menemukan ajakan teman jalan, meminta gabung, menunggu persetujuan host, dan memakai Ajakan saya."),
