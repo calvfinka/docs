@@ -1,26 +1,32 @@
-<p>Fitur <strong>Pesan</strong> memungkinkan dua pengguna GoWithDME mengobrol langsung: teks, gambar, dan voice note. Sifatnya sengaja <strong>sementara</strong>: semua pesan <strong>hilang 10 menit</strong> setelah dikirim. Cocok untuk koordinasi cepat, bukan arsip.</p>
+<!--updated:2026-12-09-->
+<p>Fitur <strong>Pesan</strong> memungkinkan dua pengguna GoWithDME mengobrol langsung: teks, gambar, dan voice note. Pesan <strong>tersimpan di percakapan</strong> seperti aplikasi chat biasa. Kalau ingin obrolan yang tidak meninggalkan jejak, kamu bisa menyalakan <strong>pesan hilang otomatis</strong> (10 menit sampai 7 hari) per percakapan. Obrolan juga bisa dikunci dengan <strong>PIN, sandi, atau sidik jari</strong>.</p>
 
 <div class="tw"><table>
 <tr><th>Aturan</th><th>Nilainya</th></tr>
-<tr><td>Masa hidup pesan</td><td>10 menit sejak dikirim, termasuk gambar dan voice note</td></tr>
+<tr><td>Masa simpan pesan</td><td>Tersimpan selama tidak dihapus. Hilang otomatis hanya bila dinyalakan (<a href="#pesan-hilang-otomatis">lihat di bawah</a>)</td></tr>
 <tr><td>Ukuran lampiran</td><td>Maksimal <strong>5 MB</strong> per gambar atau voice note</td></tr>
+<tr><td>Kuota file tersimpan</td><td>Maksimal <strong>100 MB per orang</strong></td></tr>
 <tr><td>Panjang pesan teks</td><td>Maksimal 1.000 karakter</td></tr>
 <tr><td>Durasi voice note</td><td>Maksimal 2 menit</td></tr>
+<tr><td>Kecepatan kirim</td><td>Maksimal 20 pesan per menit</td></tr>
+<tr><td>Percakapan baru</td><td>Maksimal 5 per hari. Akun baru di 48 jam pertama: <strong>2 per hari</strong></td></tr>
 <tr><td>Tautan dan nomor telepon</td><td>Dilarang</td></tr>
 <tr><td>Siapa yang bisa memakai</td><td>Hanya pengguna yang sudah <a href="/mulai/daftar-dan-masuk/">masuk</a></td></tr>
 </table></div>
 
 <h2>Memulai percakapan</h2>
 <ol class="steps">
-<li><strong>Buka profil orangnya</strong>Dari kartu ajakan, kiriman komunitas, atau daftar pengunjung, ketuk nama untuk membuka profil.</li>
+<li><strong>Buka profil orangnya, atau tekan Pesan baru</strong>Dari kartu ajakan, kiriman komunitas, atau daftar pengunjung, ketuk nama untuk membuka profil. Di halaman Pesan, tombol <em>Pesan baru</em> membuka pencarian nama pengguna (ketik minimal 2 huruf).</li>
 <li><strong>Tekan Kirim pesan</strong>Percakapan terbuka. Tombol ini ada di profil orang lain, di sebelah <em>Ajakan</em>.</li>
 <li><strong>Tulis satu pesan perkenalan</strong>Sebelum diterima, kamu hanya bisa mengirim <strong>1 pesan teks</strong>, tanpa gambar atau voice note. Jelaskan singkat siapa kamu dan kenapa menghubungi.</li>
 <li><strong>Tunggu diterima</strong>Penerima melihatnya sebagai <em>Permintaan pesan</em>. Setelah ia menekan <span class="ui btn">Terima</span> atau membalas, percakapan terbuka penuh.</li>
 </ol>
-<p>Semua akun dibatasi 5 percakapan baru per hari dan 20 pesan per menit, supaya pesan tidak dipakai untuk spam. Percakapan yang sudah ada tetap bisa dilanjutkan.</p>
+
+<h3>Batas percakapan baru</h3>
+<p>Semua akun dibatasi <strong>5 percakapan baru per hari</strong> dan 20 pesan per menit, supaya pesan tidak dipakai untuk spam. Untuk <strong>akun baru</strong> yang belum terverifikasi, batasnya lebih ketat di <strong>48 jam pertama</strong>: <strong>2 percakapan baru per hari</strong> (bukan 5). Bila batas tercapai, muncul pemberitahuan dan kamu bisa mencoba lagi besok. Percakapan yang sudah ada tetap bisa dilanjutkan, dan kamu tetap bisa membalas orang yang menghubungimu. Setelah 48 jam, batas kembali ke 5 per hari.</p>
 
 <h2>Kalau kamu yang menerima permintaan</h2>
-<p>Di kotak masuk, bagian <strong>Permintaan pesan</strong> berisi orang yang belum kamu kenal. Buka percakapannya, lalu:</p>
+<p>Di kotak masuk, filter <strong>Permintaan</strong> berisi orang yang belum kamu kenal. Buka percakapannya, lalu:</p>
 <ul>
 <li><span class="ui btn">Terima</span> untuk melanjutkan. Gambar dan voice note jadi terbuka.</li>
 <li><span class="ui line">Blokir</span> bila mengganggu. Kalian tidak bisa saling berkirim pesan sampai kamu membuka blokir.</li>
@@ -28,38 +34,94 @@
 </ul>
 
 <h2>Mengirim teks</h2>
-<p>Ketik di kolom <em>Tulis pesan…</em>. Tekan <strong>Enter</strong> untuk mengirim, <strong>Shift + Enter</strong> untuk baris baru. Tombol <span class="ui btn">➤</span> juga mengirim.</p>
+<p>Ketik di kolom <em>Tulis pesan…</em>. Tekan <strong>Enter</strong> untuk mengirim, <strong>Shift + Enter</strong> untuk baris baru. Tombol kirim di sebelah kolom juga mengirim. Penghitung karakter muncul saat pesanmu mendekati 1.000 karakter. Draf yang belum terkirim tersimpan sementara di tab yang sedang terbuka.</p>
+<p>Bila koneksi putus, pesan yang belum terkirim ditandai <em>Gagal terkirim</em>. Pesan itu dicoba lagi otomatis saat kamu online, atau tekan <em>Kirim ulang</em> (bisa juga <em>Ubah</em> atau <em>Hapus</em>).</p>
 
 <h2>Mengirim gambar</h2>
 <ol class="steps">
-<li><strong>Tekan 🖼</strong>Pilih gambar dari perangkat. Format yang didukung: JPG, PNG, WebP, dan GIF.</li>
-<li><strong>Pastikan ukurannya di bawah 5 MB</strong>Bila lebih, muncul pesan “Lampiran melebihi 5 MB”. Kecilkan dulu gambarnya.</li>
+<li><strong>Pilih gambar</strong>Tekan tombol gambar lalu pilih dari perangkat, atau tempel atau seret gambar ke percakapan. Format yang didukung: JPG, PNG, WebP, dan GIF.</li>
+<li><strong>Cek pratinjau</strong>Muncul pertanyaan <em>Kirim foto ini?</em> beserta ukurannya. Tekan <span class="ui btn">Kirim</span> untuk mengirim atau Batal untuk membatalkan.</li>
 </ol>
-<p>Gambar langsung terkirim begitu dipilih. Kecuali percakapan sudah diterima, tombol gambar tidak aktif.</p>
+<p>Foto besar dikecilkan otomatis sebelum dikirim. Bila hasilnya tetap di atas <strong>5 MB</strong>, muncul pesan “Lampiran melebihi 5 MB”. Kecilkan dulu gambarnya. Tombol gambar tidak aktif sampai percakapan diterima.</p>
 
 <h2>Mengirim voice note</h2>
 <ol class="steps">
 <li><strong>Tekan 🎤</strong>Peramban meminta izin mikrofon. Pilih <em>Izinkan</em>. Bila ditolak atau perangkat tidak mendukung, muncul pesan “Mikrofon tidak tersedia atau izin ditolak”.</li>
 <li><strong>Bicara</strong>Tombol berubah menjadi <span class="ui live">⏹ 0:08</span> yang menghitung durasi. Perekaman berhenti otomatis di 2 menit.</li>
-<li><strong>Tekan ⏹ untuk mengirim</strong>Rekaman langsung terkirim. Rekaman yang kurang dari 1 detik tidak dikirim.</li>
+<li><strong>Tekan ⏹, dengarkan, lalu kirim</strong>Muncul pratinjau <em>Kirim voice note ini?</em> dengan durasinya. Tekan <span class="ui btn">Kirim</span>, atau <em>Hapus</em> untuk membuang rekaman. Rekaman yang kurang dari 1 detik tidak dikirim.</li>
 </ol>
 <p>Voice note dibuat hemat ukuran, jadi rekaman 2 menit umumnya jauh di bawah batas <strong>5 MB</strong>. Penerima menekan tombol putar pada pesan untuk mendengarkan.</p>
 
-<h2>Pesan yang hilang dalam 10 menit</h2>
-<p>Di setiap gelembung pesan ada penghitung <em>hilang 9:41</em> yang berjalan mundur. Saat mencapai nol, pesan, gambar, atau voice note itu <strong>terhapus</strong> dari percakapan, untuk kamu maupun lawan bicaramu. Kalau semua pesan sudah hilang, layar menampilkan “Belum ada pesan aktif”. Di kotak masuk, pesan yang sudah hilang tampil sebagai <em>Pesan sudah hilang</em>.</p>
-[[warn Catat yang penting]]Pesan tidak bisa dipulihkan. Kalau ada info penting seperti jam, tempat, atau nomor kendaraan, salin atau catat sebelum 10 menit habis. Jangan mengirim data sensitif seperti alamat rumah, foto KTP, atau info rekening.[[/warn]]
+<h2>Kuota file 100 MB</h2>
+<p>Karena pesan tersimpan, gambar dan voice note yang kamu kirim menempati ruang. Tiap orang punya kuota <strong>100 MB</strong> untuk file yang tersimpan, dihitung dari file yang <em>kamu kirim</em> (file yang dikirim lawan bicara tidak mengurangi kuotamu).</p>
+<ul>
+<li>File di percakapan yang memakai <strong>pesan hilang otomatis</strong> tidak dihitung, karena akan terhapus sendiri.</li>
+<li>Bila kuota penuh, muncul pesan “Kuota file tersimpan 100 MB penuh”. Kamu masih bisa mengirim teks.</li>
+<li>Untuk mengosongkan ruang, <a href="#menarik-pesan-membalas-dan-reaksi">tarik</a> gambar atau voice note lama, atau nyalakan pesan hilang otomatis di percakapan itu.</li>
+</ul>
+
+<h2>Pesan hilang otomatis</h2>
+<p>Secara bawaan, pesan <strong>tidak</strong> hilang. Kalau mau, nyalakan fitur ini per percakapan: buka percakapan, tekan tombol <em>Opsi</em> (titik tiga) di bagian atas, lalu pilih <em>Pesan hilang otomatis</em>.</p>
+
+<div class="tw"><table>
+<tr><th>Pilihan</th><th>Artinya</th></tr>
+<tr><td>Mati</td><td>Pesan tersimpan (bawaan)</td></tr>
+<tr><td>10 menit</td><td>Pesan baru hilang 10 menit setelah dikirim</td></tr>
+<tr><td>1 jam, 24 jam, 7 hari</td><td>Pesan baru hilang setelah waktu itu</td></tr>
+</table></div>
+
+<ul>
+<li>Pengaturan berlaku untuk <strong>pesan baru</strong> di percakapan itu, untuk <strong>kedua pihak</strong>. Pesan yang sudah ada tidak berubah.</li>
+<li>Salah satu dari kalian bisa mengubahnya kapan saja. Saat menyala, bagian atas percakapan menampilkan label seperti <em>Pesan hilang otomatis: 1 jam</em>.</li>
+<li>Di setiap gelembung pesan yang akan hilang ada penghitung <em>hilang 9:41</em> yang berjalan mundur. Saat mencapai nol, pesan, gambar, atau voice note itu <strong>terhapus</strong> dari percakapan, untuk kamu maupun lawan bicaramu. Di kotak masuk, pesan yang sudah hilang tampil sebagai <em>Pesan sudah hilang</em>.</li>
+</ul>
+[[warn Catat yang penting]]Pesan yang sudah hilang tidak bisa dipulihkan. Kalau ada info penting seperti jam, tempat, atau nomor kendaraan, salin atau catat sebelum waktunya habis. Dan walau pesan tersimpan, jangan mengirim data sensitif seperti alamat rumah, foto KTP, atau info rekening.[[/warn]]
+
+<h2>Kunci chat: PIN, sandi, atau sidik jari</h2>
+<p>Kamu bisa mengunci percakapan tertentu supaya isi dan pratinjaunya tersembunyi dari orang yang memegang perangkatmu.</p>
+<ol class="steps">
+<li><strong>Buka percakapan</strong>Tekan tombol <em>Opsi</em> (titik tiga) di bagian atas, lalu pilih <em>Kunci chat</em>.</li>
+<li><strong>Pilih jenis kunci</strong><em>PIN</em> (4 sampai 6 angka) atau <em>Sandi</em> (minimal 6 karakter). Isi dua kali.</li>
+<li><strong>Sidik jari (opsional)</strong>Bila perangkatmu mendukung, centang <em>Buka juga dengan sidik jari / Face ID</em>. PIN atau sandi tetap berlaku sebagai cadangan.</li>
+<li><strong>Simpan</strong>Percakapan ditandai <em>Chat terkunci</em> di kotak masuk.</li>
+</ol>
+<p>Selama terkunci, isi dan pratinjau pesan disembunyikan, tidak ikut pencarian isi chat, dan tidak dimuat dari server sampai kamu membukanya. Percakapan <strong>terkunci lagi</strong> saat ditutup, halaman dimuat ulang, tab disembunyikan lebih dari 30 detik, atau tidak disentuh lebih dari 5 menit. Dari menu yang sama kamu bisa <em>Ubah kunci</em> atau <em>Hapus kunci</em> (perlu memasukkan PIN atau sandi saat ini).</p>
+<ul>
+<li><strong>Kunci tersimpan di perangkat ini saja</strong>, tidak di server. Di perangkat lain, atur lagi kuncinya.</li>
+<li>Terlalu banyak salah memasukkan PIN atau sandi membuat kunci menunggu sementara sebelum bisa dicoba lagi.</li>
+<li><strong>Lupa PIN atau sandi?</strong> Pilih <em>Lupa PIN / sandi?</em>. Kunci chat itu dihapus dan kamu keluar dari akun di perangkat ini. Masuk lagi untuk memakai chat itu.</li>
+<li>Bila browser tidak mendukung (butuh HTTPS dan browser terbaru), muncul pemberitahuan dan kunci tidak bisa dipasang.</li>
+</ul>
+[[note Kunci chat bukan enkripsi]]Kunci ini menyembunyikan percakapan di layar perangkatmu. Ia tidak mengenkripsi pesan di server dan tidak mengubah apa yang bisa dilihat lawan bicaramu.[[/note]]
+
+<h2>Menarik pesan, membalas, dan reaksi</h2>
+<p>Di setiap pesan ada tombol <em>Opsi</em> (titik tiga). Kamu juga bisa menekan lama pesan untuk membuka menu yang sama.</p>
+<ul>
+<li><strong>Balas</strong> mengutip pesan tertentu.</li>
+<li><strong>Salin</strong> menyalin teks pesan.</li>
+<li><strong>Tarik pesan</strong> (hanya pesan milikmu) menghapus pesan itu untuk kamu dan lawan bicara. Bila pesannya gambar atau voice note, kuota file-mu ikut lega.</li>
+<li><strong>Reaksi</strong>: pilih salah satu dari 👍 ❤️ 😂 😮 😢 🙏. Ketuk emoji yang sama untuk mencabut, atau pilih emoji lain untuk mengganti.</li>
+</ul>
 
 <h2>Kotak masuk</h2>
 <ul>
-<li>Percakapan tampil dengan foto dan nama lawan bicara, serta pratinjau pesan terakhir. Angka merah menandakan pesan belum dibaca.</li>
-<li>Kotak masuk menyegarkan diri otomatis. Percakapan yang sedang dibuka menampilkan pesan baru hampir seketika.</li>
-<li>Jumlah pesan belum dibaca juga tampil di tombol <em>Kotak Pesan</em> di profilmu.</li>
+<li>Percakapan tampil dengan foto dan nama lawan bicara, serta pratinjau pesan terakhir. Angka menandakan pesan belum dibaca.</li>
+<li>Filter di atas daftar: <em>Semua</em>, <em>Belum dibaca</em>, <em>Permintaan</em>, dan <em>Arsip</em>. Kolom cari menemukan nama dan isi pesan teks (percakapan terkunci tidak ikut dicari).</li>
+<li>Untuk tiap percakapan kamu bisa <strong>menyematkan</strong>, <strong>membisukan</strong>, atau <strong>mengarsipkan</strong> lewat tombol <em>Opsi</em>. Menu di atas daftar punya <em>Tandai semua dibaca</em>.</li>
+<li>Pesan baru muncul hampir seketika, dan kotak masuk menyegarkan diri otomatis. Jumlah pesan belum dibaca juga tampil di tombol <em>Kotak Pesan</em> di profilmu.</li>
+</ul>
+
+<h2>Centang, mengetik, dan status online</h2>
+<ul>
+<li><strong>Centang</strong> di pesanmu: <em>Terkirim</em> (✓), <em>Sampai</em> (✓✓ abu-abu, sudah diterima perangkat lawan bicara), dan <em>Dibaca</em> (✓✓ biru).</li>
+<li>Saat lawan bicara menulis, muncul <em>sedang mengetik…</em>.</li>
+<li><strong>Status online</strong> dan <em>terakhir dilihat</em> tampil di bagian atas percakapan, hanya bila <strong>kedua pihak</strong> sama-sama menampilkannya. Untuk menyembunyikan statusmu, buka menu di atas daftar percakapan lalu pilih <em>Sembunyikan status online</em>. Konsekuensinya, kamu juga tidak bisa melihat status orang lain. Status juga tersembunyi bila salah satu memblokir yang lain.</li>
 </ul>
 
 <h2>Memblokir dan melaporkan</h2>
 <ul>
-<li><strong>Blokir:</strong> tekan <em>Blokir</em> di bagian atas percakapan, lalu konfirmasi. Untuk membatalkan, buka percakapan itu dan tekan <em>Buka blokir</em>.</li>
-<li><strong>Laporkan pesan:</strong> tekan tanda <strong>⚑</strong> di samping pesan yang mengganggu, tulis alasan (opsional), lalu kirim. Salinan teks pesan yang dilaporkan disimpan 30 hari untuk moderator, sehingga laporan tetap bisa ditinjau walau pesannya sudah hilang dari percakapan.</li>
+<li><strong>Blokir:</strong> buka <em>Opsi</em> di bagian atas percakapan, pilih <em>Blokir</em>, lalu konfirmasi. Untuk membatalkan, buka percakapan itu dan pilih <em>Buka blokir</em>.</li>
+<li><strong>Laporkan pesan:</strong> buka <em>Opsi</em> pada pesan yang mengganggu (pesan lawan bicara), pilih <em>Laporkan pesan</em>, tulis alasan (opsional), lalu kirim. Salinan teks pesan yang dilaporkan disimpan 30 hari untuk moderator, sehingga laporan tetap bisa ditinjau walau pesannya sudah hilang atau ditarik.</li>
 </ul>
 
 [[note Aturan isi pesan]]Teks diperiksa sistem sebelum terkirim: kata kasar, ujaran kebencian, konten dewasa, judi online, dan penipuan ditolak. Dilarang menaruh tautan dan nomor telepon. Untuk bertukar WhatsApp, gunakan jalur <a href="/teman/ikut-ajakan/">ajakan</a> yang memakai persetujuan host.[[/note]]

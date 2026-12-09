@@ -60,7 +60,7 @@ NAV = [
  ]),
  ("komunitas", "Komunitas dan Pesan", "message", [
    ("komunitas-kota", "Komunitas kota", "Papan kiriman per kota (cari teman, tanya info, tips), cara menulis dan membalas, serta grup chat kota."),
-   ("pesan", "Pesan antar pengguna", "Mengirim teks, gambar, dan voice note (maks. 5 MB). Pesan hilang dalam 10 menit. Permintaan pesan, blokir, dan lapor."),
+   ("pesan", "Pesan antar pengguna", "Mengirim teks, gambar, dan voice note (maks. 5 MB, kuota file 100 MB). Pesan tersimpan; hilang otomatis opsional. Kunci chat PIN atau sidik jari, permintaan pesan, blokir, dan lapor."),
  ]),
  ("profil", "Profil dan Privasi", "lock", [
    ("profil", "Profil", "Isi profil, cara mengedit, lencana, dasbor event mendatang dan favorit, serta melihat profil orang lain."),
@@ -102,6 +102,9 @@ EN_NAV = [
    ("ikut-ajakan", "Joining a meet-up invite", "Find invites to go to events together, ask to join, wait for the host's approval, and use My invites."),
    ("buat-ajakan", "Creating an invite", "Become a host: create an invite for an event or an open invite, set its reach, and accept or decline participants."),
    ("aman-bertemu", "Rules and safety", "WhatsApp contact rules, tips for meeting someone for the first time, and how to report a problem."),
+ ]),
+ ("komunitas", "Community and Messages", "message", [
+   ("pesan", "Messages between users", "Send text, images, and voice notes (max 5 MB, 100 MB file quota). Messages are kept; disappearing messages are optional. Chat lock with PIN or fingerprint, message requests, blocking, and reporting."),
  ]),
  ("tiket", "Ticket Transfer", "swap", [
    ("surat-kuasa", "Ticket transfer letter", "Create an authorization letter or transfer statement (PDF/Word) pre-filled with event and ID details. ID photos are read on your device, not uploaded."),
@@ -372,7 +375,7 @@ def build_en(urls, lastmod):
 <div class="row"><a class="btn" href="/en/mulai/apa-itu-gowithdme/">Start here</a><button class="btn line" type="button" data-search>{svg("search", 18)}Search guides</button></div></div>
 <h2 id="topics" style="margin-top:44px">Pick a topic</h2>
 <div class="cards">{cards}</div>
-<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events, mountain tools, communities, and messages are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
+<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events, mountain tools, and city communities are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
     (OUT / "en" / "index.html").write_text(layout("GoWithDME guide", "Official GoWithDME guides in English: how to sign up, join or create meet-up invites to events, and stay safe meeting people for the first time.", "/en/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
     urls.append("/en/")
     ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("invite", "forgot password", "safety", "WhatsApp"))
