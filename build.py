@@ -40,7 +40,8 @@ NAV = [
    ("jelajah-kota-dan-bulan", "Jelajah kota dan bulan", "Halaman event per kota dan per bulan: apa isinya, bentuk alamatnya, dan syarat sebuah kota atau bulan punya halaman sendiri."),
    ("pencarian", "Pencarian", "Satu kotak cari untuk event, kota, gunung, dan halaman. Pintasan keyboard dan awalan seperti event: dan kota:."),
    ("detail-event", "Membaca detail event", "Arti tiap bagian di kartu detail event: tanggal, harga, line-up, tombol tiket, kalender .ics, peta, dan bagikan."),
-   ("artis", "Artis dan pengisi acara", "Direktori artis: cari nama, lihat jadwal tampil, status H-n, dan tombol tiket resmi. Cara memakai daftar artis dan halaman tiap artis."),
+   ("artis", "Artis dan pengisi acara", "Direktori artis: cari nama, lihat jadwal tampil, status H-n, tombol tiket resmi, tambah ke kalender, peringkat Artis Paling Sering Manggung, dan footer. Cara memakai daftar artis dan halaman tiap artis."),
+   ("profil-artis", "Melengkapi profil artis", "Mengusulkan perubahan profil, menambah foto, dan melaporkan data keliru di halaman artis: aturan isian, link resmi, anggota, dan proses persetujuan admin."),
    ("ajukan-event", "Mengajukan event", "Panduan mengisi formulir pengajuan event atau open trip, sampai disetujui admin."),
    ("blog-dan-artikel", "Blog dan artikel", "Membaca blog GoWithDME: panduan konser, tips gunung, dan kabar komunitas. Cara mencari, mengurutkan, memberi suka, membagikan, berkomentar, dan memakai arsip lama."),
  ]),
@@ -60,7 +61,7 @@ NAV = [
  ]),
  ("komunitas", "Komunitas dan Pesan", "message", [
    ("komunitas-kota", "Komunitas kota", "Papan kiriman per kota (cari teman, tanya info, tips), cara menulis dan membalas, serta grup chat kota."),
-   ("pesan", "Pesan antar pengguna", "Mengirim teks, gambar, dan voice note (maks. 5 MB). Pesan hilang dalam 10 menit. Permintaan pesan, blokir, dan lapor."),
+   ("pesan", "Pesan antar pengguna", "Mengirim teks, gambar, dan voice note (maks. 5 MB, kuota file 100 MB). Pesan tersimpan; hilang otomatis opsional. Kunci chat PIN atau sidik jari, permintaan pesan, blokir, dan lapor."),
  ]),
  ("profil", "Profil dan Privasi", "lock", [
    ("profil", "Profil", "Isi profil, cara mengedit, lencana, dasbor event mendatang dan favorit, serta melihat profil orang lain."),
@@ -87,7 +88,7 @@ NAV = [
 # Di luar menu utama: tampil paling bawah di menu samping, dalam keadaan tertutup.
 DEV = ("developer", "Untuk Developer", "terminal", [
  ("untuk-developer", "Untuk Developer", "Khusus yang ingin mencoba situs di komputer sendiri atau membantu memperbaikinya: cara menjalankan, mengubah, mengirim perubahan, dan pembaruan otomatis. Pengguna biasa tidak perlu membaca ini."),
- ("api-event", "API Event (publik)", "API baca-saja untuk daftar event GoWithDME: tanpa kunci, dengan CORS, wajib mencantumkan sumber. Lengkap dengan alamat, field, serta contoh curl dan JavaScript."),
+ ("api-event", "API Event (publik)", "API baca-saja untuk daftar event GoWithDME: tanpa kunci, dengan CORS, wajib mencantumkan sumber."),
 ])
 
 # ---------- Versi Inggris (/en/) ----------
@@ -96,13 +97,25 @@ BULAN_EN = ["January", "February", "March", "April", "May", "June", "July", "Aug
 EN_NAV = [
  ("mulai", "Start here", "rocket", [
    ("apa-itu-gowithdme", "What is GoWithDME", "What GoWithDME is: an info portal for concerts, festivals, and open-trip mountain hikes in Indonesia, plus a way to find travel buddies. What we do and what we do not do."),
-   ("daftar-dan-masuk", "Sign up and log in", "How to create an account, log in with email or Google, and recover a forgotten password."),
+   ("peta-situs", "Site map and subdomains", "A list of official GoWithDME addresses (main site, blog, artists, Dea AI, search, templates, docs), how to spot imitation addresses, and pointers for machines."),
+   ("daftar-dan-masuk", "Sign up and log in", "How to create an account, log in with email, Google, Facebook, Discord, GitHub, an email link, or a Passkey, name and password rules, and account settings."),
+   ("tampilan-dan-aplikasi", "Display, saver mode, and app", "Light/dark theme, the saver display for every device, installing GoWithDME as an app, and using it offline."),
+   ("dea-ai", "Dea AI (assistant)", "GoWithDME's AI assistant: how to open and use it, web search, attachments, voice, slides, usage limits, privacy, and features coming soon."),
    ("pertanyaan-umum", "FAQ and glossary", "Short answers to common questions about accounts, invites, messages, privacy, display, notifications, and copyright, plus a glossary."),
  ]),
  ("teman", "Find Buddies", "users", [
    ("ikut-ajakan", "Joining a meet-up invite", "Find invites to go to events together, ask to join, wait for the host's approval, and use My invites."),
    ("buat-ajakan", "Creating an invite", "Become a host: create an invite for an event or an open invite, set its reach, and accept or decline participants."),
    ("aman-bertemu", "Rules and safety", "WhatsApp contact rules, tips for meeting someone for the first time, and how to report a problem."),
+ ]),
+ ("komunitas", "Community and Messages", "message", [
+   ("komunitas-kota", "City communities", "Post boards per city (find buddies, ask for info, tips), how to write and reply, and city group chats."),
+   ("pesan", "Messages between users", "Send text, images, and voice notes (max 5 MB, 100 MB file quota). Messages are kept; disappearing messages are optional. Chat lock with PIN or fingerprint, message requests, blocking, and reporting."),
+ ]),
+ ("profil", "Profile and Privacy", "lock", [
+   ("profil", "Profile", "Fill in your profile, how to edit it, badges, the dashboard of upcoming and favorite events, and viewing other people's profiles."),
+   ("notifikasi-konser", "Concert notifications", "An optional daily digest of new concerts and festivals in your city: how to turn it on, the range, supported devices, and privacy."),
+   ("privasi", "Privacy and cookie-free statistics", "The three privacy switches, the recent visitor list, and the anonymous cookie-free visit counter."),
  ]),
  ("tiket", "Ticket Transfer", "swap", [
    ("surat-kuasa", "Ticket transfer letter", "Create an authorization letter or transfer statement (PDF/Word) pre-filled with event and ID details. ID photos are read on your device, not uploaded."),
@@ -359,7 +372,7 @@ def build_en(urls, lastmod):
         ll.append(f"- [{title}]({SITE}{u}): {desc}")
         for m in re.finditer(r'href="(/[^"#]*)', raw):
             tgt = m.group(1)
-            if tgt.startswith("/assets") or tgt in ok_targets: continue
+            if tgt.startswith("/assets") or tgt in ok_targets or tgt in ("/llms.txt", "/license.txt", "/sitemap.xml"): continue
             if any(tgt == f"/{s}/{sl}/" for s, _, _, pages in NAV for sl, _, _ in pages): continue  # halaman ID (belum ada versi EN)
             problems.append(f"{u}: tautan rusak {tgt}")
     # beranda EN
@@ -373,7 +386,7 @@ def build_en(urls, lastmod):
 <div class="row"><a class="btn" href="/en/mulai/apa-itu-gowithdme/">Start here</a><button class="btn line" type="button" data-search>{svg("search", 18)}Search guides</button></div></div>
 <h2 id="topics" style="margin-top:44px">Pick a topic</h2>
 <div class="cards">{cards}</div>
-<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events, mountain tools, communities, and messages are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
+<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events and mountain tools are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
     (OUT / "en" / "index.html").write_text(layout("GoWithDME guide", "Official GoWithDME guides in English: how to sign up, join or create meet-up invites to events, and stay safe meeting people for the first time.", "/en/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
     urls.append("/en/")
     ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("invite", "forgot password", "safety", "WhatsApp"))
