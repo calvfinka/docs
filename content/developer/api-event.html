@@ -1,0 +1,102 @@
+<!--updated:2026-12-11-->
+<p>API Event GoWithDME adalah cara membaca daftar event kami dari aplikasi atau situsmu sendiri. Gratis, <strong>tanpa kunci</strong>, dan <strong>baca-saja</strong>. Datanya sama dengan yang sudah tampil di gowithdme.com. Halaman ini hanya untuk developer; pengguna biasa tidak perlu membacanya.</p>
+
+[[warn Wajib cantumkan sumber]]Kalau kamu menampilkan data dari API ini, tampilkan teks <strong>“Sumber data: GoWithDME (gowithdme.com)”</strong> dengan tautan ke <code>https://gowithdme.com</code>. Saat menampilkan sebuah event, tautkan juga ke field <code>url</code> milik event itu. Teks dan tautan ini ikut ada di setiap respons, di <code>meta.attribution</code>.[[/warn]]
+
+<h2>Alamat dan endpoint</h2>
+<div class="tw"><table>
+<tr><th>Endpoint</th><th>Isi</th></tr>
+<tr><td><code>https://gowithdme.com/api/v1/index.json</code></td><td>Ringkasan: jumlah event, jumlah per kategori, daftar endpoint, aturan atribusi</td></tr>
+<tr><td><code>https://gowithdme.com/api/v1/events.json</code></td><td>Semua event terbit, urut tanggal paling dekat</td></tr>
+<tr><td><code>https://gowithdme.com/api/v1/events/{slug}.json</code></td><td>Satu event. <code>slug</code> ada di daftar dan di alamat halaman event</td></tr>
+</table></div>
+<p>Hanya metode <code>GET</code>. Tidak ada parameter pencarian: ambil daftarnya, lalu saring di sisimu (contohnya di bawah). Slug yang tidak ada mengembalikan 404.</p>
+
+<h2>Bentuk respons</h2>
+<p>Semua respons berbentuk <code>{ "meta": ..., "data": ... }</code>. Untuk <code>events.json</code>, <code>data</code> adalah daftar event; untuk satu event, <code>data</code> adalah satu objek.</p>
+<pre><code>{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": { "required": true, "text": "Sumber data: GoWithDME (gowithdme.com)", "url": "https://gowithdme.com" },
+    "count": 236,
+    "data_updated_at": "2026-12-10T12:27:01+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": [ { "slug": "sanur-village-festival-2026", "title": "Sanur Village Festival 2026", "...": "..." } ]
+}</code></pre>
+
+<h3>Field event</h3>
+<div class="tw"><table>
+<tr><th>Field</th><th>Arti</th></tr>
+<tr><td><code>id</code>, <code>slug</code></td><td>Pengenal unik dan bagian alamat halaman event</td></tr>
+<tr><td><code>title</code>, <code>title_en</code></td><td>Judul. <code>title_en</code> kosong (<code>null</code>) bila belum ada terjemahan</td></tr>
+<tr><td><code>category</code></td><td><code>konser</code>, <code>festival</code>, <code>pameran</code>, <code>meetup</code>, <code>seminar</code>, <code>naikgunung</code>, atau <code>lainnya</code></td></tr>
+<tr><td><code>genre</code>, <code>lineup</code></td><td>Genre dan pengisi acara (teks, dipisah koma). Bisa <code>null</code></td></tr>
+<tr><td><code>city</code>, <code>venue</code></td><td>Kota dan lokasi, apa adanya seperti di situs</td></tr>
+<tr><td><code>event_date</code>, <code>end_date</code></td><td>Tanggal mulai dan selesai, format <code>YYYY-MM-DD</code>. <code>end_date</code> kosong bila sehari</td></tr>
+<tr><td><code>price_label</code></td><td>Teks harga, misalnya “Gratis” atau “Mulai Rp100.000”. Ini teks, bukan angka</td></tr>
+<tr><td><code>description</code>, <code>description_en</code></td><td>Deskripsi event</td></tr>
+<tr><td><code>organizer</code>, <code>ticket_url</code></td><td>Penyelenggara dan tautan tiket resmi, bila ada</td></tr>
+<tr><td><code>mountain</code>, <code>altitude_mdpl</code>, <code>difficulty</code>, <code>duration</code></td><td>Khusus pendakian: gunung, ketinggian, tingkat kesulitan, dan durasi. <code>null</code> untuk event lain</td></tr>
+<tr><td><code>url</code>, <code>url_en</code></td><td>Halaman event di GoWithDME (Indonesia dan Inggris). <strong>Tautkan ke sini.</strong></td></tr>
+</table></div>
+
+<h2>Contoh curl</h2>
+<pre><code># Ringkasan
+curl https://gowithdme.com/api/v1/index.json
+
+# Satu event
+curl https://gowithdme.com/api/v1/events/sanur-village-festival-2026.json
+
+# Konser di Bandung (butuh jq)
+curl -s https://gowithdme.com/api/v1/events.json \
+  | jq '.data[] | select(.category=="konser" and .city=="Bandung") | {title, event_date, url}'</code></pre>
+
+<h2>Contoh JavaScript</h2>
+<pre><code>const API = "https://gowithdme.com/api/v1";
+
+async function eventKota(kota) {
+  const res = await fetch(API + "/events.json");
+  if (!res.ok) throw new Error("API GoWithDME: " + res.status);
+  const { meta, data } = await res.json();
+
+  const hariIni = new Date().toISOString().slice(0, 10);
+  const hasil = data.filter(
+    (e) =&gt; e.city === kota &amp;&amp; (e.end_date || e.event_date) &gt;= hariIni
+  );
+  return { atribusi: meta.attribution, hasil };
+}
+
+eventKota("Bandung").then(({ atribusi, hasil }) =&gt; {
+  hasil.forEach((e) =&gt; console.log(e.event_date, e.title, e.url));
+  console.log(atribusi.text, atribusi.url); // tampilkan di UI-mu
+});</code></pre>
+<p>Satu event saja:</p>
+<pre><code>const { data: e } = await (await fetch(API + "/events/sanur-village-festival-2026.json")).json();
+console.log(e.title, e.price_label);</code></pre>
+
+<h2>CORS: bisa dipanggil dari browser</h2>
+<p>Berkas API boleh dipanggil langsung dari browser di domain mana pun (<code>Access-Control-Allow-Origin: *</code>), jadi <code>fetch</code> dari situs atau aplikasi web-mu jalan tanpa server perantara.</p>
+
+<h2>Seberapa baru datanya</h2>
+<ul>
+<li>API diperbarui otomatis saat sebuah event terbit, dan paling lambat sekali sehari. Event yang belum terbit tidak muncul.</li>
+<li><code>meta.data_updated_at</code> adalah waktu event terbit terbaru. <code>meta.data_hash</code> berubah hanya bila isi daftar berubah, jadi bisa kamu pakai untuk tahu perlu memuat ulang atau tidak.</li>
+<li>Simpan hasilnya (cache) di aplikasimu dan jangan memanggil lebih dari sekali tiap beberapa menit. Berkasnya statis, jadi tidak perlu dipanggil terus-menerus.</li>
+</ul>
+
+<h2>Yang tidak tersedia</h2>
+<p>Poster dan gambar, nomor kontak, serta event komunitas buatan pengguna <strong>tidak</strong> ada di API ini. Poster adalah hak penyelenggara, jadi untuk gambar, tampilkan tautan ke halaman event GoWithDME. Tidak ada fitur tulis, kunci, atau webhook.</p>
+
+<h2>Aturan pakai</h2>
+<ul>
+<li>Cantumkan sumber seperti di atas.</li>
+<li>Jangan menyiratkan bahwa aplikasimu resmi milik atau didukung GoWithDME.</li>
+<li>Informasi event bisa berubah atau salah. Untuk harga dan jadwal pasti, arahkan pengguna ke <code>ticket_url</code> atau penyelenggara.</li>
+<li>Merek, poster, dan nama event milik pemiliknya masing-masing.</li>
+<li>Butuh data lebih banyak atau volume besar? Tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</li>
+</ul>
+
+<h2>Versi</h2>
+<p>Alamatnya memuat <code>v1</code>. Kami boleh menambah field baru di <code>v1</code>, jadi jangan menolak field yang tidak kamu kenal. Field yang sudah ada tidak akan dihapus atau diubah artinya tanpa versi baru (<code>v2</code>).</p>
