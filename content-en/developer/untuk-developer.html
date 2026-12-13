@@ -1,0 +1,123 @@
+<!--updated:2026-12-13-->
+<p>This page is <strong>only for people who want to run the site on their own computer</strong> or help improve it. If you just use GoWithDME to find events and travel buddies, you can skip it.</p>
+<p>It has two parts: the <a href="#beginner-guide">beginner guide</a> and <a href="#start-contributing">start contributing</a>.</p>
+
+<h2>Beginner guide</h2>
+<p>GoWithDME is a bilingual site (Indonesian and English). You edit <em>source files</em>, and a script turns them into finished pages. That step is the <strong>build</strong>.</p>
+
+<h3>Important folders and files</h3>
+<table>
+<tr><th>Folder or file</th><th>Contents</th></tr>
+<tr><td><code>src/</code></td><td>Page sources. Files starting with an underscore, such as <code>_foot.html</code>, are shared pieces</td></tr>
+<tr><td><code>tools/strings.py</code></td><td>Interface text in both languages. Text for <code>/developers</code> is in <code>tools/strings_dev.py</code></td></tr>
+<tr><td><code>tools/build.py</code></td><td>Page builder</td></tr>
+<tr><td><code>css/</code></td><td>Colors and layout. The public design is in <code>style.css</code></td></tr>
+<tr><td><code>js/</code></td><td>Scripts that make pages interactive</td></tr>
+<tr><td><code>assets/</code></td><td>Icons and images</td></tr>
+<tr><td><code>supabase/</code></td><td>SQL and Edge Functions (server side)</td></tr>
+<tr><td><code>tools/gen_api.py</code></td><td>Generates the <a href="/en/developer/api-event/">public Event API</a> files in <code>api/</code></td></tr>
+<tr><td><code>tools/serve.py</code></td><td>Local server that mimics addresses without <code>.html</code> and the 404 page</td></tr>
+<tr><td><code>tests/</code></td><td>Automated tests</td></tr>
+<tr><td><code>jalankan.sh</code></td><td>Builds, then serves the site on your computer</td></tr>
+</table>
+
+<h3>What to edit, and where</h3>
+<table>
+<tr><th>To change</th><th>Edit</th></tr>
+<tr><td>Button, menu, or heading text</td><td><code>tools/strings.py</code></td></tr>
+<tr><td>The layout of a page</td><td><code>src/page-name.html</code>, for example <code>src/gunung.html</code></td></tr>
+<tr><td>Top bar, menu, footer</td><td><code>src/_bar.html</code>, <code>src/_menu.html</code>, <code>src/_foot.html</code></td></tr>
+<tr><td>About or Template page content</td><td><code>src/about.en.body.html</code>, <code>src/template.en.body.html</code>, and their <code>.id.body.html</code> pairs</td></tr>
+<tr><td>Colors and appearance</td><td><code>css/</code></td></tr>
+<tr><td>Images or icons</td><td><code>assets/</code></td></tr>
+</table>
+<p>Privacy, Terms, and Copyright are legal texts. Ask the project owner before changing them.</p>
+
+<h3>Example: changing a menu label</h3>
+<p>In <code>tools/strings.py</code>, each text has a name, the Indonesian version, then the English one:</p>
+<pre><code>"nv_ai": ("Asisten AI", "AI assistant"),</code></pre>
+<p>Edit the text inside the quotes, <strong>in both languages</strong>. Do not rename the key or remove quotes, brackets, or commas.</p>
+
+[[warn Do not edit build output]]The id/ and en/ folders, js/i18n.js, js/search-index.js, css/dsk.css, css/dsk-b.css, sitemap.xml, robots.txt, sw.js, and the api/ folder are generated, so manual edits are overwritten. data/ is also filled automatically and blog/ only holds redirect pages. Leave anything not mentioned here alone.[[/warn]]
+
+<h3>Building</h3>
+<p>Run from the project root:</p>
+<pre><code>python3 tools/build.py</code></pre>
+<p>Wait for <code>selesai</code> (done). It can take several minutes, and many output files may change even if you edited one line.</p>
+
+<h2>Start contributing</h2>
+<h3>What you need</h3>
+<table>
+<tr><th>Software</th><th>Used for</th><th>Required?</th></tr>
+<tr><td>Python 3</td><td>Building and serving the site</td><td>Yes</td></tr>
+<tr><td>Git</td><td>Downloading the project and sending changes</td><td>Yes</td></tr>
+<tr><td>Node.js</td><td>Running checks and tests</td><td>Optional</td></tr>
+</table>
+<p>Commands are for a Linux or macOS terminal, or an online environment such as Codespaces.</p>
+
+<h3>1. Download the project</h3>
+<p>The repository address is not published here. Ask the owner for it and for access at <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>, then replace the quoted text:</p>
+<pre><code>REPO_URL="paste-the-repository-address-here"
+git clone "$REPO_URL" gowithdme
+cd gowithdme</code></pre>
+
+<h3>2. Run it locally</h3>
+<pre><code>bash jalankan.sh</code></pre>
+<p>This builds and starts a local site. When <code>GoWithDME lokal</code> appears, open:</p>
+<pre><code>http://localhost:8000/en/</code></pre>
+<p>The Indonesian version is at <code>/id/</code>. In Codespaces, open the <em>PORTS</em> tab, choose port 8000, and add <code>/en/</code> to the address. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop.</p>
+[[warn Be careful while testing]]Your local copy may be connected to the real services. Do not submit test invites, posts, messages, or event requests.[[/warn]]
+
+<h3>3. Work on your own branch</h3>
+<p>A branch keeps your changes separate from the main site.</p>
+<pre><code>git switch -c my-fix</code></pre>
+<p>Edit the files, then restart <code>bash jalankan.sh</code> to see the result.</p>
+
+<h3>4. Check</h3>
+<p>With Node.js installed:</p>
+<pre><code>npm run lint
+npm test</code></pre>
+<p>Run these <em>before</em> changing anything too, so you know which failures already existed.</p>
+
+<h3>5. Send your fix</h3>
+<pre><code>git status</code></pre>
+<p>Add only the source files you edited, for example:</p>
+<pre><code>git add tools/strings.py
+git commit -m "Fix menu wording"
+git push -u origin my-fix</code></pre>
+<p>Then open a <em>Pull Request</em> and describe the change. The owner reviews it, runs the final build, and merges. You do not need to include build output.</p>
+[[tip Cannot send it yet?]]Email a description of your fix to halo@gowithdme.com.[[/tip]]
+[[warn No secrets in the project]]Never commit passwords or private data. If you did, treat them as leaked and contact the owner immediately.[[/warn]]
+
+<h2>Contribution terms</h2>
+<p>GoWithDME docs and site are protected by copyright (see the <a href="/hak-cipta/lisensi-docs-dan-aset/">docs and asset license</a>, in Indonesian). Every contribution follows these terms:</p>
+<ul>
+<li>You state that it is <strong>your own work</strong>, or that you have the right to submit it.</li>
+<li>You grant the project owner a <strong>perpetual, irrevocable, royalty-free, worldwide, sublicensable license</strong> to use, change, and publish your contribution as part of GoWithDME.</li>
+<li>If asked, you will sign a written transfer of economic rights, as far as the law allows. Your moral rights as author remain yours.</li>
+<li>Do not submit other people's material (posters, photos, copied text, differently licensed code) without permission and attribution.</li>
+</ul>
+<p>Opening a Pull Request means you accept these terms. The full text is in <code>CONTRIBUTING.md</code> in the docs repository.</p>
+
+<h2>Automatic updates</h2>
+<p>Events and posts are refreshed automatically, so the project can change without anyone editing it. Before working again, get the latest version:</p>
+<pre><code>git switch main
+git pull</code></pre>
+<p>If local build output blocks the update, ask the owner before deleting anything.</p>
+
+<h2>Common problems</h2>
+<table>
+<tr><th>Symptom</th><th>What to do</th></tr>
+<tr><td>Changes do not show in the browser</td><td>Rebuild, then hard-reload or clear the site data</td></tr>
+<tr><td>The local site will not open</td><td>Wait until the build finishes and <code>GoWithDME lokal</code> appears</td></tr>
+<tr><td>Push rejected</td><td>Run <code>git pull --rebase</code>, then push again</td></tr>
+</table>
+
+<h2>Using GoWithDME data</h2>
+<p>To use the data without changing the site, choose the <a href="/en/developer/api-event/">public Event API</a> (no key) or the <a href="/en/developer/api-kunci/">keyed API</a> (filters and mountain data).</p>
+
+<h2>This docs site</h2>
+<p>The docs are a separate project. Indonesian pages are in <code>content/</code>, English pages in <code>content-en/</code>, and menus in <code>build.py</code> (<code>EN_NAV</code> and <code>DEV_EN</code>). Update both languages together, then build and preview:</p>
+<pre><code>python3 build.py
+python3 -m http.server 8000 -d dist</code></pre>
+<p>The docs build also checks for broken links.</p>

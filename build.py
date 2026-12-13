@@ -89,6 +89,7 @@ NAV = [
 DEV = ("developer", "Untuk Developer", "terminal", [
  ("untuk-developer", "Untuk Developer", "Khusus yang ingin mencoba situs di komputer sendiri atau membantu memperbaikinya: cara menjalankan, mengubah, mengirim perubahan, dan pembaruan otomatis. Pengguna biasa tidak perlu membaca ini."),
  ("api-event", "API Event (publik)", "API baca-saja untuk daftar event GoWithDME: tanpa kunci, dengan CORS, wajib mencantumkan sumber."),
+ ("api-kunci", "API dengan kunci", "Daftarkan aplikasi, buat kunci, lalu baca data event dan gunung: endpoint, batas pemakaian, dan kode kesalahan."),
 ])
 
 # ---------- Versi Inggris (/en/) ----------
@@ -121,7 +122,12 @@ EN_NAV = [
    ("surat-kuasa", "Ticket transfer letter", "Create an authorization letter or transfer statement (PDF/Word) pre-filled with event and ID details. ID photos are read on your device, not uploaded."),
  ]),
 ]
-EN_PAIRS = {(sec, slug) for sec, _, _, pages in EN_NAV for slug, _, _ in pages}
+DEV_EN = ("developer", "For Developers", "terminal", [
+ ("untuk-developer", "For Developers", "For anyone who wants to run the site locally or help improve it: how to run it, edit it, send changes, and how automatic updates work."),
+ ("api-event", "Event API (public)", "A read-only API for the GoWithDME event list: no key, CORS enabled, attribution required."),
+ ("api-kunci", "API with a key", "Register an app, create a key, and read event and mountain data: endpoints, usage limits, and errors."),
+])
+EN_PAIRS = {(sec, slug) for sec, _, _, pages in EN_NAV + [DEV_EN] for slug, _, _ in pages}
 UI = {
  "id": dict(lang="id", prefix="", base="/", locale="id_ID", skip="Lompat ke isi", menu="Buka menu panduan", search_aria="Cari di panduan", dlg="Cari panduan",
             search_btn="Cari panduan…", site="Ke situs", theme="Ganti tema terang atau gelap", nav_aria="Daftar panduan",
@@ -255,6 +261,10 @@ def nav_html_en(cur):
         for slug, t, d in pages:
             u = url(sec, slug)
             out.append(f'<a href="{u}"' + (' aria-current="page"' if u == cur else "") + f">{t}</a>")
+    sec, title, ico, pages = DEV_EN
+    opened = " open" if any(url(sec, sl) == cur for sl, _, _ in pages) else ""
+    links = "".join(f'<a href="{url(sec, sl)}"' + (' aria-current="page"' if url(sec, sl) == cur else "") + f">{t}</a>" for sl, t, d in pages)
+    out.append(f'<details class="dev"{opened}><summary>{title}</summary>{links}</details>')
     out.append('<h4>More guides</h4><a href="/" lang="id">All guides (Indonesian)</a>')
     return "\n".join(out)
 
@@ -340,6 +350,8 @@ def build_en(urls, lastmod):
     problems, index, ll = [], [], ["## English", ""]
     (OUT / "en" / "assets").mkdir(parents=True, exist_ok=True)
     flat = [(sec, st, slug, t, d) for sec, st, ico, pages in EN_NAV for slug, t, d in pages]
+    n_main = len(flat)
+    flat += [(DEV_EN[0], DEV_EN[1], slug, t, d) for slug, t, d in DEV_EN[3]]
     ok_targets = {url(s, sl) for s, _, sl, _, _ in flat} | {"/en/", "/en/search.html"}
     for i, (sec, st, slug, title, desc) in enumerate(flat):
         src = ROOT / "content-en" / sec / f"{slug}.html"
@@ -354,8 +366,9 @@ def build_en(urls, lastmod):
         raw = raw.replace('aria-label="Tautan ke bagian ini"', 'aria-label="Link to this section"')
         u = url(sec, slug)
         toc = ("<b>On this page</b>" + "".join(f'<a href="#{s}">{html.escape(h)}</a>' for s, h in heads)) if heads else ""
-        prev = flat[i - 1] if i else None
-        nxt = flat[i + 1] if i + 1 < len(flat) else None
+        is_dev = sec == DEV_EN[0]
+        prev = flat[i - 1] if i and not is_dev else None
+        nxt = flat[i + 1] if i + 1 < n_main and not is_dev else None
         pn = '<div class="pn">'
         pn += (f'<a href="{url(prev[0], prev[2])}"><small>← Previous</small><b>{prev[3]}</b></a>' if prev else "<span></span>")
         pn += (f'<a class="n" href="{url(nxt[0], nxt[2])}"><small>Next →</small><b>{nxt[3]}</b></a>' if nxt else "")
@@ -365,7 +378,7 @@ def build_en(urls, lastmod):
                 + (f'<p class="upd">Updated {tgl_en(upd)}</p>' if upd else "") + f"{raw}{fb}{pn}</article>")
         out = OUT / "en" / sec / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        crumbs = [("Docs", "/en/"), (st, url(sec, next(sl for sl, _, _ in dict((s, p) for s, _, _, p in EN_NAV)[sec]))), (title, u)]
+        crumbs = [("Docs", "/en/"), (st, url(sec, next(sl for sl, _, _ in dict((s, p) for s, _, _, p in EN_NAV + [DEV_EN])[sec]))), (title, u)]
         out.write_text(layout(title, desc, u, body, toc, ld={"crumbs": crumbs, "modified": upd, "kind": "TechArticle"}, alt={"id": u[3:], "en": u}), encoding="utf-8")
         urls.append(u); lastmod[u] = upd
         index.append({"u": u, "t": title, "s": st, "d": desc, "h": [h for _, h in heads], "b": text_of(raw)[:6000]})
@@ -373,7 +386,7 @@ def build_en(urls, lastmod):
         for m in re.finditer(r'href="(/[^"#]*)', raw):
             tgt = m.group(1)
             if tgt.startswith("/assets") or tgt in ok_targets or tgt in ("/llms.txt", "/license.txt", "/sitemap.xml"): continue
-            if any(tgt == f"/{s}/{sl}/" for s, _, _, pages in NAV for sl, _, _ in pages): continue  # halaman ID (belum ada versi EN)
+            if any(tgt == f"/{s}/{sl}/" for s, _, _, pages in NAV + [DEV] for sl, _, _ in pages): continue  # halaman ID (belum ada versi EN)
             problems.append(f"{u}: tautan rusak {tgt}")
     # beranda EN
     cards = ""

@@ -1,5 +1,6 @@
-<!--updated:2026-12-11-->
+<!--updated:2026-12-13-->
 <p>API Event GoWithDME adalah cara membaca daftar event kami dari aplikasi atau situsmu sendiri. Gratis, <strong>tanpa kunci</strong>, dan <strong>baca-saja</strong>. Datanya sama dengan yang sudah tampil di gowithdme.com. Halaman ini hanya untuk developer; pengguna biasa tidak perlu membacanya.</p>
+<p>Butuh filter di server, halaman data, atau data gunung? Lihat <a href="/developer/api-kunci/">API dengan kunci</a>.</p>
 
 [[warn Wajib cantumkan sumber]]Kalau kamu menampilkan data dari API ini, tampilkan teks <strong>“Sumber data: GoWithDME (gowithdme.com)”</strong> dengan tautan ke <code>https://gowithdme.com</code>. Saat menampilkan sebuah event, tautkan juga ke field <code>url</code> milik event itu. Teks dan tautan ini ikut ada di setiap respons, di <code>meta.attribution</code>.[[/warn]]
 
@@ -18,10 +19,17 @@
   "meta": {
     "api_version": "v1",
     "source": "GoWithDME",
-    "attribution": { "required": true, "text": "Sumber data: GoWithDME (gowithdme.com)", "url": "https://gowithdme.com" },
-    "count": 236,
-    "data_updated_at": "2026-12-10T12:27:01+00:00",
-    "data_hash": "57b4b77550f6"
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "..."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 259,
+    "data_updated_at": "2026-12-12T11:39:30+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": [ { "slug": "sanur-village-festival-2026", "title": "Sanur Village Festival 2026", "...": "..." } ]
 }</code></pre>
@@ -87,7 +95,7 @@ console.log(e.title, e.price_label);</code></pre>
 </ul>
 
 <h2>Yang tidak tersedia</h2>
-<p>Poster dan gambar, nomor kontak, serta event komunitas buatan pengguna <strong>tidak</strong> ada di API ini. Poster adalah hak penyelenggara, jadi untuk gambar, tampilkan tautan ke halaman event GoWithDME. Tidak ada fitur tulis, kunci, atau webhook.</p>
+<p>Poster dan gambar, nomor kontak, serta event komunitas buatan pengguna <strong>tidak</strong> ada di API ini. Poster adalah hak penyelenggara, jadi untuk gambar, tampilkan tautan ke halaman event GoWithDME. API publik ini tidak memakai kunci. Tidak ada fitur tulis atau webhook.</p>
 
 <h2>Aturan pakai</h2>
 <ul>

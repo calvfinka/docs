@@ -1,0 +1,80 @@
+<!--updated:2026-12-13-->
+<p>The keyed API adds server-side filters, pagination, and mountain data. It is <strong>read-only</strong>. If you only need the event list, the <a href="/en/developer/api-event/">public Event API</a> is simpler because it needs no sign-up.</p>
+
+[[warn Attribution is required]]Show “Data source: GoWithDME (gowithdme.com)” with a link to https://gowithdme.com. The text is also in <code>meta.attribution</code>.[[/warn]]
+
+<h2>Getting a key</h2>
+<ol class="steps">
+<li>Log in with your GoWithDME account and open <a href="https://gowithdme.com/en/developers">gowithdme.com/en/developers</a>.</li>
+<li>Fill in <strong>Register an app</strong>, tick the agreement, and submit.</li>
+<li>Wait for the manual review. The status and team note appear under <strong>My apps</strong>.</li>
+<li>Once approved, press <strong>Create key</strong>. Copy it right away: the key is <strong>shown only once</strong>.</li>
+</ol>
+
+<h3>Form fields</h3>
+<table>
+<tr><th>Field</th><th>Rule</th></tr>
+<tr><td>App name</td><td>3 to 60 characters</td></tr>
+<tr><td>App or website address</td><td>Starts with <code>https://</code></td></tr>
+<tr><td>What you will use it for</td><td>40 to 500 characters, at least 6 words</td></tr>
+<tr><td>Estimated requests per day</td><td>Whole number from 1 to 1,000,000</td></tr>
+<tr><td>Data you need</td><td><code>events:read</code>, <code>mountains:read</code>, or both</td></tr>
+<tr><td>Contact name and email</td><td>A name of 2 to 80 characters and a valid email</td></tr>
+<tr><td>WhatsApp or Telegram</td><td>A number (08xx or +62xx) or <code>@username</code></td></tr>
+</table>
+
+<h2>Keep your key safe</h2>
+<p>A key is <code>gwd_live_</code> followed by 48 hexadecimal characters. Call the API from <strong>your server</strong>. Anyone can read a key placed in browser JavaScript or inside an app.</p>
+<p>Each app may have 2 active keys. To rotate: create a new one, deploy it, then revoke the old one. Revoke a leaked key immediately.</p>
+
+<h2>Authentication</h2>
+<p>Base URL (it may change later, so keep it in your configuration):</p>
+<pre><code>https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/api</code></pre>
+<p>Send the key in either header:</p>
+<pre><code>Authorization: Bearer gwd_live_...
+X-API-Key: gwd_live_...</code></pre>
+
+<h2>Endpoints</h2>
+<p>Accepted methods: <code>GET</code>, <code>HEAD</code>, and <code>OPTIONS</code>.</p>
+<table>
+<tr><th>Endpoint</th><th>Scope</th><th>Parameters</th></tr>
+<tr><td><code>/ping</code></td><td>Any valid key</td><td>None. Checks the key and remaining daily quota</td></tr>
+<tr><td><code>/events</code></td><td><code>events:read</code></td><td><code>limit</code> (default 50, max 100), <code>offset</code>, <code>city</code> (name or slug), <code>category</code>, <code>from</code> (<code>YYYY-MM-DD</code>)</td></tr>
+<tr><td><code>/events/{slug}</code></td><td><code>events:read</code></td><td>None</td></tr>
+<tr><td><code>/mountains</code></td><td><code>mountains:read</code></td><td><code>limit</code> (default 100, max 200), <code>offset</code>, <code>province</code></td></tr>
+</table>
+<p>Event fields match the <a href="/en/developer/api-event/">public API</a>. Mountain records contain <code>slug</code>, <code>name</code>, <code>province</code>, and <code>altitude_mdpl</code>.</p>
+
+<h2>Examples</h2>
+<pre><code>export GWM_KEY="paste-your-key"
+curl -H "Authorization: Bearer $GWM_KEY" \
+  "https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/api/events?city=Bandung&amp;category=konser&amp;limit=5"</code></pre>
+<p>Node.js (server side):</p>
+<pre><code>const res = await fetch("https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/api/events?limit=20", {
+  headers: { Authorization: "Bearer " + process.env.GWM_KEY },
+});
+const body = await res.json();
+if (!res.ok) throw new Error(body.error.reason);
+console.log(body.meta.total, body.data);</code></pre>
+
+<h3>Response shape</h3>
+<p>Lists look like <code>{ "meta": ..., "data": [...] }</code>. <code>meta</code> includes <code>total</code>, <code>limit</code>, and <code>offset</code>. For <code>/mountains</code>, advance pages by the number of items in <code>data</code>, not by <code>meta.limit</code>.</p>
+
+<h2>Usage limits</h2>
+<p>Each key defaults to <strong>60 requests per minute</strong> and <strong>5,000 per day</strong> (days follow Western Indonesia Time, UTC+7). Your limits may differ; check the dashboard. <code>X-RateLimit-Limit</code> and <code>X-RateLimit-Remaining</code> report the per-minute limit. When you hit it, wait as long as <code>Retry-After</code> says.</p>
+
+<h2>Errors</h2>
+<p>The <code>message</code> text is in Indonesian, so branch on <code>reason</code>.</p>
+<pre><code>{ "error": { "code": 401, "reason": "invalid_key", "message": "..." } }</code></pre>
+<table>
+<tr><th>Status</th><th><code>reason</code></th><th>Meaning</th></tr>
+<tr><td>401</td><td><code>invalid_key</code></td><td>Missing, wrong, revoked, or expired key</td></tr>
+<tr><td>403</td><td><code>app_not_active</code></td><td>App not approved yet, or suspended</td></tr>
+<tr><td>403</td><td><code>scope_denied</code></td><td>The key lacks permission for that endpoint</td></tr>
+<tr><td>404</td><td><code>not_found</code></td><td>Unknown path or event</td></tr>
+<tr><td>405</td><td><code>method_not_allowed</code></td><td>Method not accepted</td></tr>
+<tr><td>429</td><td><code>rate_limited</code></td><td>Per-minute limit</td></tr>
+<tr><td>429</td><td><code>daily_quota</code></td><td>Daily quota used up</td></tr>
+<tr><td>500, 503</td><td><code>db</code>, <code>unavailable</code></td><td>A problem on our side. Try again later</td></tr>
+</table>
+<p>Questions, or need higher limits? Write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p>

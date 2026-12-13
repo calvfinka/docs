@@ -1,0 +1,79 @@
+<!--updated:2026-12-13-->
+<p>API dengan kunci memberi filter di server, pembagian halaman, dan data gunung. API ini <strong>baca-saja</strong>. Kalau hanya butuh daftar event, <a href="/developer/api-event/">API Event publik</a> lebih sederhana karena tanpa daftar.</p>
+
+[[warn Wajib cantumkan sumber]]Tampilkan “Sumber data: GoWithDME (gowithdme.com)” dengan tautan ke https://gowithdme.com. Teksnya juga ada di <code>meta.attribution</code>.[[/warn]]
+
+<h2>Cara mendapat kunci</h2>
+<ol class="steps">
+<li>Masuk dengan akun GoWithDME, lalu buka <a href="https://gowithdme.com/id/developers">gowithdme.com/id/developers</a>.</li>
+<li>Isi formulir <strong>Daftarkan aplikasi</strong>, centang persetujuan, lalu kirim.</li>
+<li>Tunggu tinjauan manual. Status dan catatan tim tampil di <strong>Aplikasi saya</strong>.</li>
+<li>Setelah disetujui, tekan <strong>Buat kunci</strong>. Salin saat itu juga karena kunci <strong>hanya tampil sekali</strong>.</li>
+</ol>
+
+<h3>Isian formulir</h3>
+<table>
+<tr><th>Isian</th><th>Aturan</th></tr>
+<tr><td>Nama aplikasi</td><td>3 sampai 60 karakter</td></tr>
+<tr><td>Alamat aplikasi atau situs</td><td>Diawali <code>https://</code></td></tr>
+<tr><td>Tujuan pemakaian</td><td>40 sampai 500 karakter, minimal 6 kata</td></tr>
+<tr><td>Perkiraan permintaan per hari</td><td>Bilangan bulat 1 sampai 1.000.000</td></tr>
+<tr><td>Data yang dibutuhkan</td><td><code>events:read</code>, <code>mountains:read</code>, atau keduanya</td></tr>
+<tr><td>Nama dan email kontak</td><td>Nama 2 sampai 80 karakter dan email yang valid</td></tr>
+<tr><td>WhatsApp atau Telegram</td><td>Nomor (08xx atau +62xx) atau <code>@username</code></td></tr>
+</table>
+
+<h2>Simpan kunci dengan aman</h2>
+<p>Bentuk kunci: <code>gwd_live_</code> diikuti 48 karakter heksadesimal. Panggil API dari <strong>servermu</strong>. Kunci yang ditaruh di JavaScript browser atau aplikasi bisa dilihat siapa saja.</p>
+<p>Satu aplikasi boleh punya 2 kunci aktif. Untuk mengganti kunci: buat yang baru, pasang di server, lalu cabut yang lama. Kunci yang bocor segera dicabut.</p>
+
+<h2>Autentikasi</h2>
+<p>Alamat dasar (bisa berubah nanti; simpan sebagai pengaturan):</p>
+<pre><code>https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/api</code></pre>
+<p>Kirim kunci lewat salah satu header:</p>
+<pre><code>Authorization: Bearer gwd_live_...
+X-API-Key: gwd_live_...</code></pre>
+
+<h2>Endpoint</h2>
+<p>Metode yang diterima: <code>GET</code>, <code>HEAD</code>, dan <code>OPTIONS</code>.</p>
+<table>
+<tr><th>Endpoint</th><th>Scope</th><th>Parameter</th></tr>
+<tr><td><code>/ping</code></td><td>Cukup kunci valid</td><td>Tidak ada. Cek kunci dan sisa kuota harian</td></tr>
+<tr><td><code>/events</code></td><td><code>events:read</code></td><td><code>limit</code> (bawaan 50, maks. 100), <code>offset</code>, <code>city</code> (nama atau slug), <code>category</code>, <code>from</code> (<code>YYYY-MM-DD</code>)</td></tr>
+<tr><td><code>/events/{slug}</code></td><td><code>events:read</code></td><td>Tidak ada</td></tr>
+<tr><td><code>/mountains</code></td><td><code>mountains:read</code></td><td><code>limit</code> (bawaan 100, maks. 200), <code>offset</code>, <code>province</code></td></tr>
+</table>
+<p>Field event sama dengan <a href="/developer/api-event/">API publik</a>. Data gunung berisi <code>slug</code>, <code>name</code>, <code>province</code>, dan <code>altitude_mdpl</code>.</p>
+
+<h2>Contoh</h2>
+<pre><code>export GWM_KEY="tempel-kuncimu"
+curl -H "Authorization: Bearer $GWM_KEY" \
+  "https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/api/events?city=Bandung&amp;category=konser&amp;limit=5"</code></pre>
+<p>Node.js (di server):</p>
+<pre><code>const res = await fetch("https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/api/events?limit=20", {
+  headers: { Authorization: "Bearer " + process.env.GWM_KEY },
+});
+const body = await res.json();
+if (!res.ok) throw new Error(body.error.reason);
+console.log(body.meta.total, body.data);</code></pre>
+
+<h3>Bentuk respons</h3>
+<p>Daftar berbentuk <code>{ "meta": ..., "data": [...] }</code>. <code>meta</code> memuat <code>total</code>, <code>limit</code>, dan <code>offset</code>. Untuk <code>/mountains</code>, hitung halaman berikutnya dari jumlah isi <code>data</code>, bukan dari <code>meta.limit</code>.</p>
+
+<h2>Batas pemakaian</h2>
+<p>Bawaan tiap kunci: <strong>60 permintaan per menit</strong> dan <strong>5.000 per hari</strong> (hari dihitung menurut WIB). Batasmu bisa berbeda; lihat di dasbor. Header <code>X-RateLimit-Limit</code> dan <code>X-RateLimit-Remaining</code> menunjukkan batas per menit. Saat terkena batas per menit, tunggu sesuai header <code>Retry-After</code>.</p>
+
+<h2>Kode kesalahan</h2>
+<pre><code>{ "error": { "code": 401, "reason": "invalid_key", "message": "..." } }</code></pre>
+<table>
+<tr><th>Kode</th><th><code>reason</code></th><th>Arti</th></tr>
+<tr><td>401</td><td><code>invalid_key</code></td><td>Kunci kosong, salah, dicabut, atau kedaluwarsa</td></tr>
+<tr><td>403</td><td><code>app_not_active</code></td><td>Aplikasi belum disetujui atau ditangguhkan</td></tr>
+<tr><td>403</td><td><code>scope_denied</code></td><td>Kunci tidak punya izin untuk endpoint itu</td></tr>
+<tr><td>404</td><td><code>not_found</code></td><td>Alamat atau event tidak ada</td></tr>
+<tr><td>405</td><td><code>method_not_allowed</code></td><td>Metode tidak diterima</td></tr>
+<tr><td>429</td><td><code>rate_limited</code></td><td>Batas per menit</td></tr>
+<tr><td>429</td><td><code>daily_quota</code></td><td>Kuota harian habis</td></tr>
+<tr><td>500, 503</td><td><code>db</code>, <code>unavailable</code></td><td>Gangguan di sisi kami. Coba lagi nanti</td></tr>
+</table>
+<p>Pertanyaan atau butuh batas lebih besar? Tulis ke <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p>

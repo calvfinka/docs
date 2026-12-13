@@ -1,0 +1,110 @@
+<!--updated:2026-12-13-->
+<p>The GoWithDME Event API lets your app or website read our event list. It is free, needs <strong>no key</strong>, and is <strong>read-only</strong>. The data matches what is already shown on gowithdme.com. This page is for developers only.</p>
+<p>Need server-side filters, pagination, or mountain data? See the <a href="/en/developer/api-kunci/">keyed API</a>.</p>
+
+[[warn Attribution is required]]If you display data from this API, show <strong>“Data source: GoWithDME (gowithdme.com)”</strong> with a link to <code>https://gowithdme.com</code>. When showing an event, also link to that event's <code>url</code> or <code>url_en</code>. The text is in <code>meta.attribution</code> on every response.[[/warn]]
+
+<h2>Base URL and endpoints</h2>
+<table>
+<tr><th>Endpoint</th><th>Contents</th></tr>
+<tr><td><code>https://gowithdme.com/api/v1/index.json</code></td><td>Summary: event count, count per category, endpoint list, attribution rules</td></tr>
+<tr><td><code>https://gowithdme.com/api/v1/events.json</code></td><td>All published events, earliest date first</td></tr>
+<tr><td><code>https://gowithdme.com/api/v1/events/{slug}.json</code></td><td>One event. The <code>slug</code> is in the list and in the event page address</td></tr>
+</table>
+<p>Only <code>GET</code>. There are no search parameters: fetch the list and filter it yourself. An unknown slug returns 404.</p>
+
+<h2>Response shape</h2>
+<p>Every response is <code>{ "meta": ..., "data": ... }</code>. In <code>events.json</code>, <code>data</code> is a list; for one event it is a single object.</p>
+<pre><code>{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "..."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 259,
+    "data_updated_at": "2026-12-12T11:39:30+00:00",
+    "data_hash": "1a64c675a351"
+  },
+  "data": [ { "slug": "sanur-village-festival-2026", "title": "Sanur Village Festival 2026", "...": "..." } ]
+}</code></pre>
+
+<h3>Event fields</h3>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>id</code>, <code>slug</code></td><td>Unique identifier and the last part of the event page address</td></tr>
+<tr><td><code>title</code>, <code>title_en</code></td><td>Title. <code>title_en</code> is <code>null</code> when not translated</td></tr>
+<tr><td><code>category</code></td><td><code>konser</code>, <code>festival</code>, <code>pameran</code> (exhibition), <code>meetup</code>, <code>seminar</code>, <code>naikgunung</code> (hiking), or <code>lainnya</code> (other)</td></tr>
+<tr><td><code>genre</code>, <code>lineup</code></td><td>Genre and performers (comma-separated text). May be <code>null</code></td></tr>
+<tr><td><code>city</code>, <code>venue</code></td><td>City and venue, as shown on the site</td></tr>
+<tr><td><code>event_date</code>, <code>end_date</code></td><td>Start and end date, <code>YYYY-MM-DD</code>. <code>end_date</code> is empty for one-day events</td></tr>
+<tr><td><code>price_label</code></td><td>Price as text, not a number</td></tr>
+<tr><td><code>description</code>, <code>description_en</code></td><td>Event description</td></tr>
+<tr><td><code>organizer</code>, <code>ticket_url</code></td><td>Organizer and official ticket link, when available</td></tr>
+<tr><td><code>mountain</code>, <code>altitude_mdpl</code>, <code>difficulty</code>, <code>duration</code></td><td>Hikes only: mountain, altitude, difficulty, duration. Otherwise <code>null</code></td></tr>
+<tr><td><code>url</code>, <code>url_en</code></td><td>Event page on GoWithDME (Indonesian and English). <strong>Link to it.</strong></td></tr>
+</table>
+
+<h2>curl examples</h2>
+<pre><code># Summary
+curl https://gowithdme.com/api/v1/index.json
+
+# One event
+curl https://gowithdme.com/api/v1/events/sanur-village-festival-2026.json
+
+# Concerts in Bandung (needs jq)
+curl -s https://gowithdme.com/api/v1/events.json \
+  | jq '.data[] | select(.category=="konser" and .city=="Bandung") | {title, event_date, url}'</code></pre>
+
+<h2>JavaScript examples</h2>
+<pre><code>const API = "https://gowithdme.com/api/v1";
+
+async function eventsInCity(city) {
+  const res = await fetch(API + "/events.json");
+  if (!res.ok) throw new Error("GoWithDME API: " + res.status);
+  const { meta, data } = await res.json();
+
+  const today = new Date().toISOString().slice(0, 10);
+  const results = data.filter(
+    (e) =&gt; e.city === city &amp;&amp; (e.end_date || e.event_date) &gt;= today
+  );
+  return { attribution: meta.attribution, results };
+}
+
+eventsInCity("Bandung").then(({ attribution, results }) =&gt; {
+  results.forEach((e) =&gt; console.log(e.event_date, e.title, e.url_en));
+  console.log(attribution.text_en, attribution.url); // show this in your UI
+});</code></pre>
+<p>A single event:</p>
+<pre><code>const { data: e } = await (await fetch(API + "/events/sanur-village-festival-2026.json")).json();
+console.log(e.title, e.price_label);</code></pre>
+
+<h2>CORS: callable from the browser</h2>
+<p>The API files can be fetched from any domain (<code>Access-Control-Allow-Origin: *</code>), with no proxy server.</p>
+
+<h2>Data freshness</h2>
+<ul>
+<li>The API updates automatically when an event is published, and at least once a day. Unpublished events do not appear.</li>
+<li><code>meta.data_updated_at</code> is the time of the latest published event. <code>meta.data_hash</code> changes only when the list changes.</li>
+<li>Cache the result and call no more than once every few minutes. The files are static.</li>
+</ul>
+
+<h2>Not available</h2>
+<p>Posters and images, contact numbers, and user-created community events are <strong>not</strong> included. Posters belong to organizers, so link to the GoWithDME event page instead. This public API uses no key and has no write features or webhooks.</p>
+
+<h2>Usage rules</h2>
+<ul>
+<li>Credit the source as above.</li>
+<li>Do not imply your app is owned or endorsed by GoWithDME.</li>
+<li>Event information can change or be wrong. For final prices and schedules, send users to <code>ticket_url</code> or the organizer.</li>
+<li>Trademarks, posters, and event names belong to their owners.</li>
+<li>Need more data or high volume? Write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</li>
+</ul>
+
+<h2>Versioning</h2>
+<p>The address contains <code>v1</code>. We may add fields, so do not reject unknown ones. Existing fields will not be removed or change meaning without a new version (<code>v2</code>).</p>

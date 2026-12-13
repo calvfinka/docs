@@ -1,4 +1,4 @@
-<!--updated:2026-12-02-->
+<!--updated:2026-12-13-->
 <p>Halaman ini <strong>hanya untuk yang ingin mencoba situs di komputer sendiri</strong> atau membantu memperbaikinya. Kalau kamu cuma memakai GoWithDME untuk cari event dan teman jalan, halaman ini <strong>tidak perlu dibaca</strong>.</p>
 
 <p>Isinya dua bagian: <a href="#panduan-pemula">Panduan Pemula</a> (kenali isi proyek) dan <a href="#ayo-ikutan-ngoding">Ayo Ikutan Ngoding</a> (unduh, jalankan, kirim perbaikan).</p>
@@ -10,11 +10,14 @@
 <div class="tw"><table>
 <tr><th>Folder atau berkas</th><th>Isinya</th></tr>
 <tr><td><code>src/</code></td><td>Sumber halaman. Berkas berawalan garis bawah, misalnya <code>_foot.html</code>, adalah potongan yang dipakai bersama</td></tr>
-<tr><td><code>tools/strings.py</code></td><td>Teks tampilan dalam dua bahasa</td></tr>
+<tr><td><code>tools/strings.py</code></td><td>Teks tampilan dalam dua bahasa. Teks halaman <code>/developers</code> ada di <code>tools/strings_dev.py</code></td></tr>
 <tr><td><code>tools/build.py</code></td><td>Skrip penyusun halaman</td></tr>
 <tr><td><code>css/</code></td><td>Warna dan tampilan. Desain publik ada di <code>style.css</code></td></tr>
 <tr><td><code>js/</code></td><td>Skrip yang membuat halaman interaktif</td></tr>
 <tr><td><code>assets/</code></td><td>Ikon dan gambar</td></tr>
+<tr><td><code>supabase/</code></td><td>SQL dan Edge Function (bagian server)</td></tr>
+<tr><td><code>tools/gen_api.py</code></td><td>Pembuat berkas <a href="/developer/api-event/">API Event publik</a> di folder <code>api/</code></td></tr>
+<tr><td><code>tools/serve.py</code></td><td>Server lokal yang meniru alamat tanpa <code>.html</code> dan halaman 404</td></tr>
 <tr><td><code>tests/</code></td><td>Tes otomatis</td></tr>
 <tr><td><code>jalankan.sh</code></td><td>Build lalu membuka situs di komputermu</td></tr>
 </table></div>
@@ -36,7 +39,7 @@
 <pre><code>"nv_ai": ("Asisten AI", "AI assistant"),</code></pre>
 <p>Ubah tulisan di dalam tanda kutip, <strong>dua bahasa sekaligus</strong>. Jangan ubah nama di depan titik dua, dan jangan hapus tanda kutip, kurung, atau koma.</p>
 
-[[warn Jangan edit hasil build]]Folder id/ dan en/, berkas js/i18n.js, js/search-index.js, css/dsk.css, css/dsk-b.css, sitemap.xml, robots.txt, dan sw.js dibuat otomatis. Suntingan tangan di sana akan tertimpa. Folder data/ juga terisi otomatis, dan folder blog/ hanya halaman pengalih. Berkas atau folder lain yang tidak disebut di halaman ini sebaiknya dibiarkan.[[/warn]]
+[[warn Jangan edit hasil build]]Folder id/ dan en/, berkas js/i18n.js, js/search-index.js, css/dsk.css, css/dsk-b.css, sitemap.xml, robots.txt, dan sw.js, serta folder api/, dibuat otomatis. Suntingan tangan di sana akan tertimpa. Folder data/ juga terisi otomatis, dan folder blog/ hanya halaman pengalih. Berkas atau folder lain yang tidak disebut di halaman ini sebaiknya dibiarkan.[[/warn]]
 
 <h3>Cara build</h3>
 <p>Jalankan dari folder utama proyek:</p>
@@ -113,8 +116,11 @@ git pull</code></pre>
 <tr><td>Pengiriman ditolak</td><td>Jalankan <code>git pull --rebase</code>, lalu kirim lagi</td></tr>
 </table></div>
 
+<h2>Memakai data GoWithDME</h2>
+<p>Ingin memakai data tanpa mengubah situs? Pilih <a href="/developer/api-event/">API Event publik</a> (tanpa kunci) atau <a href="/developer/api-kunci/">API dengan kunci</a> (ada filter dan data gunung).</p>
+
 <h2>Situs docs ini</h2>
-<p>Docs adalah proyek terpisah. Isi halaman ada di folder <code>content/</code>, daftar menu ada di <code>build.py</code>. Setelah mengubah, build dan lihat hasilnya:</p>
+<p>Docs adalah proyek terpisah. Isi halaman ada di folder <code>content/</code>, daftar menu ada di <code>build.py</code>. Versi Inggris ada di <code>content-en/</code> dengan daftar <code>EN_NAV</code> (bagian developer: <code>DEV_EN</code>). Ubah kedua bahasa sekaligus. Setelah mengubah, build dan lihat hasilnya:</p>
 <pre><code>python3 build.py
 python3 -m http.server 8000 -d dist</code></pre>
 <p>Build docs sekaligus memeriksa tautan yang rusak.</p>
