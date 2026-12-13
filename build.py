@@ -104,6 +104,15 @@ EN_NAV = [
    ("dea-ai", "Dea AI (assistant)", "GoWithDME's AI assistant: how to open and use it, web search, attachments, voice, slides, usage limits, privacy, and features coming soon."),
    ("pertanyaan-umum", "FAQ and glossary", "Short answers to common questions about accounts, invites, messages, privacy, display, notifications, and copyright, plus a glossary."),
  ]),
+ ("gunung", "Hiking", "mountain", [
+   ("open-trip-gunung", "Mountain open trips", "Find open-trip hikes, read quota, difficulty, and altitude, choose an organizer safely, and reach the six hiking tools."),
+   ("checklist-perlengkapan", "Packing checklist", "An interactive hiking gear list: tick what is ready, with progress saved on your device."),
+   ("kalkulator-patungan", "Cost splitter", "Split trip costs fairly with a buffer, host fee, and rounding, with worked examples."),
+   ("estimasi-waktu", "Hike time estimator", "Estimate time up, down, and arrival from distance and climb using Naismith's rule."),
+   ("air-makanan-gas", "Water, food, and gas", "Work out what a hiking group needs, with the rules behind the numbers."),
+   ("suhu-puncak", "Summit temperature and wind", "Estimate summit temperature, wind chill, and altitude sickness risk."),
+   ("berat-ransel", "Pack weight check", "Compare pack weight with body weight for day hikes and overnight trips."),
+ ]),
  ("teman", "Find Buddies", "users", [
    ("ikut-ajakan", "Joining a meet-up invite", "Find invites to go to events together, ask to join, wait for the host's approval, and use My invites."),
    ("buat-ajakan", "Creating an invite", "Become a host: create an invite for an event or an open invite, set its reach, and accept or decline participants."),
@@ -399,7 +408,7 @@ def build_en(urls, lastmod):
 <div class="row"><a class="btn" href="/en/mulai/apa-itu-gowithdme/">Start here</a><button class="btn line" type="button" data-search>{svg("search", 18)}Search guides</button></div></div>
 <h2 id="topics" style="margin-top:44px">Pick a topic</h2>
 <div class="cards">{cards}</div>
-<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Events and mountain tools are documented in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
+<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Event, organizer, and copyright guides are written in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
     (OUT / "en" / "index.html").write_text(layout("GoWithDME guide", "Official GoWithDME guides in English: how to sign up, join or create meet-up invites to events, and stay safe meeting people for the first time.", "/en/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
     urls.append("/en/")
     ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("invite", "forgot password", "safety", "WhatsApp"))

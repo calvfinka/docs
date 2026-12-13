@@ -1,0 +1,30 @@
+<!--updated:2026-12-13-->
+<p>The cost splitter turns shared costs (transport, tickets, tent rental, food) into a fair amount <strong>per person</strong>, including a buffer and, if needed, a host fee. Open it here: <a href="https://gowithdme.com/en/alat-patungan" rel="noopener">Cost splitter</a>. No login, and it calculates on your device.</p>
+<h2>The four fields</h2>
+<table>
+<tr><th>Field</th><th>Meaning</th><th>Default</th><th>Range</th></tr>
+<tr><td>Total cost (Rp)</td><td>All shared costs before the buffer.</td><td>empty</td><td>0 or more</td></tr>
+<tr><td>Number of people</td><td>Everyone splitting, including you.</td><td>4</td><td>at least 1</td></tr>
+<tr><td>Buffer (%)</td><td>For surprises such as parking or price differences.</td><td>5</td><td>0 to 30</td></tr>
+<tr><td>Host / Guide Fee (%)</td><td>For whoever handles booking and coordination. May be 0.</td><td>0</td><td>0 to 25</td></tr>
+</table>
+<h2>Formula</h2>
+<pre><code>with buffer   = total × (1 + buffer%)
+host fee      = with buffer × host%
+grand total   = with buffer + host fee
+per person    = grand total ÷ people, rounded up to Rp1,000</code></pre>
+<p>The result shows the amount per person. With a host fee, the grand total is shown too.</p>
+<h2>Examples</h2>
+<ul>
+<li><strong>No host fee:</strong> Rp1,200,000, 4 people, 5% buffer. 1,260,000 ÷ 4 = <strong>Rp315,000</strong>.</li>
+<li><strong>10% host fee:</strong> the same trip is 1,260,000 + 126,000 = 1,386,000. Divided by 4 that is 346,500, rounded up to <strong>Rp347,000</strong>.</li>
+<li><strong>Rounding:</strong> Rp850,000, 6 people, 5% buffer. 892,500 ÷ 6 = 148,750, so <strong>Rp149,000</strong> each.</li>
+</ul>
+[[note Why always round up?]]It makes transfers easy and ensures you never collect too little. The total may be slightly higher than the bill; add the difference to the buffer or return it after the trip, as agreed.[[/note]]
+<h2>Tips</h2>
+<ul>
+<li><strong>Agree before leaving.</strong> Share the cost breakdown and buffer percentage with the group.</li>
+<li><strong>The host fee is optional.</strong> If you are the host, state it openly from the start.</li>
+<li><strong>Record actual spending.</strong> Return the unused buffer or spend it on a shared meal.</li>
+<li><strong>It only calculates.</strong> It never collects or holds anyone's money.</li>
+</ul>
