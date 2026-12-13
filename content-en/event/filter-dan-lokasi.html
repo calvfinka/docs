@@ -1,0 +1,49 @@
+<p>At the top of the event list there are several options to narrow the results. They can all be combined.</p>
+
+<h2>Filter options</h2>
+<div class="tw"><table>
+<tr><th>Filter</th><th>Options</th></tr>
+<tr><td>City</td><td>All cities, or one of 120+ cities/regencies. The number next to a city name is how many active events are there.</td></tr>
+<tr><td>Time</td><td>Any time · Happening now · Next 7 days · Next 30 days</td></tr>
+<tr><td>Price</td><td>Any price · Free · Paid</td></tr>
+<tr><td>Order</td><td>Nearest first · Recently added</td></tr>
+<tr><td>Has invites</td><td>A button to show only events that have meet-up invites</td></tr>
+<tr><td>Reset</td><td>Returns all filters to their starting state</td></tr>
+</table></div>
+
+[[note About the price filter]]The <em>Free</em> filter looks for events whose price is written as “free” (“gratis”). <em>Paid</em> looks for those with a price figure. Events labeled “Info coming soon” have no price yet, so they only show under <em>Any price</em>.[[/note]]
+
+<h2>The “Recently added” order</h2>
+<p>With this order you see the events that most recently entered GoWithDME, and some cards get a <strong>New</strong> marker if they appeared since your last visit. It is good for checking “what is new?”.</p>
+
+<h2>Choosing a location</h2>
+<p>Tap the location picker to open the <strong>Explore Locations in Indonesia</strong> window. You can choose in sequence: macro region, province, then city. There is also a search box to type a city name directly.</p>
+
+<h3>Radius</h3>
+<p>After choosing a city, widen its reach so you do not miss events nearby:</p>
+<ul>
+<li><strong>This city only</strong></li>
+<li><strong>+50 km nearby</strong></li>
+<li><strong>+100 km nearby</strong></li>
+<li><strong>Whole province</strong></li>
+<li><strong>Whole macro region</strong></li>
+</ul>
+<p>Example: you live in Bandung and want to go to a festival in Garut or Cirebon? Pick Bandung, then <em>Whole province</em>.</p>
+
+<h3>Your location is remembered</h3>
+<p>The location you pick is saved on your device and used again when you come back. There is one exception: when you <strong>search with a keyword</strong> (an event name, artist, or genre), the search covers all of Indonesia, so that a saved location does not hide results.</p>
+
+<h2>Shareable filter links</h2>
+<p>Filter results are reflected in the page address, so you can share them with friends. The recognized parameters:</p>
+<div class="tw"><table>
+<tr><th>Parameter</th><th>What it does</th><th>Example</th></tr>
+<tr><td><code>kat</code></td><td>Category</td><td><code>event?kat=konser</code></td></tr>
+<tr><td><code>kota</code></td><td>City</td><td><code>event?kota=bandung</code></td></tr>
+<tr><td><code>prov</code></td><td>Province</td><td><code>event?prov=jawa-barat</code></td></tr>
+<tr><td><code>macro</code></td><td>Macro region</td><td><code>event?macro=…</code></td></tr>
+<tr><td><code>rad</code></td><td>Radius (km)</td><td><code>event?kota=bandung&amp;rad=100</code></td></tr>
+<tr><td><code>q</code></td><td>Keyword</td><td><code>event?q=jazz</code></td></tr>
+<tr><td><code>artis</code>, <code>genre</code></td><td>Filter by artist or genre</td><td><code>event?genre=rock</code></td></tr>
+<tr><td><code>sort=new</code></td><td>Newest order</td><td><code>event?sort=new</code></td></tr>
+</table></div>
+<p>A full address looks like <code>https://gowithdme.com/en/event?kota=bandung&amp;rad=100</code>. Parameter names and values stay as shown (they are Indonesian words). Spaces are written as <code>+</code> or a hyphen.</p>

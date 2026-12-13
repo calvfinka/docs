@@ -17,6 +17,7 @@ YEARS = str(FIRST_YEAR) if YEAR <= FIRST_YEAR else f"{FIRST_YEAR}–{YEAR}"
 COPYRIGHT = f"© {YEARS} {OWNER} · GoWithDME. Seluruh hak dilindungi."
 LICENSE_PATH = "/hak-cipta/lisensi-docs-dan-aset/"
 LICENSE_URL = SITE + LICENSE_PATH
+LICENSE_PATH_EN = "/en" + LICENSE_PATH
 OG_IMAGE = SITE + "/assets/brand/og-image.png"
 BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
 def tgl(iso):
@@ -93,7 +94,7 @@ DEV = ("developer", "Untuk Developer", "terminal", [
 ])
 
 # ---------- Versi Inggris (/en/) ----------
-# Hanya halaman yang sudah diterjemahkan. Isi di content-en/<bagian>/<slug>.html. Halaman lain tetap ID (menu EN menautkannya).
+# Semua halaman ID punya versi EN. Isi di content-en/<bagian>/<slug>.html. Halaman ID yang belum diterjemahkan tetap bisa ditautkan dari EN (build tidak menandainya rusak).
 BULAN_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 EN_NAV = [
  ("mulai", "Start here", "rocket", [
@@ -103,6 +104,17 @@ EN_NAV = [
    ("tampilan-dan-aplikasi", "Display, saver mode, and app", "Light/dark theme, the saver display for every device, installing GoWithDME as an app, and using it offline."),
    ("dea-ai", "Dea AI (assistant)", "GoWithDME's AI assistant: how to open and use it, web search, attachments, voice, slides, usage limits, privacy, and features coming soon."),
    ("pertanyaan-umum", "FAQ and glossary", "Short answers to common questions about accounts, invites, messages, privacy, display, notifications, and copyright, plus a glossary."),
+ ]),
+ ("event", "Events", "ticket", [
+   ("menjelajah-event", "Browsing events", "Understand the event list: categories, status (happening now, next 7 days, upcoming), grid or list view, and saved events."),
+   ("filter-dan-lokasi", "Filters and location", "Narrow events by city, radius, time, price, and order, including filter link addresses you can share."),
+   ("jelajah-kota-dan-bulan", "Explore by city and month", "Event pages per city and per month: what they contain, their address format, and the minimum for a city or month to get its own page."),
+   ("pencarian", "Search", "One search box for events, cities, mountains, and pages. Keyboard shortcuts and prefixes such as event: and kota:."),
+   ("detail-event", "Reading event details", "What each part of an event detail card means: date, price, line-up, ticket buttons, .ics calendar file, map, and share."),
+   ("artis", "Artists and performers", "The artist directory: search names, see schedules, D-n status, official ticket buttons, add to calendar, the Most Frequent Performers ranking, and the footer. How to use the artist list and each artist's page."),
+   ("profil-artis", "Completing an artist profile", "Suggest profile changes, add photos, and report wrong data on artist pages: field rules, official links, members, and the admin approval process."),
+   ("ajukan-event", "Submitting an event", "A guide to filling in the event or open-trip submission form, up to admin approval."),
+   ("blog-dan-artikel", "Blog and articles", "Reading the GoWithDME blog: concert guides, hiking tips, and community news. How to search, sort, like, share, comment, and use the old archive."),
  ]),
  ("gunung", "Hiking", "mountain", [
    ("open-trip-gunung", "Mountain open trips", "Find open-trip hikes, read quota, difficulty, and altitude, choose an organizer safely, and reach the six hiking tools."),
@@ -130,6 +142,18 @@ EN_NAV = [
  ("tiket", "Ticket Transfer", "swap", [
    ("surat-kuasa", "Ticket transfer letter", "Create an authorization letter or transfer statement (PDF/Word) pre-filled with event and ID details. ID photos are read on your device, not uploaded."),
  ]),
+ ("penyelenggara", "Organizers", "megaphone", [
+   ("poster-dan-hak-cipta", "Posters and copyright", "Poster upload rules, the publication permission statement, who owns the content, and how to report it if your work is used without permission."),
+   ("iklan-dan-lencana", "Ads and labels", "Community Listing, City Spotlight, and National Banner packages; how to order, where they appear, and the Ad/Sponsored/Partner/Promo labels."),
+   ("template-blogger", "Blogger templates", "The free GWM Magazine Blogger template and a summary of GWM Drama (premium): how to log in and download, install, version history, Set-up Mode, and terms of use."),
+   ("beli-template-premium", "Buying a premium template", "Buying GWM Drama: checkout, bank transfer or QRIS, unique code, uploading proof, order status, license key, installing, moving blogs, plus license and refunds."),
+ ]),
+ ("hak-cipta", "Copyright and License", "shield", [
+   ("kepemilikan", "Ownership and copyright", "Who owns what at GoWithDME: what GoWithDME owns, what others own, and how to report a work that is copied without permission."),
+   ("lisensi-docs-dan-aset", "Docs and assets license", "What you may and may not do with the docs content, screenshots, and GoWithDME assets, including quoting rules, AI engines, and how to ask for permission."),
+   ("nama-dan-logo", "Using the name and logo", "How to write the GoWithDME name, the official logo files, colors, usage rules, and how to spot imitations."),
+   ("aset-brand", "Brand assets and icon pack", "Preview and download the GoWithDME logos, app icons, OG images, and icon pack in SVG, one by one or as a single zip package."),
+ ]),
 ]
 DEV_EN = ("developer", "For Developers", "terminal", [
  ("untuk-developer", "For Developers", "For anyone who wants to run the site locally or help improve it: how to run it, edit it, send changes, and how automatic updates work."),
@@ -155,7 +179,7 @@ FOOT_LINKS_EN = [
  ("About", "https://gowithdme.com/en/about"), ("Help", "https://gowithdme.com/en/bantuan"),
  ("Blog", "https://blog.gowithdme.com"), ("Docs", "https://docs.gowithdme.com/en/"), ("Search", "/en/search.html"),
  ("Artists", "https://artis.gowithdme.com/en/"), ("Templates", "https://gowithdme.com/en/template"),
- ("Docs license (ID)", LICENSE_PATH), ("Terms", "https://gowithdme.com/en/terms"), ("Privacy", "https://gowithdme.com/en/privacy"),
+ ("Docs license", LICENSE_PATH_EN), ("Terms", "https://gowithdme.com/en/terms"), ("Privacy", "https://gowithdme.com/en/privacy"),
  ("Copyright", "https://gowithdme.com/en/copyright"), ("Contact", "https://gowithdme.com/en/bantuan#kontak"),
  ("Sitemap", "/sitemap.xml"),
 ]
@@ -280,7 +304,7 @@ def nav_html_en(cur):
 def foot_html_en():
     links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS_EN)
     ig = f'<a class="ft-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="GoWithDME on Instagram">{svg("ig", 18)}</a>'
-    return f'<footer class="ft"><nav class="ft-n" aria-label="Site links">{links}{ig}</nav><p class="lic">{COPYRIGHT_EN} Posters and event brands belong to their respective rights holders. <a href="{LICENSE_PATH}">Docs license</a> (Indonesian, with an English summary).</p></footer>'
+    return f'<footer class="ft"><nav class="ft-n" aria-label="Site links">{links}{ig}</nav><p class="lic">{COPYRIGHT_EN} Posters and event brands belong to their respective rights holders. <a href="{LICENSE_PATH_EN}">Docs license</a>.</p></footer>'
 
 def jsonld(title, desc, path, crumbs=None, modified=None, kind="WebPage"):
     owner = {"@type": "Person", "name": OWNER}
@@ -404,12 +428,12 @@ def build_en(urls, lastmod):
         cards += (f'<a class="card" href="{url(sec, pages[0][0])}"><span class="ic">{svg(ico)}</span><span class="tx"><b>{st}</b><span class="d">{names}</span></span>'
                   f'<span class="m">{len(pages)} pages {svg("arrow", 16)}</span></a>')
     home = f"""<div class="hero"><h1>The <em>GoWith<b>DME</b></em> guide</h1>
-<p class="lead">Finding concerts and open trips, meeting travel buddies, and staying safe doing it, explained step by step. The English guides cover the essentials first; the rest of the docs are in Indonesian for now.</p>
+<p class="lead">Finding concerts and open trips, meeting travel buddies, and staying safe doing it, explained step by step. Every guide is available in English and in Indonesian.</p>
 <div class="row"><a class="btn" href="/en/mulai/apa-itu-gowithdme/">Start here</a><button class="btn line" type="button" data-search>{svg("search", 18)}Search guides</button></div></div>
 <h2 id="topics" style="margin-top:44px">Pick a topic</h2>
 <div class="cards">{cards}</div>
-<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>More guides are Indonesian-only for now</strong><p>Event, organizer, and copyright guides are written in <a href="/" lang="id">Indonesian</a>. Need a quick answer? Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>.</p></div></div>"""
-    (OUT / "en" / "index.html").write_text(layout("GoWithDME guide", "Official GoWithDME guides in English: how to sign up, join or create meet-up invites to events, and stay safe meeting people for the first time.", "/en/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
+<div class="co note"><b aria-hidden="true">{CO["note"]}</b><div><strong>Need a quick answer?</strong><p>Try <a href="{MAIN_EN}bantuan">Help &amp; FAQ</a> on the main site or write to <a href="mailto:halo@gowithdme.com">halo@gowithdme.com</a>. The guides are also available in <a href="/" lang="id">Indonesian</a>.</p></div></div>"""
+    (OUT / "en" / "index.html").write_text(layout("GoWithDME guide", "Official GoWithDME guides in English: how to sign up, browse events and artists, join or create meet-up invites, and stay safe meeting people for the first time.", "/en/", home, ld={"kind": "WebPage"}, alt={"id": "/", "en": "/en/"}), encoding="utf-8")
     urls.append("/en/")
     ex = "".join(f'<button type="button" class="chip" data-q="{q}">{q}</button>' for q in ("invite", "forgot password", "safety", "WhatsApp"))
     sp = (f'<article class="spage"><h1>Search guides</h1><p class="lead">Type a keyword and results appear instantly. This only searches the English guides.</p>'
