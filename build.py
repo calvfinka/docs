@@ -75,7 +75,7 @@ NAV = [
  ("penyelenggara", "Penyelenggara", "megaphone", [
    ("poster-dan-hak-cipta", "Poster dan hak cipta", "Aturan unggah poster, pernyataan izin publikasi, siapa pemilik konten, dan cara melapor bila karyamu dipakai tanpa izin."),
    ("iklan-dan-lencana", "Iklan dan lencana", "Paket Listing Komunitas, Sorotan Kota, dan Banner Nasional; cara memesan, tempat tayang, dan label Iklan/Sponsor/Partner/Promo."),
-   ("template-blogger", "Template Blogger", "Template Blogger GWM Magazine (gratis) dan ringkasan GWM Drama (premium): cara masuk dan mengunduh, memasang, riwayat versi, Mode Atur, dan aturan pemakaiannya."),
+   ("template-blogger", "Template Blogger", "Template Blogger berbayar GWM Magazine, Lifestyle Lab, dan Drama: cara masuk dan mengunduh, memasang, riwayat versi, Mode Atur, dan aturan pemakaiannya."),
    ("beli-template-premium", "Beli template premium", "Membeli GWM Drama: checkout, transfer bank atau QRIS, kode unik, unggah bukti, status pesanan, kunci lisensi, cara memasang, pindah blog, serta lisensi dan refund."),
  ]),
  ("hak-cipta", "Hak Cipta dan Lisensi", "shield", [
@@ -145,7 +145,7 @@ EN_NAV = [
  ("penyelenggara", "Organizers", "megaphone", [
    ("poster-dan-hak-cipta", "Posters and copyright", "Poster upload rules, the publication permission statement, who owns the content, and how to report it if your work is used without permission."),
    ("iklan-dan-lencana", "Ads and labels", "Community Listing, City Spotlight, and National Banner packages; how to order, where they appear, and the Ad/Sponsored/Partner/Promo labels."),
-   ("template-blogger", "Blogger templates", "The free GWM Magazine Blogger template and a summary of GWM Drama (premium): how to log in and download, install, version history, Set-up Mode, and terms of use."),
+   ("template-blogger", "Blogger templates", "The paid GWM Magazine, Lifestyle Lab, and Drama Blogger templates: how to log in and download, install, version history, Set-up Mode, and terms of use."),
    ("beli-template-premium", "Buying a premium template", "Buying GWM Drama: checkout, bank transfer or QRIS, unique code, uploading proof, order status, license key, installing, moving blogs, plus license and refunds."),
  ]),
  ("hak-cipta", "Copyright and License", "shield", [
