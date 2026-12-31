@@ -282,10 +282,12 @@ FOOT_LINKS = [
  ("Hak Cipta", "https://gowithdme.com/id/copyright"), ("Kontak", "https://gowithdme.com/id/bantuan#kontak"),
  ("Sitemap", "/sitemap.xml"),
 ]
+# Sudah ada di header/menu atau di baris bawah footer.
+FOOT_SKIP = {"Docs", "Search", "Artis", "Artists", "Template", "Templates", "Lisensi docs", "Docs license", "Kontak", "Contact"}
 def foot_html():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS)
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS if t not in FOOT_SKIP)
     ig = f'<a class="ft-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="Instagram GoWithDME">{svg("ig", 18)}</a>'
-    return f'<footer class="ft"><nav class="ft-n" aria-label="Tautan situs">{links}{ig}</nav><p class="lic">{COPYRIGHT} Poster dan merek event milik pemegang hak masing-masing. <a href="{LICENSE_PATH}">Lisensi docs</a>.</p></footer>'
+    return f'<footer class="ft"><a class="logo ft-brand" href="https://gowithdme.com" aria-label="GoWithDME">{LOGO_MARK}{LOGO_WORD}</a><nav class="ft-n" aria-label="Tautan situs">{links}{ig}</nav><p class="ft-by">© {YEARS} {OWNER} · GoWithDME · Produk <a href="https://dme.my.id" target="_blank" rel="noopener">DME Studio</a></p><p class="lic">Seluruh hak dilindungi. Poster dan merek event milik pemegang hak masing-masing. <a href="{LICENSE_PATH}">Lisensi docs</a>.</p></footer>'
 
 def nav_html_en(cur):
     out = ['<a href="/en/"' + (' aria-current="page"' if cur == "/en/" else "") + '>Docs home</a>']
@@ -302,9 +304,9 @@ def nav_html_en(cur):
     return "\n".join(out)
 
 def foot_html_en():
-    links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS_EN)
+    links = "".join(f'<a href="{u}">{t}</a>' for t, u in FOOT_LINKS_EN if t not in FOOT_SKIP)
     ig = f'<a class="ft-ig" href="https://www.instagram.com/gowithdme" target="_blank" rel="noopener" aria-label="GoWithDME on Instagram">{svg("ig", 18)}</a>'
-    return f'<footer class="ft"><nav class="ft-n" aria-label="Site links">{links}{ig}</nav><p class="lic">{COPYRIGHT_EN} Posters and event brands belong to their respective rights holders. <a href="{LICENSE_PATH_EN}">Docs license</a>.</p></footer>'
+    return f'<footer class="ft"><a class="logo ft-brand" href="https://gowithdme.com" aria-label="GoWithDME">{LOGO_MARK}{LOGO_WORD}</a><nav class="ft-n" aria-label="Site links">{links}{ig}</nav><p class="ft-by">© {YEARS} {OWNER} · GoWithDME · A product by <a href="https://dme.my.id" target="_blank" rel="noopener">DME Studio</a></p><p class="lic">All rights reserved. Posters and event brands belong to their respective rights holders. <a href="{LICENSE_PATH_EN}">Docs license</a>.</p></footer>'
 
 def jsonld(title, desc, path, crumbs=None, modified=None, kind="WebPage"):
     owner = {"@type": "Person", "name": OWNER}
