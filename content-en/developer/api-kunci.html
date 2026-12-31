@@ -1,4 +1,4 @@
-<!--updated:2026-12-13-->
+<!--updated:2026-12-31-->
 <p>The keyed API adds server-side filters, pagination, and mountain data. It is <strong>read-only</strong>. If you only need the event list, the <a href="/en/developer/api-event/">public Event API</a> is simpler because it needs no sign-up.</p>
 
 [[warn Attribution is required]]Show “Data source: GoWithDME (gowithdme.com)” with a link to https://gowithdme.com. The text is also in <code>meta.attribution</code>.[[/warn]]
@@ -25,7 +25,7 @@
 
 <h2>Keep your key safe</h2>
 <p>A key is <code>gwd_live_</code> followed by 48 hexadecimal characters. Call the API from <strong>your server</strong>. Anyone can read a key placed in browser JavaScript or inside an app.</p>
-<p>Each app may have 2 active keys. To rotate: create a new one, deploy it, then revoke the old one. Revoke a leaked key immediately.</p>
+<p>Each account may have up to 3 active or pending apps. Each app may have 2 active keys. To rotate: create a new one, deploy it, then revoke the old one. Revoke a leaked key immediately.</p>
 
 <h2>Authentication</h2>
 <p>Base URL (it may change later, so keep it in your configuration):</p>
